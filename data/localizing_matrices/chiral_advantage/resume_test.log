@@ -1,0 +1,14 @@
+Resume test: MC_CHUNK=200, HS+CONTROL_PPT_boundary 2x3, part 0003 deleted, the restart computed 1/550 parts, bits identical
+
+real	5m7,796s
+user	20m10,586s
+sys	0m0,367s
+2x3 CONTROL_PPT_boundary part 4 ent 0 dt 4s  [550/550, t=307s]
+done 307.39659667015076
+545
+2x3: 550 parts, 1 to do, workers 4
+2x3 HS part 3 ent 194 dt 4s  [1/1, t=4s]
+done 3.556929111480713
+identical bits: True
+
+[exited with code 0]

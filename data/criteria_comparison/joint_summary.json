@@ -1,0 +1,75 @@
+{
+ "HS": {
+  "n_und": 150,
+  "frac_detected": 0.17333333333333334,
+  "frac_ambiguous": 0.006666666666666667,
+  "positive_control": "20/20",
+  "OPPT3": 0.5294199232552457,
+  "C3": 0.48673346058080325,
+  "OPPT3|C3": 0.6017449194576352,
+  "joint_estimate": 0.6707758000849784,
+  "joint_sd": 0.01230897679039338,
+  "joint_upper_incl_ambiguous": 0.6734308339552608
+ },
+ "Bures": {
+  "n_und": 150,
+  "frac_detected": 0.28,
+  "frac_ambiguous": 0.006666666666666667,
+  "positive_control": "20/20",
+  "OPPT3": 0.6919199986185818,
+  "C3": 0.6399527727653402,
+  "OPPT3|C3": 0.7251431062914965,
+  "joint_estimate": 0.8021030365298775,
+  "joint_sd": 0.010076420165597191,
+  "joint_upper_incl_ambiguous": 0.8039354158212675
+ },
+ "X": {
+  "n_und": 150,
+  "frac_detected": 0.19333333333333333,
+  "frac_ambiguous": 0.02,
+  "positive_control": "20/20",
+  "OPPT3": 0.7068637863137811,
+  "C3": 0.5640410154230773,
+  "OPPT3|C3": 0.7495465182943448,
+  "joint_estimate": 0.7979675247574382,
+  "joint_sd": 0.00807573145891435,
+  "joint_upper_incl_ambiguous": 0.8029765943915512
+ },
+ "pure+sep": {
+  "n_und": 150,
+  "frac_detected": 0.15333333333333332,
+  "frac_ambiguous": 0.006666666666666667,
+  "positive_control": "20/20",
+  "OPPT3": 0.7252992025813377,
+  "C3": 0.7202196199259139,
+  "OPPT3|C3": 0.782185979442095,
+  "joint_estimate": 0.8155841292609738,
+  "joint_sd": 0.006407885184115468,
+  "joint_upper_incl_ambiguous": 0.8170362227313598
+ },
+ "pure+white": {
+  "n_und": 150,
+  "frac_detected": 0.7866666666666666,
+  "frac_ambiguous": 0.2,
+  "positive_control": "20/20",
+  "OPPT3": 0.8050261930279838,
+  "C3": 0.9167482271496598,
+  "OPPT3|C3": 0.9392608585266398,
+  "joint_estimate": 0.9870423164856832,
+  "joint_sd": 0.0020316446705168374,
+  "joint_upper_incl_ambiguous": 0.9991901447803552
+ },
+ "Bloch(filter_color)": {
+  "n_und": 150,
+  "frac_detected": 0.48,
+  "frac_ambiguous": 0.23333333333333334,
+  "positive_control": "20/20",
+  "OPPT3": 0.7571904704751178,
+  "C3": 0.4004109782363547,
+  "OPPT3|C3": 0.7609652449053075,
+  "joint_estimate": 0.8757019273507599,
+  "joint_sd": 0.009750743045237676,
+  "joint_upper_incl_ambiguous": 0.9314767035395215
+ },
+ "negative_control_max_res": 2.2539393071604554e-12
+}

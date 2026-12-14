@@ -1,0 +1,24 @@
+all MUBs d=3                                       n=3: 72 S_3 = 0.500000
+best 3 MUBs d=3                                    n=3: 72 S_3 = 0.296296
+best triple of vectors from different MUBs d=3     n=3: 72 S_3 = 0.592593
+all MUBs d=3                                       n=4: 54 S_4 = 0.218750
+best 3 MUBs d=3                                    n=4: 54 S_4 = 0.148148
+best triple of vectors from different MUBs d=3     n=4: 54 S_4 = 0.592593
+all MUBs d=5                                       n=3: 72 S_3 = 0.160000
+best 3 MUBs d=5                                    n=3: 72 S_3 = 0.092622
+best triple of vectors from different MUBs d=5     n=3: 72 S_3 = 0.115777
+all MUBs d=5                                       n=4: 54 S_4 = 0.036000
+best 3 MUBs d=5                                    n=4: 54 S_4 = 0.026204
+best triple of vectors from different MUBs d=5     n=4: 54 S_4 = 0.115777
+SIC d=3                                            n=3: 72 S_3 = 0.500000
+SIC d=3                                            n=4: 54 S_4 = 0.218750
+spin coherent states x,y,z, d=2                    n=3: 72 S_3 = 1.000000
+spin coherent states x,y,z, d=2                    n=4: 54 S_4 = 1.000000
+spin coherent states x,y,z, d=3                    n=3: 72 S_3 = 0.250000
+spin coherent states x,y,z, d=3                    n=4: 54 S_4 = 0.250000
+spin coherent states x,y,z, d=4                    n=3: 72 S_3 = 0.015625
+spin coherent states x,y,z, d=4                    n=4: 54 S_4 = 0.015625
+spin coherent states x,y,z, d=5                    n=3: 72 S_3 = 0.000000
+spin coherent states x,y,z, d=5                    n=4: 54 S_4 = 0.000000
+spin coherent states x,y,z, d=6                    n=3: 72 S_3 = 0.000244
+spin coherent states x,y,z, d=6                    n=4: 54 S_4 = 0.000244

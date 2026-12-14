@@ -1,0 +1,521 @@
+{
+ "L3[Y]": [
+  {
+   "k": 1,
+   "perm": "e|e",
+   "connected": true,
+   "cSWAP": 0,
+   "word": "Om"
+  },
+  {
+   "k": 2,
+   "perm": "(12)|(12)",
+   "connected": true,
+   "cSWAP": 3,
+   "word": "rho rho"
+  },
+  {
+   "k": 2,
+   "perm": "(12)|e",
+   "connected": true,
+   "cSWAP": 1,
+   "word": "La rho"
+  },
+  {
+   "k": 2,
+   "perm": "e|(12)",
+   "connected": true,
+   "cSWAP": 2,
+   "word": "Om Om"
+  },
+  {
+   "k": 2,
+   "perm": "e|e",
+   "connected": false,
+   "cSWAP": 0,
+   "word": "La Om"
+  },
+  {
+   "k": 3,
+   "perm": "(123)|(123)",
+   "connected": true,
+   "cSWAP": 6,
+   "word": "rho rho rho"
+  },
+  {
+   "k": 3,
+   "perm": "(123)|(23)",
+   "connected": true,
+   "cSWAP": 4,
+   "word": "La rho rho"
+  },
+  {
+   "k": 3,
+   "perm": "(123)|e",
+   "connected": true,
+   "cSWAP": 2,
+   "word": "La rho La"
+  },
+  {
+   "k": 3,
+   "perm": "(23)|(12)",
+   "connected": true,
+   "cSWAP": 3,
+   "word": "La Om rho"
+  },
+  {
+   "k": 3,
+   "perm": "(23)|(123)",
+   "connected": true,
+   "cSWAP": 5,
+   "word": "Om rho rho"
+  },
+  {
+   "k": 3,
+   "perm": "(23)|e",
+   "connected": false,
+   "cSWAP": 1,
+   "word": "La Om La"
+  },
+  {
+   "k": 3,
+   "perm": "e|(123)",
+   "connected": true,
+   "cSWAP": 4,
+   "word": "Om Om Om"
+  },
+  {
+   "k": 3,
+   "perm": "e|(23)",
+   "connected": false,
+   "cSWAP": 2,
+   "word": "La Om Om"
+  }
+ ],
+ "NCL3": [
+  {
+   "k": 1,
+   "perm": "e|e",
+   "connected": true,
+   "cSWAP": 0,
+   "word": "La"
+  },
+  {
+   "k": 2,
+   "perm": "(12)|(12)",
+   "connected": true,
+   "cSWAP": 3,
+   "word": "rho rho"
+  },
+  {
+   "k": 2,
+   "perm": "(12)|e",
+   "connected": true,
+   "cSWAP": 1,
+   "word": "La La"
+  },
+  {
+   "k": 2,
+   "perm": "e|(12)",
+   "connected": true,
+   "cSWAP": 2,
+   "word": "Om Om"
+  },
+  {
+   "k": 2,
+   "perm": "e|e",
+   "connected": false,
+   "cSWAP": 0,
+   "word": "La Om"
+  },
+  {
+   "k": 3,
+   "perm": "(123)|(123)",
+   "connected": true,
+   "cSWAP": 6,
+   "word": "rho rho rho"
+  },
+  {
+   "k": 3,
+   "perm": "(123)|(23)",
+   "connected": true,
+   "cSWAP": 4,
+   "word": "La rho rho"
+  },
+  {
+   "k": 3,
+   "perm": "(123)|e",
+   "connected": true,
+   "cSWAP": 2,
+   "word": "La La La"
+  },
+  {
+   "k": 3,
+   "perm": "(23)|(12)",
+   "connected": true,
+   "cSWAP": 3,
+   "word": "La Om rho"
+  },
+  {
+   "k": 3,
+   "perm": "(23)|(123)",
+   "connected": true,
+   "cSWAP": 5,
+   "word": "Om rho rho"
+  },
+  {
+   "k": 3,
+   "perm": "(23)|e",
+   "connected": false,
+   "cSWAP": 1,
+   "word": "La La Om"
+  },
+  {
+   "k": 3,
+   "perm": "e|(123)",
+   "connected": true,
+   "cSWAP": 4,
+   "word": "Om Om Om"
+  },
+  {
+   "k": 3,
+   "perm": "e|(23)",
+   "connected": false,
+   "cSWAP": 2,
+   "word": "La Om Om"
+  }
+ ],
+ "L4[Y,rho]": [
+  {
+   "k": 2,
+   "perm": "(12)|(12)",
+   "connected": true,
+   "cSWAP": 3,
+   "word": "rho rho"
+  },
+  {
+   "k": 2,
+   "perm": "e|(12)",
+   "connected": true,
+   "cSWAP": 2,
+   "word": "Om rho"
+  },
+  {
+   "k": 3,
+   "perm": "(123)|(123)",
+   "connected": true,
+   "cSWAP": 6,
+   "word": "rho rho rho"
+  },
+  {
+   "k": 3,
+   "perm": "(123)|(23)",
+   "connected": true,
+   "cSWAP": 4,
+   "word": "La rho rho"
+  },
+  {
+   "k": 3,
+   "perm": "(23)|(12)",
+   "connected": true,
+   "cSWAP": 3,
+   "word": "La Om rho"
+  },
+  {
+   "k": 3,
+   "perm": "(23)|(123)",
+   "connected": true,
+   "cSWAP": 5,
+   "word": "Om rho rho"
+  },
+  {
+   "k": 3,
+   "perm": "e|(123)",
+   "connected": true,
+   "cSWAP": 4,
+   "word": "Om Om rho"
+  },
+  {
+   "k": 4,
+   "perm": "(1234)|(1234)",
+   "connected": true,
+   "cSWAP": 9,
+   "word": "rho rho rho rho"
+  },
+  {
+   "k": 4,
+   "perm": "(1234)|(234)",
+   "connected": true,
+   "cSWAP": 7,
+   "word": "La rho rho rho"
+  },
+  {
+   "k": 4,
+   "perm": "(1234)|(24)",
+   "connected": true,
+   "cSWAP": 5,
+   "word": "La rho La rho"
+  },
+  {
+   "k": 4,
+   "perm": "(234)|(12)",
+   "connected": true,
+   "cSWAP": 4,
+   "word": "La Om La rho"
+  },
+  {
+   "k": 4,
+   "perm": "(234)|(123)",
+   "connected": true,
+   "cSWAP": 6,
+   "word": "La Om rho rho"
+  },
+  {
+   "k": 4,
+   "perm": "(234)|(1234)",
+   "connected": true,
+   "cSWAP": 8,
+   "word": "Om rho rho rho"
+  },
+  {
+   "k": 4,
+   "perm": "(234)|(124)",
+   "connected": true,
+   "cSWAP": 6,
+   "word": "La rho Om rho"
+  },
+  {
+   "k": 4,
+   "perm": "(34)|(123)",
+   "connected": true,
+   "cSWAP": 5,
+   "word": "La Om Om rho"
+  },
+  {
+   "k": 4,
+   "perm": "(34)|(1234)",
+   "connected": true,
+   "cSWAP": 7,
+   "word": "Om Om rho rho"
+  },
+  {
+   "k": 4,
+   "perm": "(34)|(1324)",
+   "connected": true,
+   "cSWAP": 7,
+   "word": "Om rho Om rho"
+  },
+  {
+   "k": 4,
+   "perm": "e|(1234)",
+   "connected": true,
+   "cSWAP": 6,
+   "word": "Om Om Om rho"
+  }
+ ],
+ "NCL4": [
+  {
+   "k": 1,
+   "perm": "e|e",
+   "connected": true,
+   "cSWAP": 0,
+   "word": "La"
+  },
+  {
+   "k": 2,
+   "perm": "(12)|(12)",
+   "connected": true,
+   "cSWAP": 3,
+   "word": "rho rho"
+  },
+  {
+   "k": 2,
+   "perm": "(12)|e",
+   "connected": true,
+   "cSWAP": 1,
+   "word": "La La"
+  },
+  {
+   "k": 2,
+   "perm": "e|(12)",
+   "connected": true,
+   "cSWAP": 2,
+   "word": "Om Om"
+  },
+  {
+   "k": 2,
+   "perm": "e|e",
+   "connected": false,
+   "cSWAP": 0,
+   "word": "La Om"
+  },
+  {
+   "k": 3,
+   "perm": "(123)|(123)",
+   "connected": true,
+   "cSWAP": 6,
+   "word": "rho rho rho"
+  },
+  {
+   "k": 3,
+   "perm": "(123)|(23)",
+   "connected": true,
+   "cSWAP": 4,
+   "word": "La rho rho"
+  },
+  {
+   "k": 3,
+   "perm": "(123)|e",
+   "connected": true,
+   "cSWAP": 2,
+   "word": "La La La"
+  },
+  {
+   "k": 3,
+   "perm": "(23)|(12)",
+   "connected": true,
+   "cSWAP": 3,
+   "word": "La Om rho"
+  },
+  {
+   "k": 3,
+   "perm": "(23)|(123)",
+   "connected": true,
+   "cSWAP": 5,
+   "word": "Om rho rho"
+  },
+  {
+   "k": 3,
+   "perm": "(23)|e",
+   "connected": false,
+   "cSWAP": 1,
+   "word": "La La Om"
+  },
+  {
+   "k": 3,
+   "perm": "e|(123)",
+   "connected": true,
+   "cSWAP": 4,
+   "word": "Om Om Om"
+  },
+  {
+   "k": 3,
+   "perm": "e|(23)",
+   "connected": false,
+   "cSWAP": 2,
+   "word": "La Om Om"
+  },
+  {
+   "k": 4,
+   "perm": "(1234)|(1234)",
+   "connected": true,
+   "cSWAP": 9,
+   "word": "rho rho rho rho"
+  },
+  {
+   "k": 4,
+   "perm": "(1234)|(234)",
+   "connected": true,
+   "cSWAP": 7,
+   "word": "La rho rho rho"
+  },
+  {
+   "k": 4,
+   "perm": "(1234)|(24)",
+   "connected": true,
+   "cSWAP": 5,
+   "word": "La rho La rho"
+  },
+  {
+   "k": 4,
+   "perm": "(1234)|(34)",
+   "connected": true,
+   "cSWAP": 5,
+   "word": "La La rho rho"
+  },
+  {
+   "k": 4,
+   "perm": "(1234)|e",
+   "connected": true,
+   "cSWAP": 3,
+   "word": "La La La La"
+  },
+  {
+   "k": 4,
+   "perm": "(234)|(12)",
+   "connected": true,
+   "cSWAP": 4,
+   "word": "La La Om rho"
+  },
+  {
+   "k": 4,
+   "perm": "(234)|(123)",
+   "connected": true,
+   "cSWAP": 6,
+   "word": "La Om rho rho"
+  },
+  {
+   "k": 4,
+   "perm": "(234)|(1234)",
+   "connected": true,
+   "cSWAP": 8,
+   "word": "Om rho rho rho"
+  },
+  {
+   "k": 4,
+   "perm": "(234)|(124)",
+   "connected": true,
+   "cSWAP": 6,
+   "word": "La rho Om rho"
+  },
+  {
+   "k": 4,
+   "perm": "(234)|e",
+   "connected": false,
+   "cSWAP": 2,
+   "word": "La La La Om"
+  },
+  {
+   "k": 4,
+   "perm": "(34)|(12)",
+   "connected": false,
+   "cSWAP": 3,
+   "word": "La La Om Om"
+  },
+  {
+   "k": 4,
+   "perm": "(34)|(123)",
+   "connected": true,
+   "cSWAP": 5,
+   "word": "La Om Om rho"
+  },
+  {
+   "k": 4,
+   "perm": "(34)|(1234)",
+   "connected": true,
+   "cSWAP": 7,
+   "word": "Om Om rho rho"
+  },
+  {
+   "k": 4,
+   "perm": "(34)|(1324)",
+   "connected": true,
+   "cSWAP": 7,
+   "word": "Om rho Om rho"
+  },
+  {
+   "k": 4,
+   "perm": "e|(1234)",
+   "connected": true,
+   "cSWAP": 6,
+   "word": "Om Om Om Om"
+  },
+  {
+   "k": 4,
+   "perm": "e|(234)",
+   "connected": false,
+   "cSWAP": 4,
+   "word": "La Om Om Om"
+  }
+ ]
+}

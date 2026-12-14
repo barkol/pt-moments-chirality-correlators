@@ -1,0 +1,8 @@
+d=2: max|C3 - formula| = 5.0e-16, PPT mismatches 0, mismatches (entangled <=> |C3| > bound) 0, max(|C3|_PPT - bound) = +1.2e-16
+d=3: max|C3 - formula| = 5.6e-16, PPT mismatches 0, mismatches (entangled <=> |C3| > bound) 0, max(|C3|_PPT - bound) = +8.7e-18
+d=4: max|C3 - formula| = 5.6e-16, PPT mismatches 0, mismatches (entangled <=> |C3| > bound) 0, max(|C3|_PPT - bound) = +2.8e-17
+d=5: max|C3 - formula| = 5.0e-16, PPT mismatches 0, mismatches (entangled <=> |C3| > bound) 0, max(|C3|_PPT - bound) = +1.3e-18
+d=6: max|C3 - formula| = 7.8e-16, PPT mismatches 0, mismatches (entangled <=> |C3| > bound) 0, max(|C3|_PPT - bound) = +1.6e-17
+equality d=2, q=0.5: |C3| = 0.023437500000000, bound = 0.023437500000000, min eig rho^G = -2.8e-17
+equality d=3, q=0.5: |C3| = 0.010416666666667, bound = 0.010416666666667, min eig rho^G = +0.0e+00
+equality d=4, q=0.5: |C3| = 0.005859375000000, bound = 0.005859375000000, min eig rho^G = +0.0e+00

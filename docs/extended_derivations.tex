@@ -1,0 +1,806 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathrsfs,bm}
+\usepackage{graphicx,booktabs,multirow,multicol,placeins,etoolbox,xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xr}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\AtBeginEnvironment{table}{\scriptsize\renewcommand{\arraystretch}{0.88}\setlength\tabcolsep{3pt}}
+\renewcommand{\topfraction}{0.9}\renewcommand{\floatpagefraction}{0.8}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{plain}
+\externaldocument[R-]{additional_results}
+\hypersetup{pdftitle={Extended derivations for ``Partial-transpose moments as spin-chirality correlators''}, pdfauthor={Patrycja Tulewicz, Karol Bartkiewicz, Franco Nori}}
+\title{Extended derivations for ``Partial-transpose moments as spin-chirality correlators''}
+\author{Patrycja Tulewicz, Karol Bartkiewicz and Franco Nori}
+\date{2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+This document accompanies the paper ``Partial-transpose moments as spin-chirality correlators''~\cite{Paper}. It gives the measurement circuits, the full algebra of the chirality decomposition, the proofs of the separable bounds, the computer-assisted certificates for qubit--qutrit and two-qutrit states, the numerical searches in higher dimensions, the maximum likelihood calibration and the conditioning of the Newton--Girard reconstruction. Hardware details and the comparison of entanglement criteria are in the companion document of additional results.
+\end{abstract}
+\tableofcontents
+
+\section{Measurement circuits}
+\label{sec:circuits}
+
+All measurements share a Hadamard-test structure. We prepare $n$ state copies and apply controlled permutation operators, so that the invariant can be extracted from the ancilla measurement probability via $X = 2p_0 - 1$.
+
+\subsection{Partial-transpose moments}
+
+The partial-transpose moments $\mu_k = \mathrm{Tr}[(\rho^{T_A})^k]$ use a cycle--anticycle structure: a cyclic permutation on subsystem $A$ (cycle block) and a reverse cyclic permutation on subsystem $B$ (anticycle block). The circuits for $k = 2, 3, 4$ are shown in figures~\ref{fig:mu2_circuit}--\ref{fig:mu4_circuit}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{figures/circuit_mu2.pdf}
+\caption{Circuit $\mathcal{C}_{\mu_2}$ for the second partial transpose moment. Outcome: $\mu_2 = 2p_0 - 1$.}
+\label{fig:mu2_circuit}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{figures/circuit_mu3.pdf}
+\caption{Circuit $\mathcal{C}_{\mu_3}$ for the third partial transpose moment.}
+\label{fig:mu3_circuit}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{figures/circuit_mu4.pdf}
+\caption{Circuit $\mathcal{C}_{\mu_4}$ for the fourth partial transpose moment.}
+\label{fig:mu4_circuit}
+\end{figure}
+
+\subsection{Purity invariants}
+
+The purity $I_2 = \mathrm{Tr}[\rho^2]$ uses symmetric cyclic permutations on both subsystems. 
+
+\subsection{Resource summary}
+
+Table~\ref{tab:circuit_resources} shows the copy, qubit and controlled-SWAP (CSWAP) counts of these circuits for $2\times2$ and $2\times3$ systems.
+
+\begin{table}[htbp]
+\centering
+\caption{Circuit resources for invariant measurements.}
+\label{tab:circuit_resources}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Invariant & Copies & Qubits ($2{\times}2$) & Qubits ($2{\times}3$) & CSWAPs \\
+\midrule
+$I_2 = \mu_2$ & 2 & 5 & 7 & 2 \\
+$\mu_3$ & 3 & 7 & 10 & 4 \\
+$\mu_4$ & 4 & 9 & 13 & 6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Multi-copy spin chirality}
+\label{sec:chirality}
+
+\subsection{Singlet projector algebra}
+
+The mathematical structure arises from singlet projectors acting across different copies. The singlet projector between qubits $i$ and $j$ can be written as
+\begin{equation}
+P^-_{ij} = \frac{1}{4} - \mathbf{S}_i \cdot \mathbf{S}_j = \frac{1}{4}(I - \sigma_i^x\sigma_j^x - \sigma_i^y\sigma_j^y - \sigma_i^z\sigma_j^z).
+\end{equation}
+
+When projectors share a common index, their commutator can be expressed by the scalar spin chirality as
+\begin{equation}
+[P^-_{ij}, P^-_{jk}] = -i\,\chi_{ijk},
+\end{equation}
+where $\chi_{ijk} = \mathbf{S}_i \cdot (\mathbf{S}_j \times \mathbf{S}_k)$ is the scalar spin chirality operator.
+
+\paragraph{Earlier identifications of the chirality.} In studies of Heisenberg chains~\cite{Subrahmanyam1994}, the scalar spin chirality was identified with a commutator of permutation (transposition) operators and with the imaginary part of the difference between the two orientations of a closed loop. For qubits, this is equivalent to a nonzero imaginary part of a three-point Bargmann invariant~\cite{Oszmaniec2024,Wagner2024,Fernandes2024,Zhang2025Bargmann}, which was identified with the scalar spin chirality of three qubit states in Refs.~\cite{Reascos2023chirality,Li2026multistate}.
+
+\subsection{Multi-copy structure}
+
+In our measurement protocol, indices $i$, $j$, $k$ refer to qubits from different state copies. The measurement of $C_4$ requires four copies of the state, and we label their qubits $(A_n, B_n)$ at positions $(2n{-}2, 2n{-}1)$ for $n = 1, 2, 3, 4$.
+
+The moment relations (section~\ref{subsec:invariant_identities}) provide the rigorous mathematical connection. In the Hermitian correlator form (equation~\eqref{eq:C4_hermitian}), the fourth-order correction decomposes as:
+\begin{equation}
+C_4 = 8\,\mathrm{Tr}\bigl[\Omega_A\,\Omega_B\;\rho^{\otimes 4}\bigr],
+\end{equation}
+where $\Omega_A = \tfrac{1}{2}(\chi_{024} + \chi_{026} + \chi_{046} + \chi_{246})$ is a Hermitian operator on the $A$-qubits (using qubit position labels 0, 2, 4, 6 for copies 1--4). Its counterpart on the $B$-qubits (positions 1, 3, 5, 7) is $\Omega_B = \tfrac{1}{2}(\chi_{135} + \chi_{137} + \chi_{157} + \chi_{357})$. Here $\chi_{024} = \mathbf{S}_{A_1}\cdot(\mathbf{S}_{A_2}\times\mathbf{S}_{A_3})$ is the chirality of $A$-qubits from copies 1, 2, 3. The Pauli algebra derivation in section~\ref{subsec:invariant_identities} shows that all four chirality triples contribute equally with coefficient $1/2$.
+
+\subsection{Physical interpretation}
+
+For product states, the multi-copy correlations remain ``coplanar'': the copies do not generate chiral patterns, and $\langle\chi_A\chi_B\rangle = 0$. For pure states, entanglement breaks this coplanarity, generating non-zero chirality that witnesses entanglement.
+
+\subsection{Comparison with single-copy nonclassicality}
+
+Bell nonlocality, steering and entanglement are detected by expectation values of single-copy observables. Multi-copy chirality is also a property of the state $\rho$, but it is a polynomial of degree $k \geq 3$ in $\rho$, and it is accessed directly only by joint measurements on $\rho^{\otimes k}$ or indirectly by randomized single-copy measurements.
+
+\subsection{Entanglement indicator}
+
+For $|\psi(\theta)\rangle = \cos(\theta/2)|00\rangle + \sin(\theta/2)|11\rangle$, $C_4(\theta) = -\sin^2\theta + \tfrac{1}{4}\sin^4\theta$; it vanishes for all product states and equals $-3/4$ for all Bell states.
+
+\subsection{Properties of the chirality correction}
+\label{subsec:completeness}
+
+\subsubsection{Local-unitary invariance}
+\label{sec:LU_invariance}
+
+The correction $C_4 = \mu_4 - I_4$ is invariant under local unitaries (LU) for all states. Under $\rho \to (U_A \otimes U_B)\rho(U_A \otimes U_B)^\dagger$, purity moments $I_k = \mathrm{Tr}[\rho^k]$ are manifestly preserved, and partial-transpose moments $\mu_k = \mathrm{Tr}[(\rho^{T_A})^k]$ are preserved because the partial transpose of the transformed state, $(U_A^* \otimes U_B)\rho^{T_A}(U_A^T \otimes U_B^\dagger)$, is unitarily equivalent to $\rho^{T_A}$. 
+
+\subsubsection{Notation}
+
+We work with a bipartite density matrix $\rho$ on $\mathcal{H}_A \otimes \mathcal{H}_B$ ($\dim = d_A \times d_B$). The partial transpose $(\rho^{T_A})_{ij,kl} = \rho_{kj,il}$, negativity $\mathcal{N} = (\|\rho^{T_A}\|_1 - 1)/2$~\cite{Verstraete2001,PhysRevLett.77.1413,HORODECKI19961}, purity $I_k = \mathrm{Tr}[\rho^k]$, partial-transpose moments $\mu_k = \mathrm{Tr}[(\rho^{T_A})^k]$, and chirality correction $C_k = \mu_k - I_k$ follow standard definitions. The identity $I_2 = \mu_2$, which we show in section~\ref{subsec:invariant_identities}, implies that a single purity circuit suffices for the second-order moment. We call a state with positive partial transpose a PPT state.
+
+\subsubsection{Product states}
+
+Recall that $\rho$ is a \emph{product state} if $\rho = \rho_A \otimes \rho_B$, \emph{separable} if $\rho = \sum_i p_i\,\rho_A^{(i)} \otimes \rho_B^{(i)}$ with $p_i \geq 0$ and $\sum_i p_i = 1$, and \emph{entangled} otherwise. We first show that $C_4$ vanishes identically for product states. The contrapositive then gives a pure-state entanglement criterion.
+
+\begin{proposition}[$C_4 = 0$ for product states]
+\label{prop:product_C4}
+For any product state $\rho = \rho_A \otimes \rho_B$: $C_k = \mu_k - I_k = 0$ for all $k$.
+\end{proposition}
+
+\begin{proof}
+For a product state, the partial transpose is $\rho^{T_A} = \rho_A^T \otimes \rho_B$. Since $\rho_A^T$ and $\rho_A$ have the same eigenvalues (transposition preserves eigenvalues for Hermitian matrices):
+\begin{equation}
+\mu_k = \mathrm{Tr}[(\rho_A^T)^k] \cdot \mathrm{Tr}[\rho_B^k] = \mathrm{Tr}[\rho_A^k] \cdot \mathrm{Tr}[\rho_B^k] = I_k.
+\end{equation}
+Therefore $C_k = \mu_k - I_k = 0$ for all $k$.
+
+Equivalently, in the permutation trace framework: $C_k = \mathrm{Tr}[(\Delta_A \otimes \sigma_B)\,\rho^{\otimes k}]$ where $\Delta = \sigma^{-1} - \sigma$. For product states, the trace factorizes:
+\begin{equation}
+C_k = \mathrm{Tr}[\Delta_A\,\rho_A^{\otimes k}] \cdot \mathrm{Tr}[\sigma_B\,\rho_B^{\otimes k}].
+\end{equation}
+The first factor involves the chirality operators (equation~\eqref{eq:mu4_chirality}). They vanish when acting on identical copies of a single-qubit state, because the spin vectors from different copies are all parallel, which is a coplanar configuration with zero chirality.
+\end{proof}
+
+\textbf{Remark:} For separable mixed states $\rho = \sum_i p_i\,\rho_A^{(i)} \otimes \rho_B^{(i)}$, the chirality correction $C_k$ is generally non-zero because $\mu_k$ and $I_k$ are nonlinear functions of $\rho$ (unlike the trace, they do not decompose linearly over convex combinations). The vanishing of $C_k$ is specific to product states, not general separable states. However, the magnitude of $C_k$ for separable states is bounded, as we now show.
+
+We first write $C_k$ of a separable state through its local states. For a separable decomposition $\rho = \sum_j p_j A_j \otimes B_j$, with states $A_j$ and $B_j$ of arbitrary dimensions, we denote by $\mathbb{E}$ the average over independent indices $j_1, \ldots, j_k$, each drawn from the distribution $\{p_j\}$.
+
+\begin{lemma}[Ensemble form]
+\label{lem:ensemble}
+For every separable decomposition, in any dimension, and for every $k \geq 2$,
+\begin{equation}
+C_k = 2\,\mathbb{E}\bigl[\mathrm{Im}\,\mathrm{Tr}(A_{j_1} \cdots A_{j_k})\;\mathrm{Im}\,\mathrm{Tr}(B_{j_1} \cdots B_{j_k})\bigr].
+\label{eq:ensemble}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $\rho^{T_A} = \sum_j p_j A_j^{\mathsf{T}} \otimes B_j$, we have $\mu_k = \mathbb{E}[\mathrm{Tr}(A_{j_1}^{\mathsf{T}} \cdots A_{j_k}^{\mathsf{T}})\,\beta]$ and $I_k = \mathbb{E}[\alpha\beta]$, where $\alpha = \mathrm{Tr}(A_{j_1} \cdots A_{j_k})$ and $\beta = \mathrm{Tr}(B_{j_1} \cdots B_{j_k})$. The states are Hermitian, and thus $\mathrm{Tr}(A_{j_1}^{\mathsf{T}} \cdots A_{j_k}^{\mathsf{T}}) = \mathrm{Tr}(A_{j_k} \cdots A_{j_1}) = \alpha^*$. Hence $C_k = \mu_k - I_k = \mathbb{E}[(\alpha^* - \alpha)\beta] = -2i\,\mathbb{E}[\mathrm{Im}\,\alpha\;\beta]$. The map $(j_1, \ldots, j_k) \mapsto (j_k, \ldots, j_1)$ preserves the product measure and replaces $\alpha$ and $\beta$ by their complex conjugates, so $\mathbb{E}[\mathrm{Im}\,\alpha\;\mathrm{Re}\,\beta] = -\mathbb{E}[\mathrm{Im}\,\alpha\;\mathrm{Re}\,\beta] = 0$, which gives equation~\eqref{eq:ensemble}.
+\end{proof}
+
+By the Cauchy--Schwarz inequality, equation~\eqref{eq:ensemble} implies
+\begin{equation}
+|C_k| \leq 2\sqrt{S_k^A S_k^B}, \qquad S_k^X = \mathbb{E}\bigl[(\mathrm{Im}\,\mathrm{Tr}\,X_{j_1} \cdots X_{j_k})^2\bigr], \quad X = A, B.
+\label{eq:CS_bound}
+\end{equation}
+The bounds on $C_3$ and $C_4$ therefore follow from bounds on $S_3$ and $S_4$ for a single party.
+
+\begin{lemma}[Qubit ensembles]
+\label{lem:qubit_ensemble}
+Let $A_j = (\mathbb{I} + \mathbf{a}_j \cdot \boldsymbol{\sigma})/2$ with $|\mathbf{a}_j| \leq 1$, $R = \mathbb{E}[\mathbf{a}\mathbf{a}^{\mathsf{T}}]$ and $\mathbf{v} = \mathbb{E}[\mathbf{a}]$. Then
+\begin{equation}
+S_3 = \tfrac{3}{8}\det R \leq \tfrac{1}{72}, \qquad S_4 = \tfrac{1}{8}\bigl[3\det R + \mathbf{v}^{\mathsf{T}}\mathrm{cof}(R)\,\mathbf{v}\bigr] \leq \tfrac{1}{2}\det R \leq \tfrac{1}{54},
+\label{eq:qubit_S}
+\end{equation}
+where $\mathrm{cof}(R)$ is the cofactor matrix of $R$.
+\end{lemma}
+
+\begin{proof}
+For Pauli matrices, $\mathrm{Tr}[(\mathbf{a}\cdot\boldsymbol{\sigma})(\mathbf{b}\cdot\boldsymbol{\sigma})(\mathbf{c}\cdot\boldsymbol{\sigma})] = 2i\,\det(\mathbf{a}, \mathbf{b}, \mathbf{c})$, while the traces of products of zero, one, two and four Pauli combinations are real. Expanding the product of the factors $(\mathbb{I} + \mathbf{a}_j \cdot \boldsymbol{\sigma})/2$, we obtain
+\begin{align}
+\mathrm{Im}\,\mathrm{Tr}(A_kA_lA_m) &= \tfrac{1}{4}D_{klm}, \\
+\mathrm{Im}\,\mathrm{Tr}(A_kA_lA_mA_n) &= \tfrac{1}{8}\bigl(D_{lmn} + D_{kmn} + D_{kln} + D_{klm}\bigr),
+\end{align}
+with $D_{klm} = \det(\mathbf{a}_k, \mathbf{a}_l, \mathbf{a}_m)$. For independent indices, $\mathbb{E}[D_{klm}^2] = \varepsilon_{pqr}\varepsilon_{p'q'r'}R_{pp'}R_{qq'}R_{rr'} = 6\det R$ (the Cauchy--Binet formula), which gives $S_3 = \tfrac{6}{16}\det R$. For four factors, each of the four squared determinants contributes $6\det R$. Two different determinants share two vectors, and their product has the mean $\pm\varepsilon_{pqr}\varepsilon_{p'q'r'}R_{pp'}R_{qq'}v_rv_{r'} = \pm 2\,\mathbf{v}^{\mathsf{T}}\mathrm{cof}(R)\,\mathbf{v}$. After the shared vectors are moved to the same positions, the sign is positive for four of the six pairs and negative for the pairs $(D_{lmn}, D_{kln})$ and $(D_{kmn}, D_{klm})$. Hence $\mathbb{E}[(D_{lmn} + D_{kmn} + D_{kln} + D_{klm})^2] = 24\det R + 8\,\mathbf{v}^{\mathsf{T}}\mathrm{cof}(R)\,\mathbf{v}$, and $S_4$ is one sixty-fourth of this value. The matrix $R - \mathbf{v}\mathbf{v}^{\mathsf{T}} = \mathbb{E}[(\mathbf{a} - \mathbf{v})(\mathbf{a} - \mathbf{v})^{\mathsf{T}}]$ is a covariance matrix, so by the matrix determinant lemma $0 \leq \det(R - \mathbf{v}\mathbf{v}^{\mathsf{T}}) = \det R - \mathbf{v}^{\mathsf{T}}\mathrm{cof}(R)\,\mathbf{v}$, and thus $S_4 \leq \tfrac{1}{2}\det R$. Finally, $R \geq 0$ and $\mathrm{Tr}\,R = \mathbb{E}|\mathbf{a}|^2 \leq 1$, and the inequality between the arithmetic and geometric means of the eigenvalues of $R$ gives $\det R \leq (\mathrm{Tr}\,R/3)^3 \leq 1/27$.
+\end{proof}
+
+\begin{theorem}[Separable state bounds]
+\label{prop:separable_bounds}
+This is the result of section~4 of the paper~\cite{Paper}: the bounds (13) of the paper hold for every two-qubit separable state and are attained.
+\end{theorem}
+
+\begin{proof}
+For a separable decomposition of $\rho$, lemma~\ref{lem:qubit_ensemble} applied to both parties gives $S_3^A, S_3^B \leq 1/72$ and $S_4^A, S_4^B \leq 1/54$, and equation~\eqref{eq:CS_bound} gives $|C_3| \leq 2/72 = 1/36$ and $|C_4| \leq 2/54 = 1/27$.
+
+The extrema are achieved by equal mixtures of three mutually unbiased basis (MUB) product states. Let us define the qubit MUB:
+\begin{equation}
+|z_\pm\rangle \equiv |0/1\rangle; \quad |x_\pm\rangle \equiv |\pm\rangle; \quad |y_\pm\rangle = \tfrac{1}{\sqrt{2}}(|0\rangle \pm i|1\rangle).
+\end{equation}
+The extremal states are given by
+\begin{align}
+\rho_+ &= \tfrac{1}{3}\bigl(|z_+z_+\rangle\langle z_+z_+| + |x_+x_+\rangle\langle x_+x_+| \nonumber\\
+&\qquad + |y_+y_+\rangle\langle y_+y_+|\bigr), \label{eq:rho_plus}\\
+\rho_- &= \tfrac{1}{3}\bigl(|z_+z_-\rangle\langle z_+z_-| + |x_+x_-\rangle\langle x_+x_-| \nonumber\\
+&\qquad + |y_+y_-\rangle\langle y_+y_-|\bigr). \label{eq:rho_minus}
+\end{align}
+Direct calculation shows that $C_3(\rho_\pm) = \pm 1/36$ and $C_4(\rho_\pm) = \pm 1/27$, so both values are attained. In the language of lemma~\ref{lem:qubit_ensemble}, the Bloch vectors of each party are $\pm\mathbf{e}_x$, $\pm\mathbf{e}_y$ and $\pm\mathbf{e}_z$ with equal weights, so that $R = \mathbb{I}/3$, $|\mathbf{v}|^2 = 1/3$ and $\det(R - \mathbf{v}\mathbf{v}^{\mathsf{T}}) = 0$. Thus, all inequalities in equation~\eqref{eq:qubit_S} and in the Cauchy--Schwarz step become equalities.
+\end{proof}
+
+Next, we show that a mixture of two product states, $\rho = p\,|a_1 b_1\rangle\langle a_1 b_1| + (1-p)\,|a_2 b_2\rangle\langle a_2 b_2|$, has $C_k = 0$ for all $k$. Indeed, the two Bloch vectors of each party can be rotated by a local unitary into the $xz$ plane, where both local states are real matrices, so that every trace in equation~\eqref{eq:ensemble} is real.
+
+For $C_3$, the theorem can also be derived from the correlation tensor. A product state has the correlation tensor $T = \mathbf{a}\mathbf{b}^{\mathsf{T}}$ with $|\mathbf{a}|, |\mathbf{b}| \leq 1$, and thus $\|T\|_1 = |\mathbf{a}||\mathbf{b}| \leq 1$, where $\|\cdot\|_1$ is the trace norm. Since $T$ is linear in $\rho$, the triangle inequality gives $\|T\|_1 \leq 1$ for every separable state, which is the criterion of Ref.~\cite{deVicente2007} for two qubits. We denote by $\sigma_1, \sigma_2, \sigma_3$ the singular values of $T$. The inequality between the arithmetic and geometric means gives $\lvert\det T\rvert = \sigma_1\sigma_2\sigma_3 \leq (\|T\|_1/3)^3 \leq 1/27$, and with $C_3 = \tfrac{3}{4}\det T$ we obtain $|C_3| \leq 1/36$. Equality requires $\sigma_1 = \sigma_2 = \sigma_3 = 1/3$, which holds for $\rho_\pm$ and for the Werner state at $p = 1/3$. This argument does not extend to $C_4 = \tfrac{3}{4}\det T + \tfrac{1}{4}\,\mathbf{r}^{\mathsf{T}}\mathrm{cof}(T)\,\mathbf{s}$ (section~\ref{subsec:C4_detT}), because the trace norm of $T$ does not control the bilinear term.
+
+As an independent check, numerical maximization of $|C_3|$ and $|C_4|$ over separable mixtures of $m = 2, \ldots, 6$ product states, with 250 to 300 random restarts for each $m$, attains $1/36$ and $1/27$ and never exceeds them. Since every separable two-qubit state is a mixture of at most four product states~\cite{Sanpera1998,Wootters1998}, this covers the whole separable set. We also checked lemmas~\ref{lem:ensemble} and~\ref{lem:qubit_ensemble} on random ensembles, in dimensions up to $3 \times 4$ for lemma~\ref{lem:ensemble}, and found agreement to machine precision.
+
+The physical interpretation is that the MUB structure maximizes the ``chirality contrast'' arising from cross-terms in the multi-copy expansion. For correlated MUB choices ($\rho_+$), the phases constructively interfere to give $C_k > 0$. For anti-correlated choices ($\rho_-$), they destructively interfere to give $C_k < 0$.
+
+\subsubsection{Extremal separable state}
+\label{sec:extremal_sep_state}
+
+The extremal states $\rho_\pm$ can be written in a particularly transparent canonical form in the Bloch representation. By applying local unitaries that diagonalize the correlation tensor $T$, we bring both states to the form
+\begin{equation}\label{eq:canonical_sep}
+  T = \operatorname{diag}\!\left(\tfrac{1}{3},\; \tfrac{1}{3},\; \pm\tfrac{1}{3}\right), \qquad
+  \mathbf{a} = \mathbf{b} = \left(\tfrac{1}{\sqrt{3}},\; 0,\; 0\right).
+\end{equation}
+This canonical form exhibits an equipartition of the purity constraint. In particular, we have
+\begin{equation}
+  \begin{aligned}
+  &|\mathbf{a}|^2 = |\mathbf{b}|^2 = \|T\|_F^2 = \frac{1}{3}, \\
+  &\operatorname{Tr}[\rho^2] = \frac{1 + |\mathbf{a}|^2 + |\mathbf{b}|^2 + \|T\|_F^2}{4} = \frac{1}{2}.
+  \end{aligned}
+\end{equation}
+
+For $\rho_-$ (the anti-correlated MUB state, with $C_4 = -1/27$), the density matrix in the computational basis can be written in the exact form
+\begin{equation}\label{eq:rho_star_matrix}
+  \rho_- = \frac{1}{12}\begin{pmatrix}
+    2 & \sqrt{3} & \sqrt{3} & 0 \\
+    \sqrt{3} & 4 & 2 & \sqrt{3} \\
+    \sqrt{3} & 2 & 4 & \sqrt{3} \\
+    0 & \sqrt{3} & \sqrt{3} & 2
+  \end{pmatrix},
+\end{equation}
+with eigenvalues $(\tfrac{2}{3}, \tfrac{1}{6}, \tfrac{1}{6}, 0)$ and partial-transpose eigenvalues $(\tfrac{1}{3}+\tfrac{\sqrt{3}}{6}, \tfrac{1}{3}, \tfrac{1}{3}-\tfrac{\sqrt{3}}{6}, 0)$. The moment invariants are $I_4 = 43/216$, $\mu_4 = 35/216$, yielding $C_4 = -1/27$ exactly.
+
+The state belongs to a continuous one-parameter family: replacing $\mathbf{a} = (\sqrt{1/3-z^2},\, 0,\, z)$ and $\mathbf{b} = (\sqrt{1/3-z^2},\, 0,\, -z)$ for any $z \in [0, 1/\sqrt{3})$ preserves $|C_4| = 1/27$ and $\mathcal{N} = 0$, since only the combination $|\mathbf{a}|^2 = |\mathbf{b}|^2 = 1/3$ enters the moment calculation (given $t_1 = t_2$). Because of the degeneracy $t_1 = t_2$, the vector $\mathbf{a}$ can be rotated in the $xy$-plane without affecting $C_4$.
+
+\paragraph{Correlation analysis.} Despite being separable, $\rho_-$ carries significant quantum correlations. Its quantum discord is $D(B|A) = 0.142$ and its geometric discord is $D_G = 1/18$ (matching the Werner state at $p = 1/3$). Its $\ell_1$-coherence is $1.488$, its relative entropy of coherence is $2/3$, and its mutual information is $I(A{:}B) = 0.236$, of which $60\%$ is quantum discord. It does not violate the Clauser--Horne--Shimony--Holt (CHSH) inequality ($\max\langle\mathcal{B}\rangle = 2\sqrt{2/9} \approx 0.943$), and its concurrence vanishes ($\mathcal{C} = 0$), confirming separability. The state thus maximizes the ``quantum-but-not-entangled'' chirality: it has the largest possible $|C_4|$ among all states with zero negativity.
+
+\paragraph{Extension to $2 \times 3$.} The state $\rho_-$ can be embedded into $\mathbb{C}^2 \otimes \mathbb{C}^3$ (with the third dimension of subsystem $B$ unused), and this embedding preserves $|C_4| = 1/27$ and $\mathcal{N} = 0$. Lemma~\ref{lem:ensemble} holds in any dimension, so theorem~\ref{prop:separable_bounds} extends to a qubit--qutrit state whenever its qutrit states $B_j$ obey $S_3^B \leq 1/72$ and $S_4^B \leq 1/54$. This is the case, e.g., when all $B_j$ act on a common two-dimensional subspace, in particular when $\mathrm{rank}\,\rho_B \leq 2$, where lemma~\ref{lem:qubit_ensemble} applies. We have no analytic proof of these inequalities for general qutrit states. In section~\ref{sec:C3_qutrit}, we bound $C_3$ and $C_4$ for all qubit--qutrit states by a different, computer-assisted argument. Independently, numerical optimization over native $2 \times 3$ separable states ($1.5\times 10^4$ local optimizations, $3000$ for each $n = 2, \ldots, 6$ product terms; the largest values are $27|C_4| = 1.000000000000005$ and $36|C_3| = 1.00000000000001$, both reached at $n = 3$) has not exceeded $1/27$ and $1/36$. For $d_B \geq 4$, we have no proof, and the bounds $|C_3| \leq 1/36$ and $|C_4| \leq 1/27$ for separable $2 \times d_B$ states remain a conjecture. In support of it, we maximized and minimized $C_3$ and $C_4$ over separable mixtures of $K \in \{3, 4, 2d_B, 4d_B\}$ product states for $d_B = 2, \ldots, 6$ and 8, with at least 900 local optimizations for each $d_B$, order and sign. All extrema agree with $\pm 1/36$ and $\pm 1/27$ to within $5 \times 10^{-15}$, i.e., the maximum does not grow with $d_B$. The same holds for separable $3 \times 3$, $3 \times 4$, $4 \times 4$ and $5 \times 5$ states (at least 1200 local optimizations each). Section~\ref{sec:sep_higher_dim} reduces all these bounds to a lemma on symmetric separable states, proves $|C_3| \leq 1/36 + 2.25 \times 10^{-5}$ for separable two-qutrit states and states the remaining conjectures.
+
+To summarize, we have shown that product states have $C_k = 0$ for all $k$ and that all separable two-qubit states satisfy $|C_3| \leq 1/36$ and $|C_4| \leq 1/27$. For pure states, the converse holds, since $C_4 = 0$ if and only if the state is a product state (lemma~\ref{lem:C4_pure_detailed}).
+
+\subsubsection{Qubit--qutrit bounds on \texorpdfstring{$C_3$ and $C_4$}{C3 and C4}}
+\label{sec:C3_qutrit}
+
+For qubit--qutrit states, lemma~\ref{lem:ensemble} holds, but we do not have an analytic proof of the bound $S_3^B \leq 1/72$ for general qutrit ensembles, and section~\ref{sec:sep_higher_dim} gives it only up to $1.13 \times 10^{-5}$. Two special cases follow directly. If $\mathrm{rank}\,\rho_B \leq 2$, all $B_j$ act on a two-dimensional subspace, and the proof of theorem~\ref{prop:separable_bounds} applies. If $\rho$ is a mixture of at most three product states, only the index triples with three different indices contribute to equation~\eqref{eq:ensemble}, and all six of them give the same product $\mathrm{Im}\,\alpha\;\mathrm{Im}\,\beta$. For pure states, $\mathrm{Im}\langle\psi_1|\psi_2\rangle\langle\psi_2|\psi_3\rangle\langle\psi_3|\psi_1\rangle = \mathrm{Im}\langle\psi_1|\Pi_2\Pi_3|\psi_1\rangle$, with $\Pi_j = |\psi_j\rangle\langle\psi_j|$, is bounded in modulus by $\tfrac{1}{2}\|[\Pi_2, \Pi_3]\| = \tfrac{1}{2}\sqrt{x(1-x)} \leq \tfrac{1}{4}$ in any dimension, where $x = |\langle\psi_2|\psi_3\rangle|^2$. The same bound holds for mixed states, since the trace is linear in each factor. Hence $|C_3| \leq 12\,p_1p_2p_3/16 \leq 1/36$. For general states, we use a different route, which starts from the following matrix forms of $C_3$ and $C_4$.
+
+\begin{lemma}[Matrix forms of $C_3$ and $C_4$]
+\label{lem:Dform}
+Let $\rho$ be a state of a qubit $A$ and a qudit $B$, and let $P = \mathbb{I} \otimes \rho_B$ and $D = P - 2\rho$. Then $\mathrm{Tr}_A D = 0$,
+\begin{equation}
+C_3(\rho) = \tfrac{1}{4}\,\mathrm{Tr}\,D^3,
+\label{eq:C3_Dform}
+\end{equation}
+\begin{equation}
+C_4(\rho) = \tfrac{1}{2}\,\mathrm{Tr}\,(P D^3),
+\label{eq:C4_Dform}
+\end{equation}
+$\rho \geq 0$ if and only if $D \leq P$, and $\rho^{T_A} \geq 0$ if and only if $D \geq -P$. Conversely, for every state $\rho_B$ and every Hermitian $D$ with $\mathrm{Tr}_A D = 0$ and $-P \leq D \leq P$, the operator $(P - D)/2$ is a PPT state with the reduced state $\rho_B$.
+\end{lemma}
+
+\begin{proof}
+For a qubit operator $X$, we have $\sigma_y X^{\mathsf{T}} \sigma_y = \mathrm{Tr}(X)\,\mathbb{I} - X$. Applying this identity to the qubit factors of $\rho$ gives
+\begin{equation}
+\rho^{T_A} = (\sigma_y \otimes \mathbb{I})(P - \rho)(\sigma_y \otimes \mathbb{I}).
+\end{equation}
+Since $\rho = (P - D)/2$ and $P - \rho = (P + D)/2$, this proves the two equivalences. Further, $\mathrm{Tr}_A D = 2\rho_B - 2\rho_B = 0$, and
+\begin{equation}
+C_3 = \tfrac{1}{8}\bigl[\mathrm{Tr}(P + D)^3 - \mathrm{Tr}(P - D)^3\bigr] = \tfrac{3}{4}\,\mathrm{Tr}(P^2 D) + \tfrac{1}{4}\,\mathrm{Tr}\,D^3,
+\end{equation}
+where $\mathrm{Tr}(P^2 D) = \mathrm{Tr}_B[\rho_B^2\,\mathrm{Tr}_A D] = 0$. In the same way, $C_4 = \tfrac{1}{16}[\mathrm{Tr}(P + D)^4 - \mathrm{Tr}(P - D)^4]$, and only the products with an odd number of factors $D$ remain, each twice. By the cyclicity of the trace, each of the four products with one factor $D$ gives $\mathrm{Tr}(P^3 D) = \mathrm{Tr}_B[\rho_B^3\,\mathrm{Tr}_A D] = 0$, and each of the four products with three factors $D$ gives $\mathrm{Tr}(P D^3)$. Hence $C_4 = \tfrac{8}{16}\,\mathrm{Tr}(P D^3)$, which is equation~\eqref{eq:C4_Dform}. The converse follows from $\mathrm{Tr}_A (P - D)/2 = \rho_B$.
+\end{proof}
+
+For $2 \times 3$ systems, a state is separable if and only if it is PPT~\cite{PhysRevLett.77.1413,HORODECKI19961}. Moreover, $\rho^{T_A}$ is again a separable state, and $C_k(\rho^{T_A}) = -C_k(\rho)$, since the partial transposition exchanges $\mu_k$ and $I_k$. Hence it suffices to bound $\mathrm{Tr}\,D^3$ and $\mathrm{Tr}(P D^3)$ from above under the constraints of lemma~\ref{lem:Dform}, and the bounds $|C_3| \leq 1/36$ and $|C_4| \leq 1/27$ are equivalent to $\mathrm{Tr}\,D^3 \leq 1/9$ and $\mathrm{Tr}(P D^3) \leq 2/27$. For $\rho_B = \mathbb{I}/3$, the two forms give $C_4 = \tfrac{2}{3}\,C_3$.
+
+We write $D = \sum_{i = x, y, z} \sigma_i \otimes M_i$ with Hermitian $3 \times 3$ matrices $M_i$, which is possible since $\mathrm{Tr}_A D = 0$. Local unitaries preserve $C_3$ (section~\ref{sec:LU_invariance}) and the PPT property, and we use them to fix the gauge. A unitary on $B$ gives $\rho_B = \mathrm{diag}(s_1, s_2, s_3)$. A unitary on $A$ rotates the triple $(M_x, M_y, M_z)$ as a vector by an arbitrary rotation $R \in SO(3)$, and we choose $R$ such that the vector $(\mathrm{Tr}\,M_x, \mathrm{Tr}\,M_y, \mathrm{Tr}\,M_z)$ points along the $z$ axis, i.e., $\mathrm{Tr}\,M_x = \mathrm{Tr}\,M_y = 0$. Diagonal phases on $B$ keep $\rho_B$ diagonal and make $(M_z)_{01}$ and $(M_z)_{12}$ real. Finally, a rotation about the $z$ axis gives $\mathrm{Re}\,(M_y)_{01} = 0$. This leaves 25 real variables $x_1, \ldots, x_{25}$, namely $s_1, s_2, s_3$, eight parameters of $M_x$, seven of $M_y$ and seven of $M_z$, where the traceless diagonal parts are expanded in $\mathrm{diag}(1, -1, 0)$ and $\mathrm{diag}(0, 1, -1)$. Since $\|P\| \leq 1$, the constraints give $\|D\| \leq 1$, and thus $\|M_i\| = \|\tfrac{1}{2}\mathrm{Tr}_A[(\sigma_i \otimes \mathbb{I})D]\| \leq 1$. Every variable is a real or imaginary part of a matrix element of $M_i$ or of $\rho_B$, up to sign, and therefore $|x_a| \leq 1$ on the feasible set. We denote by $G_\pm(x)$ the real symmetric $12 \times 12$ matrices that represent $P \mp D$. They are linear in $x$, and $G_\pm \geq 0$ if and only if $P \mp D \geq 0$. With $t = s_1 + s_2 + s_3$, the feasible set is given by $t = 1$, $s_i \geq 0$ and $G_\pm(x) \geq 0$.
+
+\begin{theorem}[Qubit--qutrit bounds on $C_3$ and $C_4$]
+\label{thm:C3_qutrit}
+Every separable qubit--qutrit state satisfies
+\begin{equation}
+|C_3| \leq \frac{1}{36} + \delta, \qquad \delta < 1.0004 \times 10^{-6},
+\label{eq:C3_qutrit}
+\end{equation}
+and
+\begin{equation}
+|C_4| \leq \frac{1}{27} + \delta', \qquad \delta' < 9.53 \times 10^{-8}.
+\label{eq:C4_qutrit}
+\end{equation}
+The values $1/36$ and $1/27$ are attained by the states $\rho_\pm$ of equations~\eqref{eq:rho_plus} and~\eqref{eq:rho_minus} embedded in a two-dimensional subspace of the qutrit.
+\end{theorem}
+
+\begin{proof}[Proof of inequality~\eqref{eq:C3_qutrit}]
+The proof rests on the polynomial identity
+\begin{equation}
+\gamma\,t^5 - t^2\,\mathrm{Tr}\,D^3 = \sum_{i=1}^{3} s_i\, v^{\mathsf{T}} Z_i\, v + \sum_{\pm} \bigl\langle G_\pm,\, (v \otimes \mathbb{I}_{12})^{\mathsf{T}}\, W_\pm\, (v \otimes \mathbb{I}_{12}) \bigr\rangle + r(x),
+\label{eq:certificate}
+\end{equation}
+where $v$ is the vector of the 325 monomials of degree two in $x$, $Z_i$ and $W_\pm$ are positive semidefinite Gram matrices, $\langle X, Y \rangle = \mathrm{Tr}(XY)$, and $r(x) = \sum_\alpha r_\alpha x^\alpha$ is a remainder. Both sides are homogeneous polynomials of degree five, and $r$ is defined as their difference, so that equation~\eqref{eq:certificate} holds identically in $x$. This is a degree-five certificate of the Positivstellensatz type, in which the matrix inequalities $G_\pm \geq 0$ enter as in the matrix version of Putinar's theorem~\cite{Putinar1993,Scherer2006}, and it is a member of the sum-of-squares hierarchy of Refs.~\cite{Lasserre2001,Parrilo2003}. On the feasible set, $s_i \geq 0$ and $v^{\mathsf{T}} Z_i v \geq 0$, and every term of the second sum is the trace of a product of two positive semidefinite matrices, which is nonnegative. Since $t = 1$ and every monomial obeys $|x^\alpha| \leq 1$, we obtain
+\begin{equation}
+\mathrm{Tr}\,D^3 \leq \gamma + \sum_\alpha |r_\alpha|.
+\label{eq:certificate_bound}
+\end{equation}
+
+We find $Z_i$ and $W_\pm$ by semidefinite programming that minimizes $\gamma$ (MOSEK~\cite{MOSEK}). The group $\mathbb{Z}_2^4$ generated by the sign changes of two basis vectors of the qutrit, by the rotation by $\pi$ about the $z$ axis on the qubit and by complex conjugation preserves the gauge and acts on the variables by sign changes. It splits the Gram matrices into 80 blocks~\cite{Gatermann2004}, the largest of size $255 \times 255$, and leaves 8285 linear constraints, one for each invariant monomial of degree five. The solver returns $9\gamma = 1 + 5.8 \times 10^{-8}$. We round $\gamma$ up to $\gamma = 22222223513/(2 \times 10^{11})$, write every block as $LL^{\mathsf{T}}$ and replace $L$ by $2^{-56}$ times an integer matrix, in the spirit of the rational rounding of Ref.~\cite{Peyrl2008}. The rounded Gram matrices are positive semidefinite exactly by construction. We then compute every coefficient $r_\alpha$ in exact rational arithmetic, which gives $\max_\alpha |r_\alpha| = 1.75 \times 10^{-7}$ and $\sum_\alpha |r_\alpha| = 4.0 \times 10^{-6}$. The remainder comes from the finite accuracy of the solver, not from the rounding. Equation~\eqref{eq:certificate_bound} then gives $\mathrm{Tr}\,D^3 \leq 0.1111151127$, and with equation~\eqref{eq:C3_Dform} we obtain $C_3 \leq (\gamma + \sum_\alpha |r_\alpha|)/4 = 1/36 + \delta$, where the exact rational value of $\delta$ is smaller than $1.0004 \times 10^{-6}$. The lower bound follows from $C_3(\rho^{T_A}) = -C_3(\rho)$. The embedded states $\rho_\pm$ have $C_3 = \pm 1/36$ by theorem~\ref{prop:separable_bounds}.
+\end{proof}
+
+The certificate is tight up to $\delta$. At the extremal state, the right-hand side of equation~\eqref{eq:certificate} without $r$ equals $4.7 \times 10^{-9}$. Certificates of lower degree are not sufficient. Degree three gives $9\gamma = 1.275$, and degree four gives at best $9\gamma = 9/8$, also with the gauge fixed and with the eigenvalues of $\rho_B$ ordered. Without the gauge fixing, the degree-five program has 30 variables and exceeds 90~GB of memory, whereas with it the solver needs about 7~min and 20~GB on 20 threads. The certificate does not prove the exact value $1/36$, for which an exact rational or algebraic certificate on the face of the extremal states would be needed. For $C_4$, a certificate of the same kind is given below.
+
+The verification is independent of the code that solves the semidefinite program. It builds $G_\pm$ and $\mathrm{Tr}\,D^3$ from the definitions in integer arithmetic, expands all blocks of the rounded certificate ($2.39 \times 10^6$ terms) and computes $r$ exactly, which takes about 2~s. As checks that are not part of the proof, equation~\eqref{eq:certificate} evaluated in floating point at random states brought to the gauge holds to $4 \times 10^{-16}$, which also tests the gauge fixing, the embedded state $\rho_+$ gives $C_3 = 1/36$ both from the definition and from equation~\eqref{eq:C3_Dform}, and lowering $\gamma$ to $0.111$ makes the verification fail. The certificate (a file of 14~MB with the SHA-256 checksum beginning with \texttt{71c15521}) and the verification script are part of the repository (\texttt{data/certificate\_C3\_2x3/} and \texttt{code/theory/certificates/verify\_certificate\_C3\_2x3.py}).
+
+\begin{proof}[Proof of inequality~\eqref{eq:C4_qutrit}]
+We use the same gauge, the same variables $x$ and the same matrices $G_\pm$, and we replace $t^2\,\mathrm{Tr}\,D^3$ in equation~\eqref{eq:certificate} by $t\,\mathrm{Tr}(P D^3)$. Here $\mathrm{Tr}(P D^3)$ is a homogeneous polynomial of degree four in $x$ with 91 monomials, all invariant under the group $\mathbb{Z}_2^4$. The certificate has the form of equation~\eqref{eq:certificate}, with the same multipliers $s_i$, the same vector $v$ of quadratic monomials and positive semidefinite Gram matrices $Z_i$ and $W_\pm$. The same argument as above gives
+\begin{equation}
+\mathrm{Tr}(P D^3) \leq \gamma + \sum_\alpha |r_\alpha|.
+\label{eq:certificate_bound_C4}
+\end{equation}
+The symmetry again splits the Gram matrices into 80 blocks, the largest of size $255 \times 255$, with 8285 linear constraints. The solver returns $27\gamma/2 = 1 + 1.8 \times 10^{-8}$. We round $\gamma$ up to $\gamma = 9259259429/(1.25 \times 10^{11})$ and every Gram factor to $2^{-56}$ times an integer matrix as above, and the exact remainder has $\max_\alpha |r_\alpha| = 2.86 \times 10^{-9}$ and $\sum_\alpha |r_\alpha| = 1.89 \times 10^{-7}$. Equation~\eqref{eq:certificate_bound_C4} then gives $\mathrm{Tr}(P D^3) \leq 0.0740742646$, and with equation~\eqref{eq:C4_Dform} we obtain $C_4 \leq (\gamma + \sum_\alpha |r_\alpha|)/2 = 1/27 + \delta'$, where the exact rational value of $\delta'$ is smaller than $9.53 \times 10^{-8}$. The lower bound follows from $C_4(\rho^{T_A}) = -C_4(\rho)$, and the embedded states $\rho_\pm$ have $C_4 = \pm 1/27$ by theorem~\ref{prop:separable_bounds}.
+\end{proof}
+
+This certificate is also tight up to its $\delta'$. At the extremal state, the right-hand side of the identity without $r$ equals $1.5 \times 10^{-9}$. The certificate of degree four gives only $27\gamma/2 = 1.164$. The solver needs about 13~min on 8 threads. The verification script is independent of the code that solves the semidefinite program, as for $C_3$. It builds $G_\pm$ and $\mathrm{Tr}(P D^3)$ from the definitions in integer arithmetic, expands all blocks ($2.39 \times 10^{6}$ terms) and computes $r$ exactly. As checks that are not part of the proof, the identity evaluated in floating point at random states brought to the gauge and equation~\eqref{eq:C4_Dform} with $C_4$ computed from its definition hold to $1.4 \times 10^{-16}$, the embedded state $\rho_+$ gives $C_4 = 1/27$, and lowering $\gamma$ to $0.0739$ makes the verification fail. Equation~\eqref{eq:C4_Dform} also holds on 200 random states for each $d = 2, \ldots, 5$ with deviations below $10^{-15}$. The certificate (a file of 14~MB with the SHA-256 checksum beginning with \texttt{a01d42af}, \texttt{data/certificate\_C4\_2x3/}) and its verification script (\texttt{code/theory/certificates/verify\_certificate\_C4\_2x3.py}) are part of the repository.
+
+\subsubsection{Pure-state completeness}
+
+Let us now show that, for pure states, $C_4 \neq 0$ is both necessary and sufficient for entanglement.
+
+\begin{lemma}[Chirality correction for pure states]
+\label{lem:C4_pure_detailed}
+Let $|\psi\rangle$ be a pure bipartite state with Schmidt decomposition:
+\begin{equation}
+\begin{aligned}
+|\psi\rangle &= \sum_{k=0}^{r-1} \sqrt{p_k} \, |k\rangle_A |k\rangle_B, \\
+&\quad \text{where } p_k > 0,\; \sum_k p_k = 1,\; r \leq \min(d_A, d_B).
+\end{aligned}
+\end{equation}
+For two-qubit systems (where $r \leq 2$), the chirality correction satisfies:
+\begin{equation}
+C_4 = -4p_0 p_1 (1 - p_0 p_1) = -4\mathcal{N}^2(1 - \mathcal{N}^2),
+\end{equation}
+where $\mathcal{N} = \sqrt{p_0 p_1}$ is the negativity. Thus $C_4 = 0$ for product states ($r = 1$) and $C_4 < 0$ for all entangled states ($r = 2$, both $p_0, p_1 > 0$).
+\end{lemma}
+
+\begin{proof}
+For any pure state $\rho = |\psi\rangle\langle\psi|$, we have $I_k = \mathrm{Tr}[\rho^k] = 1$ for all $k$. With Schmidt coefficients $\sqrt{p_i}$, the partial transpose has eigenvalues $\{p_i\}$ together with $\{\pm\sqrt{p_i p_j}\}_{i<j}$. Thus, $\mu_4 = \sum_i p_i^4 + 2\sum_{i<j} p_i^2 p_j^2 = (\sum_i p_i^2)^2 = (\mathrm{Tr}[\rho_A^2])^2$ and therefore
+\begin{equation}
+C_4 = \bigl(\mathrm{Tr}[\rho_A^2]\bigr)^2 - 1
+\end{equation}
+in every dimension, which vanishes if and only if $\rho_A$ is pure, that is, if and only if $|\psi\rangle$ is a product state. For the parametric family $|\psi(\theta)\rangle = \cos(\theta/2)|00\rangle + \sin(\theta/2)|11\rangle$, the partial-transpose eigenvalues are $\cos^2(\theta/2)$, $\sin^2(\theta/2)$, $+\frac{1}{2}\sin\theta$, $-\frac{1}{2}\sin\theta$, which gives
+\begin{equation}
+\mu_4 = \cos^8(\theta/2) + \sin^8(\theta/2) + \frac{1}{8}\sin^4\theta,
+\end{equation}
+and after simplification
+\begin{equation}
+C_4(\theta) = \mu_4 - 1 = -\sin^2\!\theta\left(1 - \frac{\sin^2\!\theta}{4}\right).
+\end{equation}
+Substituting $\sin\theta = 2\sqrt{p_0 p_1}$ and $p_0 p_1 = \mathcal{N}^2$ gives the stated expression, which is negative for every entangled pure state, since $0 < \mathcal{N} \leq 1/2$.
+\end{proof}
+
+\paragraph{Werner states.}
+
+The Werner state~\cite{Werner1989} is defined as
+\begin{equation}
+\rho_W(p) = p|\Psi^-\rangle\langle\Psi^-| + \frac{1-p}{4}\mathbb{I}_4, \quad p \in [0,1].
+\end{equation}
+It is separable for $p \leq 1/3$ and entangled for $p > 1/3$, with negativity $\mathcal{N}(p) = \max\{0, (3p-1)/4\}$.
+
+The partial-transpose eigenvalues are $(1+p)/4$ (triple) and $(1-3p)/4$ (singlet). The moments are
+\begin{align}
+I_4(p) &= \frac{(1+3p)^4 + 3(1-p)^4}{256}, \\
+\mu_4(p) &= \frac{3(1+p)^4 + (1-3p)^4}{256}.
+\end{align}
+Thus, the chirality correction reads
+\begin{equation}
+C_4(p) = \mu_4 - I_4 = -\frac{3p^3}{4}.
+\end{equation}
+
+The correction $C_4(p) = -3p^3/4$ vanishes at $p = 0$, reaches $-3/4$ at $p = 1$ (Bell state), and is negative for all $p > 0$, including separable Werner states ($p \leq 1/3$), where $C_4(1/3) = -1/36 \approx -0.028$.
+
+The value $|C_4| = 1/36$ at $p = 1/3$ lies within the separable bound $|C_4| \leq 1/27$ (theorem~\ref{prop:separable_bounds}), which the Werner states do not saturate. The extrema $C_4 = \pm 1/27$ are achieved by the rank-3 MUB mixtures \eqref{eq:rho_plus}--\eqref{eq:rho_minus}.
+
+\subsubsection{Completeness theorem}
+
+\begin{theorem}[Completeness for pure states]
+\label{thm:completeness_final}
+For pure $2 \times 2$ (qubit--qubit) and $2 \times 3$ (qubit--qutrit) states:
+\begin{equation}
+C_4 \neq 0 \quad \Longleftrightarrow \quad |\psi\rangle \text{ is entangled}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\textbf{($\Rightarrow$) If $C_4 \neq 0$, then $|\psi\rangle$ is entangled.}
+
+By proposition~\ref{prop:product_C4}, every product state has $C_4 = 0$. By taking the contrapositive, we find that if $C_4 \neq 0$, then the state is not a product state, and hence it is entangled (since for pure states, separable = product).
+
+\textbf{($\Leftarrow$) If $|\psi\rangle$ is entangled, then $C_4 \neq 0$.}
+
+By the proof of lemma~\ref{lem:C4_pure_detailed}, $C_4 = (\mathrm{Tr}\,\rho_A^2)^2 - 1$ in every dimension, which is strictly negative whenever $\rho_A$ is mixed, i.e., whenever the state is entangled.
+\end{proof}
+
+\textbf{Remark on mixed states.} For mixed states, $C_4$ is not a complete entanglement witness (theorem~\ref{prop:separable_bounds}). The negativity $\mathcal{N}$, reconstructed from $\{\mu_2, \mu_3, \mu_4\}$ via Newton--Girard identities, provides the complete entanglement test for $2 \times 2$ and $2 \times 3$ systems via the Peres--Horodecki theorem~\cite{PhysRevLett.77.1413,HORODECKI19961}.
+
+\subsubsection{Negativity}
+
+For pure two-qubit states, we have a direct algebraic relation between the chirality correction and the negativity:
+\begin{equation}
+C_4 = -4\mathcal{N}^2(1 - \mathcal{N}^2)
+\label{eq:C4_N_pure}
+\end{equation}
+
+This relation can be inverted, so that we obtain the negativity directly from chirality as
+\begin{equation}
+\mathcal{N} = \sqrt{\frac{1 - \sqrt{1+C_4}}{2}}
+\label{eq:N_from_C4}
+\end{equation}
+
+For the third-order correction, the pure-state relation is simpler:
+\begin{equation}
+C_3 = -3\mathcal{N}^2.
+\end{equation}
+
+For pure two-qubit states the negativity equals half the concurrence~\cite{Wootters1998}, $\mathcal{N} = \mathcal{C}/2$, so the chirality correction can also be expressed through the concurrence as $C_4 = -\mathcal{C}^2(1 - \mathcal{C}^2/4)$.
+
+\subsubsection{Correlation tensor}
+\label{subsec:C4_detT}
+
+For a general two-qubit state in the Fano form $\rho = \tfrac{1}{4}(I \otimes I + \mathbf{r}\cdot\bm{\sigma}\otimes I + I \otimes \mathbf{s}\cdot\bm{\sigma} + \sum_{ij} T_{ij}\,\sigma_i\otimes\sigma_j)$, with local Bloch vectors $\mathbf{r}$, $\mathbf{s}$ and correlation tensor $T$, we can relate the chirality correction to $\det T$ as follows.
+
+\begin{proposition}[$C_4$ and $\det T$ for states with vanishing Bloch vectors]
+\label{prop:C4_detT}
+For any two-qubit state with $\mathbf{r} = \mathbf{s} = \mathbf{0}$ (including all Bell-diagonal states and their local unitary rotations):
+\begin{equation}
+C_4 = \tfrac{3}{4}\det T.
+\label{eq:C4_detT_exact}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Any state with $\mathbf{r} = \mathbf{s} = \mathbf{0}$ has the form $\rho = \tfrac{1}{4}(I + \sum_{ij} T_{ij}\sigma_i\otimes\sigma_j)$. The singular value decomposition $T = U\,\mathrm{diag}(t_1,t_2,t_3)\,V^{\mathsf{T}}$ with $U, V \in \mathrm{SO}(3)$ can be implemented by local unitaries $U_A, U_B \in \mathrm{SU}(2)$ (via the standard SU(2)$\to$SO(3) homomorphism), transforming $\rho$ to a Bell-diagonal state $\rho' = \tfrac{1}{4}(I + \sum_i t_i\,\sigma_i\otimes\sigma_i)$. Since $C_4$ is LU-invariant (section~\ref{subsec:completeness}) and $\det T = t_1 t_2 t_3$ is preserved by $\mathrm{SO}(3)$ rotations on both sides, it suffices to verify the formula for Bell-diagonal states. For $\rho' = \sum_i p_i|\beta_i\rangle\langle\beta_i|$ with $T = \mathrm{diag}(t_1,t_2,t_3)$, $C_4 = \mu_4 - I_4$ matches $(3/4)t_1 t_2 t_3$ by direct eigenvalue calculation, and the general relation given below implies the same result. Numerical verification on $10^3$ random Bell-diagonal states shows agreement to machine precision.
+\end{proof}
+
+\paragraph{General states with nonzero Bloch vectors.} When both $\mathbf{r}$ and $\mathbf{s}$ are nonzero, the relation~\eqref{eq:C4_detT_exact} in general receives a correction. Since $C_4$ is LU-invariant, these corrections must be expressible in terms of the fundamental two-qubit LU invariants
+\begin{equation}
+\begin{split}
+\bigl\{\,&|\mathbf{r}|^2,\ |\mathbf{s}|^2,\ \mathrm{Tr}[T^{\mathsf{T}}T],\ \det T,\\
+&\mathbf{r}^{\mathsf{T}}T^{\mathsf{T}}T\mathbf{r},\ \mathbf{s}^{\mathsf{T}}TT^{\mathsf{T}}\mathbf{s},\ \mathbf{r}^{\mathsf{T}}T\mathbf{s},\ I_{14}\,\bigr\}.
+\end{split}
+\end{equation}
+The correction has the closed form $C_4 - \tfrac{3}{4}\det T = \tfrac{1}{4}\,\mathbf{r}^{\mathsf{T}}\mathrm{cof}(T)\,\mathbf{s} = \tfrac{1}{8}I_{14}$, with $I_{14} = \varepsilon_{ijk}\varepsilon_{lmn} r_i s_l T_{jm} T_{kn}$ and $\mathrm{cof}(T)$ the cofactor matrix of $T$. It follows from the moment--invariant relations of Ref.~\cite{BHLMZ2015}, equations (16)--(17), because $I_1 = \det T$ and $I_{14}$ are the only invariants there that change sign under partial transposition, and the same relations give $C_3 = \tfrac{3}{4}\det T$ for every two-qubit state. The correction is bilinear in $\mathbf{r}$ and $\mathbf{s}$ and vanishes whenever either Bloch vector vanishes. We checked both identities on $2 \times 10^3$ random two-qubit states to machine precision. For the experimentally relevant Bell-product mixtures $\rho(p) = (1{-}p)|\Phi^+\rangle\langle\Phi^+| + p|00\rangle\langle 00|$ (where $\mathbf{r} = \mathbf{s} = (0,0,p)$), the correction equals $C_4 - \tfrac{3}{4}\det T = -p^2(1-p)^2/4$, so that $|C_4 - \tfrac{3}{4}\det T| \leq 1/64$ across the full range $p \in [0,1]$, with the maximum at $p = 1/2$. Code that computes $C_k$ from its definition is part of the repository (\texttt{code/theory/max\_c\_sep\_2x3/find\_max\_c\_sep\_2x3.py}).
+
+\subsubsection{Scope and limitations}\label{subsubsec:scope_ppt}
+
+The pure-state completeness result relies on the fact that for pure bipartite states, separable $\Leftrightarrow$ product. For mixed states, the negativity $\mathcal{N}$ (computed from all three moments) provides the complete test (table~\ref{tab:scope}).
+
+In higher dimensions ($d_A \times d_B > 6$), \textbf{bound entangled states} exist~\cite{Horodecki1998bound,Horodecki1997,Bennett1999upb}: states that are entangled but have positive partial transpose ($\rho^{T_A} \geq 0$). For these states, $\mathcal{N} = 0$, and neither $C_3$ nor $C_4$ certifies entanglement. For any $d_A, d_B \geq 2$, the set of separable $d_A\times d_B$ states is convex, hence connected, and $C_k$ is continuous on it. It contains the embedded $2\times 2$ states with $C_3=\pm 1/36$ and $C_4=\pm 1/27$ (theorem~\ref{prop:separable_bounds}), so by the intermediate value theorem $C_3$ takes every value in $[-1/36,1/36]$ and $C_4$ every value in $[-1/27,1/27]$ on separable states. Every bound entangled state with $|C_3|\leq 1/36$ (or $|C_4|\leq 1/27$) therefore shares the value of $C_3$ (or of $C_4$) with some separable state; the argument applies to each $k$ separately, not to the pair. This holds for the $3\times 3$ Tiles state, for which $C_3=C_4=0$, also with white noise, for the Horodecki $2\times 4$ states, for which $C_k=0$ to numerical precision because $\rho^{T_A}$ is isospectral to $\rho$, for the Horodecki $3\times 3$ states $\rho_{\mathrm{H}}(a)$, $0<a<1$~\cite{Horodecki1997}, for which $-8.3\times 10^{-3} < C_3 < 0$ and $-5.5\times 10^{-3} < C_4 < 0$, with the largest magnitudes as $a \to 1$ (grid of $10^4$ values of $a$), and for the $3\times 3$ family $\tfrac{2}{7}|\psi_+\rangle\langle\psi_+| + \tfrac{\alpha}{7}\sigma_+ + \tfrac{5-\alpha}{7}\sigma_-$, $2 \leq \alpha \leq 4$, with $|\psi_+\rangle = (|00\rangle+|11\rangle+|22\rangle)/\sqrt{3}$, $\sigma_+ = \tfrac{1}{3}\sum_{i}|i,i{+}1\rangle\langle i,i{+}1|$ and $\sigma_- = \tfrac{1}{3}\sum_{i}|i{+}1,i\rangle\langle i{+}1,i|$ (indices mod 3), bound entangled for $\alpha > 3$~\cite{Horodecki1999activation}, for which $C_3 = -1.30\times 10^{-3}$ and $|C_4|\leq 1.3\times 10^{-3}$ (numerical evaluation). We do not know whether a PPT state can exceed the separable range, which is a conjecture like the bounds in dimensions above $2\times 3$; for $2\times 2$ and $2\times 3$ the PPT states are separable. Detecting bound entanglement requires techniques beyond partial-transpose moments and chirality, e.g., the range criterion~\cite{Horodecki1997}, in a measurable form that detects bound entanglement beyond spectral criteria~\cite{CompanionII}, or tailored entanglement witnesses~\cite{Lewenstein2000}. Table~\ref{tab:Ck_bounds} collects the ranges of $C_3$ and $C_4$ for the two-qubit state classes.
+
+\begin{table}[htbp]
+\centering
+\caption{Scope of the chirality correction as an entanglement indicator.}
+\label{tab:scope}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+System & Pure states: $C_4 \neq 0 \Leftrightarrow$ entangled & Mixed states: $\mathcal{N} > 0 \Leftrightarrow$ entangled \\
+\midrule
+$2 \times 2$ & \checkmark & \checkmark{} (Peres--Horodecki) \\
+$2 \times 3$ & \checkmark & \checkmark{} (Peres--Horodecki) \\
+$3 \times 3$+ & \checkmark & $\times$ (bound entanglement) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Chirality correction bounds for different state classes ($2 \times 2$).}
+\label{tab:Ck_bounds}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+State class & $C_3$ range & $C_4$ range & Example at extremum \\
+\midrule
+Product & $0$ & $0$ & $|00\rangle$ \\
+Rank-2 separable & $0$ & $0$ & $\tfrac{1}{2}|00\rangle\langle 00| + \tfrac{1}{2}|11\rangle\langle 11|$ \\
+General separable & $[-1/36, 1/36]$ & $[-1/27, 1/27]$ & MUB mixtures (theorem~\ref{prop:separable_bounds}) \\
+Entangled (pure) & $[-3/4, 0)$ & $[-3/4, 0)$ & Bell state: $C_4 = -3/4$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Separable bounds in higher dimensions}
+\label{sec:sep_higher_dim}
+
+Lemma~\ref{lem:ensemble} and equation~\eqref{eq:CS_bound} hold in any dimension, and they reduce the separable bounds to a quantity of a single party. For an ensemble $\mathcal{E} = \{p_j, \psi_j\}$ of pure states in $\mathbb{C}^d$, with $\Pi_j = |\psi_j\rangle\langle\psi_j|$, we define
+\begin{equation}
+S_k(\mathcal{E}) = \mathbb{E}\bigl[(\mathrm{Im}\,\mathrm{Tr}\,\Pi_{j_1} \cdots \Pi_{j_k})^2\bigr], \qquad s_k(d) = \sup_{\mathcal{E} \subset \mathbb{C}^d} S_k(\mathcal{E}),
+\label{eq:sk_def}
+\end{equation}
+where the supremum runs over all finite ensembles. Lemma~\ref{lem:qubit_ensemble} and the states $\rho_\pm$ give $s_3(2) = 1/72$ and $s_4(2) = 1/54$.
+
+\begin{theorem}[Reduction to symmetric separable states]
+\label{thm:reduction}
+Let $k \geq 3$. (i) Every separable state on $\mathbb{C}^{d_A} \otimes \mathbb{C}^{d_B}$ satisfies $|C_k| \leq 2\sqrt{s_k(d_A)\,s_k(d_B)}$. (ii) The largest value of $|C_k|$ over separable states on $\mathbb{C}^d \otimes \mathbb{C}^d$ equals $2s_k(d)$, and it is attained by a symmetric separable state $\Sigma = \sum_j p_j \Pi_j \otimes \Pi_j$. (iii) The quantity $s_k(d)$ is nondecreasing in $d$.
+\end{theorem}
+
+\begin{proof}
+Every local state is a mixture of pure states, and thus every separable state is a mixture of pure product states, $\rho = \sum_j p_j \Pi^A_j \otimes \Pi^B_j$. For such a decomposition, equation~\eqref{eq:CS_bound} gives $|C_k| \leq 2\sqrt{S_k^A S_k^B}$, where $S_k^A$ and $S_k^B$ are the values of $S_k$ for the two local ensembles, and this proves (i). For $\Sigma = \sum_j p_j \Pi_j \otimes \Pi_j$, lemma~\ref{lem:ensemble} with $A_j = B_j = \Pi_j$ gives
+\begin{equation}
+C_k(\Sigma) = 2 S_k(\mathcal{E}).
+\label{eq:C_sym}
+\end{equation}
+Together with (i), this shows that the supremum of $|C_k|$ over separable $d \times d$ states equals $2s_k(d)$. By equation~\eqref{eq:C_sym}, $S_k(\mathcal{E})$ depends on the ensemble only through $\Sigma$. The symmetric separable states form the convex hull of the compact set $\{\Pi \otimes \Pi\}$, which is compact, and by Carath\'eodory's theorem each of them is a finite mixture. Since $C_k$ is continuous, the supremum is attained, which proves (ii). Finally, the embedding $\mathbb{C}^d \subset \mathbb{C}^{d+1}$ preserves all traces of products, which gives (iii).
+\end{proof}
+
+Theorem~\ref{thm:reduction} turns the dependence on the dimension into a question about a single party. The bounds $|C_3| \leq 1/36$ and $|C_4| \leq 1/27$ hold for separable states of every dimension if and only if
+\begin{equation}
+s_3(d) = \frac{1}{72}, \qquad s_4(d) = \frac{1}{54}
+\label{eq:lemmaQ}
+\end{equation}
+for every $d$. By part (ii), equation~\eqref{eq:lemmaQ} for a given $d$ is equivalent to the bounds for symmetric separable $d \times d$ states, and also to the bounds for all separable $d \times d$ states. By parts (i) and (iii), it then gives the bounds for all separable $d_A \times d_B$ states with $d_A, d_B \leq d$. For a qubit and a qudit, the qubit side is known, and the bounds for separable $2 \times N$ states can be obtained from equation~\eqref{eq:lemmaQ} at $d = N$ alone. All separable bounds thus reduce to one lemma, equation~\eqref{eq:lemmaQ}, on symmetric separable states. Lemma~\ref{lem:qubit_ensemble} proves it for $d = 2$, and for $d = 3$ we prove its third-order part with a computer-assisted certificate.
+
+\begin{theorem}[Two-qutrit bound on $C_3$]
+\label{thm:C3_qutrits}
+The single-party quantity obeys $s_3(3) \leq 1/72 + \delta_3/2$, and every separable state on $\mathbb{C}^{d_A} \otimes \mathbb{C}^{d_B}$ with $d_A, d_B \leq 3$ satisfies
+\begin{equation}
+|C_3| \leq \frac{1}{36} + \delta_3, \qquad \delta_3 < 2.25 \times 10^{-5}.
+\label{eq:C3_qutrits}
+\end{equation}
+The value $1/36$ is attained by the states $\rho_\pm$ embedded in two-dimensional subspaces.
+\end{theorem}
+
+\begin{proof}
+By equation~\eqref{eq:C_sym}, $2S_3(\mathcal{E}) = C_3(\Sigma)$ for a state $\Sigma$ supported on the symmetric subspace $\mathrm{Sym}^2(\mathbb{C}^3)$. We drop separability and bound $C_3(\Sigma)$ over all states on $\mathrm{Sym}^2(\mathbb{C}^3)$. We write $\Sigma = BSB^\dagger$ with the integer matrix $B = [\,|00\rangle, |11\rangle, |22\rangle, |01\rangle + |10\rangle, |02\rangle + |20\rangle, |12\rangle + |21\rangle\,]$, so that $\Sigma \geq 0$ if and only if $S \geq 0$. Unitaries $U \otimes U$ preserve $\mathrm{Sym}^2(\mathbb{C}^3)$ and $C_3$, and we use them to make $\mathrm{Tr}_2\Sigma = \mathrm{diag}(\sigma_1, \sigma_2, \sigma_3)$ diagonal and $S_{14}$ and $S_{46}$ real. This leaves 28 real variables $x$, the real and imaginary parts of the entries of $S$ that these linear conditions do not fix. Since $B^\dagger B = \mathrm{diag}(1, 1, 1, 2, 2, 2)$, we have $\mathrm{Tr}\,S \leq \mathrm{Tr}\,\Sigma = 1$, and thus $\sum_a x_a^2 \leq \|S\|_F^2 \leq (\mathrm{Tr}\,S)^2 \leq 1$. With the linear form $t = \mathrm{Tr}\,\Sigma$, we compute the certificate
+\begin{equation}
+\gamma t^5 - t^2 C_3(\Sigma) = \sum_{i=1}^{3} \sigma_i\, v^{\mathsf{T}} Z_i\, v + \bigl\langle \hat S(x),\, (v \otimes \mathbb{I}_{12})^{\mathsf{T}}\, W\, (v \otimes \mathbb{I}_{12}) \bigr\rangle + r(x),
+\label{eq:certificate_sym}
+\end{equation}
+where $v$ is the vector of the 406 monomials of degree two in $x$, $\hat S$ is the real symmetric $12 \times 12$ form of $S$, and $Z_i$ and $W$ are positive semidefinite. On the feasible set, $\sigma_i \geq 0$ and $\hat S \geq 0$, and as in the proof of theorem~\ref{thm:C3_qutrit} all terms except $r$ are nonnegative. The group $\mathbb{Z}_2^3$ generated by $U = \mathrm{diag}(1, -1, 1)$, $U = \mathrm{diag}(1, 1, -1)$ and complex conjugation preserves the gauge and acts on the variables by sign changes. It splits the Gram matrices into 32 blocks, the largest of size $664 \times 664$, with 26488 linear constraints. Degrees three and four give only $36\gamma = 1.233$ and $1.126$. At degree five, MOSEK returns $36\gamma = 1 + 3.6 \times 10^{-7}$ after 3.6~h on 5 threads. We round $\gamma$ up to $\gamma = 5555557581/(2 \times 10^{11})$ and the Gram factors to $2^{-56}$ times integer matrices, as for theorem~\ref{thm:C3_qutrit}, and compute $r$ in exact rational arithmetic. This gives $\max_\alpha |r_\alpha| = 1.19 \times 10^{-5}$ and $\sum_\alpha |r_\alpha| = 3.3 \times 10^{-4}$. Note that the remainder is larger than for the qubit--qutrit certificates because the numerical solution violates the linear constraints by $10^{-5}$. On the unit ball, $|x^\alpha| \leq m_\alpha = \prod_a (\alpha_a/|\alpha|)^{\alpha_a/2}$, and with a rational upper bound on every $m_\alpha$ we obtain $C_3(\Sigma) \leq \gamma + \sum_\alpha |r_\alpha|\, m_\alpha = 1/36 + \delta_3$ with the exact rational value $\delta_3 = 2.2477 \times 10^{-5}$. Hence $s_3(3) \leq 1/72 + \delta_3/2$, and parts (i) and (iii) of theorem~\ref{thm:reduction} give $|C_3| \leq 2s_3(3) \leq 1/36 + \delta_3$ for separable states with $d_A, d_B \leq 3$. The embedded states $\rho_\pm$ have $C_3 = \pm 1/36$ by theorem~\ref{prop:separable_bounds}.
+\end{proof}
+
+The certificate is tight up to $\delta_3$. At the extremal state, the right-hand side of equation~\eqref{eq:certificate_sym} without $r$ equals $4.8 \times 10^{-9}$. For qubit--qutrit states, theorem~\ref{thm:C3_qutrit} gives the smaller offset $\delta < 1.0004 \times 10^{-6}$. A smaller $\delta_3$ would need a strictly feasible solution of the semidefinite program. The verification script is independent of the code that solves the program. It builds $B$, the gauge and the polynomial $C_3(\Sigma)$ from the definitions in integer arithmetic, expands all blocks ($3.09 \times 10^{6}$ terms) and computes $r$ exactly in about 4~s. As a check that is not part of the proof, equation~\eqref{eq:certificate_sym} evaluated in floating point at random states brought to the gauge holds to $5.3 \times 10^{-16}$. Moreover, lowering $\gamma$ to $0.027$ makes the verification fail, and a multiplier that is not nonnegative on the feasible set is rejected. The certificate (a file of 23~MB with the SHA-256 checksum beginning with \texttt{a7024168}, \texttt{data/certificate\_C3\_3x3\_sym/}) and its verification script (\texttt{code/theory/certificates/verify\_certificate\_C3\_3x3\_sym.py}) are part of the repository.
+
+The same relaxation does not work for $C_4$. Over all states on $\mathrm{Sym}^2(\mathbb{C}^d)$, $d = 2, \ldots, 5$, numerical optimization gives $\sup C_4 = 1.094/27$, attained by entangled states, so that a certificate would also need the PPT condition as a further matrix inequality. We have not obtained such a certificate, and the bound $|C_4| \leq 1/27$ for separable two-qutrit states remains unproved.
+
+\paragraph{Numerical evidence and conjectures.} For $d \geq 4$, and for $s_4(3)$, we have no proof. Numerical maximization of $S_3$ and $S_4$ over ensembles in $\mathbb{C}^d$ for $d \in \{2, 3, 4, 5, 6, 8, 10\}$, with 900 to 1500 local optimizations for each $d$ and $k$, gives $72\,s_3(d) = 54\,s_4(d) = 1$ to within $10^{-14}$. For separable $2 \times N$ states with $N = 2, \ldots, 6$ and 8 and for separable $3 \times 3$, $3 \times 4$, $4 \times 4$ and $5 \times 5$ states, the extrema agree with $\pm 1/36$ and $\pm 1/27$ (section~\ref{sec:extremal_sep_state}). Thus, the maximum does not grow with the dimension. The maximizers are the ensembles of $\rho_\pm$ embedded in a two-dimensional subspace. Structured ensembles give smaller values, e.g., complete sets of mutually unbiased bases, the symmetric informationally complete measurement for $d = 3$ and spin coherent states along $x$, $y$ and $z$. We therefore conjecture that equation~\eqref{eq:lemmaQ} holds for every $d$, and hence that $|C_3| \leq 1/36$ and $|C_4| \leq 1/27$ hold for separable states of any dimension.
+
+Two stronger statements are supported numerically, by 200 local optimizations for each set and order. In these runs, we imposed the PPT condition by a penalty and then by mixing with the maximally mixed state to exact feasibility. First, $C_3 \leq 1/36$ holds for every state, separable or entangled, of $2 \times 2$, $2 \times 3$, $2 \times 4$, $2 \times 6$, $3 \times 3$, $3 \times 4$ and $4 \times 4$ systems and on $\mathrm{Sym}^2(\mathbb{C}^d)$ for $d = 2, \ldots, 5$. Since $\rho^{T_A}$ of a PPT state is again a state, this would give $|C_3| \leq 1/36$ for all PPT states. Second, $|C_4| \leq 1/27$ holds for every PPT state of $2 \times 2$, $2 \times 3$, $2 \times 4$, $2 \times 5$, $3 \times 3$ and $3 \times 4$ systems and for PPT states on $\mathrm{Sym}^2(\mathbb{C}^d)$ for $d = 2, \ldots, 5$, whereas over all states $C_4$ reaches $1.094/27$. The first statement on $\mathrm{Sym}^2(\mathbb{C}^d)$ would imply $s_3(d) = 1/72$, and the second for PPT states on $\mathrm{Sym}^2(\mathbb{C}^d)$ would imply $s_4(d) = 1/54$. Both statements are numerical observations, and we do not claim them as results.
+
+\subsection{Invariant identities}
+\label{subsec:invariant_identities}
+
+\subsubsection{The identity \texorpdfstring{$\mu_2 = I_2$}{mu2 = I2}}
+
+Let us consider an arbitrary bipartite state $\rho$ on $\mathcal{H}_A \otimes \mathcal{H}_B$, for which the following holds.
+
+\begin{proposition}
+$\mathrm{Tr}[(\rho^{T_A})^2] = \mathrm{Tr}[\rho^2]$.
+\end{proposition}
+
+\begin{proof}
+In the computational basis, $\rho = \sum_{ijkl} \rho_{ij,kl} |ij\rangle\langle kl|$. The partial transpose is then given as $\rho^{T_A} = \sum_{ijkl} \rho_{kj,il} |ij\rangle\langle kl|$, and we find
+\begin{align}
+\mathrm{Tr}[(\rho^{T_A})^2] &= \sum_{ijkl} \rho_{kj,il} \rho_{il,kj} \nonumber\\
+&= \sum_{ijkl} |\rho_{ij,kl}|^2 = \mathrm{Tr}[\rho^2].
+\end{align}
+\end{proof}
+
+This identity holds independently of the dimension of the system, and thus a single purity circuit is sufficient.
+
+\subsubsection{Moment relations}
+\label{subsec:moment_relations}
+
+The partial-transpose moments $\mu_k$ and the purity moments $I_k$ can be described in a unified way as permutation traces on the $k$-copy Hilbert space, i.e.,
+\begin{align}
+\mu_k &= \mathrm{Tr}\bigl[(\sigma_A^{-1} \otimes \sigma_B)\,\rho^{\otimes k}\bigr], \\
+I_k &= \mathrm{Tr}\bigl[(\sigma_A \otimes \sigma_B)\,\rho^{\otimes k}\bigr],
+\end{align}
+where $\sigma = (12\cdots k)$ is the cyclic permutation on $k$ copies and $\sigma^{-1} = (k\cdots 21)$ is its inverse. The subscripts $A$ and $B$ denote the action on the respective subsystems. The difference between these moments can be expressed by a single operator as
+\begin{equation}
+C_k \equiv \mu_k - I_k = \mathrm{Tr}\bigl[(\Delta_A \otimes \sigma_B)\,\rho^{\otimes k}\bigr], \quad \Delta \equiv \sigma^{-1} - \sigma.
+\end{equation}
+
+For two-qubit systems, the cyclic permutation can be decomposed into adjacent SWAPs as $\sigma = S_{12}S_{23}\cdots S_{k-1,k}$ with $S_{mn} = \tfrac{1}{2}(I + \bm{\sigma}_m \cdot \bm{\sigma}_n)$. After defining $g_{mn} = \bm{\sigma}_m \cdot \bm{\sigma}_n = 2S_{mn} - I$, we obtain the identity that connects SWAPs to chirality, which reads
+\begin{equation}
+[g_{ij},\; g_{jk}] = -16i\,\chi_{ijk},
+\label{eq:comm_identity}
+\end{equation}
+where $\chi_{ijk} = \mathbf{S}_i \cdot (\mathbf{S}_j \times \mathbf{S}_k) = \tfrac{1}{8}\sum_{abc}\varepsilon_{abc}\,\sigma_i^a\sigma_j^b\sigma_k^c$ is the scalar spin chirality operator. Note that disjoint pairs commute, i.e., $[g_{ij}, g_{mn}] = 0$ when $\{i,j\} \cap \{m,n\} = \emptyset$.
+
+These identities can be used to find explicit chirality decompositions of $\Delta$ for each $k$ as follows.
+
+\paragraph{$k = 2$:} $\sigma = \sigma^{-1} = S_{12}$, so $\Delta = 0$ and
+\begin{equation}
+\mu_2 = I_2.
+\end{equation}
+
+\paragraph{$k = 3$:} $\sigma = S_{12}S_{23}$, $\sigma^{-1} = S_{23}S_{12}$, and the difference is given by the commutator
+\begin{equation}
+\Delta = [S_{23}, S_{12}] = \tfrac{1}{4}[g_{23}, g_{12}] = 4i\,\chi_{123},
+\end{equation}
+which gives
+\begin{equation}
+\mu_3 = I_3 + C_3, \quad C_3 = 4i\,\mathrm{Tr}\bigl[\chi_A\,\sigma_B\;\rho^{\otimes 3}\bigr].
+\label{eq:mu3_chirality}
+\end{equation}
+
+\paragraph{$k = 4$:} $\sigma = S_{12}S_{23}S_{34}$, $\sigma^{-1} = S_{34}S_{23}S_{12}$. By expanding these products, we obtain
+\begin{align}
+8\Delta &= (I{+}g_{34})(I{+}g_{23})(I{+}g_{12}) \nonumber\\
+&\quad - (I{+}g_{12})(I{+}g_{23})(I{+}g_{34}) \nonumber\\
+&= [g_{23},g_{12}] + [g_{34},g_{23}] \nonumber\\
+&\quad + g_{34}[g_{23},g_{12}] + g_{12}[g_{34},g_{23}] \nonumber\\
+&= 16i\bigl\{(I{+}g_{34})\chi_{123} + (I{+}g_{12})\chi_{234}\bigr\} \nonumber\\
+&= 32i\bigl(S_{34}\,\chi_{123} + S_{12}\,\chi_{234}\bigr),
+\end{align}
+where the third line uses $[g_{12}, g_{34}] = 0$ and $I + g_{mn} = 2S_{mn}$.
+
+To simplify $\Omega = S_{34}\chi_{123} + S_{12}\chi_{234}$, we use $S_{mn} = \tfrac{1}{2}(I + g_{mn})$ and evaluate the products $g_{mn}\chi_{ijk}$ via Pauli algebra. When an index is shared (e.g., index 3 in $g_{34}\chi_{123}$), we use
+\begin{equation}
+\sigma_3^a \sigma_3^d = \delta_{ad} I + i\sum_e \varepsilon_{ade}\,\sigma_3^e
+\end{equation}
+and the Levi-Civita contraction identity $\sum_d \varepsilon_{bcd}\varepsilon_{ade} = \delta_{ba}\delta_{ce} - \delta_{be}\delta_{ca}$, which gives
+\begin{align}
+g_{34}\chi_{123} &= \chi_{124} + \tfrac{i}{8}(g_{14}g_{23} - g_{13}g_{24}), \\
+g_{12}\chi_{234} &= \chi_{134} + \tfrac{i}{8}(g_{13}g_{24} - g_{14}g_{23}).
+\end{align}
+After addition, the imaginary terms cancel out. In this way, we obtain
+\begin{equation}
+g_{34}\chi_{123} + g_{12}\chi_{234} = \chi_{124} + \chi_{134}.
+\end{equation}
+Therefore, we have
+\begin{align}
+\Omega &= \tfrac{1}{2}(I + g_{34})\chi_{123} + \tfrac{1}{2}(I + g_{12})\chi_{234} \nonumber\\
+&= \tfrac{1}{2}(\chi_{123} + \chi_{234}) + \tfrac{1}{2}(\chi_{124} + \chi_{134}) \nonumber\\
+&= \tfrac{1}{2}\sum_{i<j<k} \chi_{ijk},
+\end{align}
+where the sum runs over all $\binom{4}{3} = 4$ chirality triples on four copies. Thus, the fourth-order correction reads
+\begin{equation}
+\mu_4 = I_4 + C_4, \quad C_4 = 2i\,\mathrm{Tr}\Bigl[\Bigl(\sum_{i<j<k}\chi_{ijk}^A\Bigr)\,\sigma_B\;\rho^{\otimes 4}\Bigr].
+\label{eq:mu4_chirality}
+\end{equation}
+
+This result shows that the difference between partial-transpose moments and purity moments is determined solely by scalar spin chirality operators acting across different state copies. For $k = 3$, a single chirality $\chi_{123}$ appears, whereas for $k = 4$ the Pauli algebra shows that all four chirality triples $\chi_{123}$, $\chi_{124}$, $\chi_{134}$ and $\chi_{234}$ contribute equally to the symmetric sum $\Omega = \tfrac{1}{2}\sum_{i<j<k}\chi_{ijk}$.
+
+\subsubsection{Hermitian correlator form}
+\label{subsec:hermitian_form}
+
+The chirality decompositions~\eqref{eq:mu3_chirality}--\eqref{eq:mu4_chirality} contain the non-Hermitian cyclic permutation $\sigma_B$, and therefore it is not obvious that $C_k$ is real. 
+
+\paragraph{Anti-Hermiticity of $\Delta$.} Since the cyclic permutation $\sigma$ is unitary with $\sigma^\dagger = \sigma^{-1}$, we have
+\begin{equation}
+\Delta^\dagger = (\sigma^{-1})^\dagger - \sigma^\dagger = \sigma - \sigma^{-1} = -\Delta.
+\end{equation}
+Thus, $\Delta$ is anti-Hermitian.
+
+\paragraph{Symmetric form.} By taking the complex conjugate of $C_k = \mathrm{Tr}[(\Delta_A \otimes \sigma_B)\,\rho^{\otimes k}]$ and using $\Delta_A^\dagger = -\Delta_A$, $\sigma_B^\dagger = \sigma_B^{-1}$, we obtain
+\begin{equation}
+C_k^* = \mathrm{Tr}\bigl[(-\Delta_A \otimes \sigma_B^{-1})\,\rho^{\otimes k}\bigr].
+\end{equation}
+Since $C_k$ is real ($C_k = C_k^*$), by averaging we find
+\begin{equation}
+\begin{aligned}
+C_k &= \tfrac{1}{2}(C_k + C_k^*) = \tfrac{1}{2}\,\mathrm{Tr}\bigl[\Delta_A \otimes (\sigma_B - \sigma_B^{-1})\,\rho^{\otimes k}\bigr] \\
+&= -\tfrac{1}{2}\,\mathrm{Tr}\bigl[(\Delta_A\,\Delta_B)\,\rho^{\otimes k}\bigr].
+\end{aligned}
+\label{eq:Ck_symmetric}
+\end{equation}
+Note that the operator $\Delta_A\,\Delta_B$ is Hermitian. Indeed, $\Delta_A$ and $\Delta_B$ act on disjoint Hilbert spaces and thus commute, i.e., $(\Delta_A\,\Delta_B)^\dagger = \Delta_B^\dagger\,\Delta_A^\dagger = (-\Delta_B)(-\Delta_A) = \Delta_A\,\Delta_B$.
+
+\paragraph{Chirality correlator.} After substituting the chirality decomposition $\Delta = 4i\,\Omega_k$, where $\Omega_k$ is Hermitian ($\Omega_3 = \chi_{123}$, $\Omega_4 = \tfrac{1}{2}\sum_{i<j<k}\chi_{ijk}$), we get
+\begin{equation}
+\Delta_A\,\Delta_B = (4i\,\Omega_A)(4i\,\Omega_B) = -16\,\Omega_A\,\Omega_B.
+\end{equation}
+By inserting this product into equation~\eqref{eq:Ck_symmetric}, we arrive at
+\begin{equation}
+C_k = 8\,\mathrm{Tr}\bigl[\Omega_A\,\Omega_B\;\rho^{\otimes k}\bigr]
+\label{eq:Ck_hermitian}
+\end{equation}
+which can be written explicitly as
+\begin{align}
+C_3 &= 8\,\mathrm{Tr}\bigl[\chi_A\,\chi_B\;\rho^{\otimes 3}\bigr], \label{eq:C3_hermitian}\\
+C_4 &= 8\,\mathrm{Tr}\bigl[\Omega_A\,\Omega_B\;\rho^{\otimes 4}\bigr], \quad \Omega = \tfrac{1}{2}\sum_{i<j<k}\chi_{ijk}. \label{eq:C4_hermitian}
+\end{align}
+Thus, the chirality correction can be interpreted as a chirality--chirality correlator. The Hermitian chirality operator on subsystem $A$ is correlated with the corresponding operator on subsystem $B$ across $k$ state copies. Note that equation~\eqref{eq:Ck_hermitian} holds for every $k$ and in every dimension with $\Omega_k = \Delta/(4i)$, whereas the interpretation of $\Omega_k$ as a sum of scalar spin chiralities applies to two qubits with $k = 3, 4$. For product states, both factors vanish independently, as the corresponding spin configurations are coplanar, and thus $C_k = 0$. For pure states, this coplanarity is broken by entanglement on both subsystems simultaneously, which results in $C_k \neq 0$.
+
+\section{Maximum likelihood calibration}
+\label{sec:mle}
+In the hardware measurements, every measured expectation value is subject to a degradation of the form $z_X = f_X\, X^{\mathrm{ideal}} + \epsilon_X$, where $X$ labels the circuit type. As in standard quantum state estimation (see, e.g., Refs.~\cite{Hradil1997,Banaszek2000}), we proceed in two stages, both minimizing the negative log-likelihood. In the first stage, we fit each factor $f_X$ to reference states with known parameters $\theta_i$, for which
+\begin{equation}
+-\log \mathcal{L} = \sum_{i} \frac{(z_X^{(i)} - f_X\, X^{\mathrm{theo}}(\theta_i))^2}{2\sigma_i^2},
+\end{equation}
+where $\sigma_i$ is the bootstrap standard deviation of the measured value $z_X^{(i)}$ of circuit $i$. The minimum is given by $f_X = \sum_i z_X^{(i)} X^{\mathrm{theo}}(\theta_i)/\sigma_i^2 \,/\, \sum_i [X^{\mathrm{theo}}(\theta_i)]^2/\sigma_i^2$, which we restrict to $[0, 1]$. For the qubit--qutrit system, we also include the uncertainty of transferring the factors between states. We assume that $z_X^{(r)} = f_X (1 + \eta_r) X^{\mathrm{theo}}_r$ up to shot noise, where $\eta_r$ is Gaussian with zero mean and variance $\delta_X^2$. For the state $j$, we predict every other family and product state $r$ with the factor fitted on the family without $j$ and $r$. We take as $\delta_X$ the maximum likelihood estimate from these prediction errors, whose variance is the sum of the shot-noise variance, the variance of the predicted value and $(f_X X^{\mathrm{theo}}_r \delta_X)^2$. In the second stage, we fix the factors and correct the measured values, $x_X = z_X/f_X$ with the uncertainties $s_X = \sigma_X/f_X$ for two qubits and $s_X = [(\sigma_X/f_X)^2 + x_X^2(\delta_X^2 + \mathrm{var} f_X/f_X^2)]^{1/2}$ for the qubit--qutrit system. Then we fit the pseudo-pure model of equation~((14) of the paper) by minimizing $\chi^2 = \sum_X [x_X - X(\theta, \epsilon)]^2/s_X^2$ over all measured moments, where $\mu_2 = I_2$ enters once. In this model, the eigenvalues of $\rho^{T_A}$ are $(1 - \epsilon)\lambda_i + \epsilon/d$ with $\lambda_i \in \{c^2, s^2, cs, -cs\}$ for two qubits and two additional zeros for the qubit--qutrit system, where $c = \cos(\theta/2)$ and $s = \sin(\theta/2)$, so that
+\begin{equation}
+\mu_k = \sum_i \bigl[(1 - \epsilon)\lambda_i + \epsilon/d\bigr]^k, \qquad I_k = (1 - \epsilon + \epsilon/d)^k + (d - 1)(\epsilon/d)^k,
+\end{equation}
+and $\mathcal{N} = \max[0, (1 - \epsilon)cs - \epsilon/d]$. The 68\% interval of $\mathcal{N}$ is its range over the region $\chi^2 \leq \chi^2_{\min} + 1$, and the one-sided 95\% lower limit is the minimum over $\chi^2 \leq \chi^2_{\min} + 2.71$. The numerical details are given in section~\ref{R-subsec:twostage} of the additional results. Note that in the leave-one-out calibration the reference states are assumed to have the ideal moments, so that a white-noise admixture common to all family states is absorbed into the factors $f_X$. Hence, $\hat\epsilon$ describes only the mixing in excess of that of the reference states.
+
+A check of the calibration with a binomial likelihood of the raw counts and the readout contribution to $f_{\mu_2}$ are given in section~\ref{R-subsec:twostage} of the additional results.
+
+The depolarizing noise model alone does not produce false detections (section~\ref{R-subsec:bias} of the additional results).
+
+
+
+
+\section{Newton--Girard reconstruction}
+\label{app:newton_girard}
+Here, we consider a two-qubit system with partial-transpose eigenvalues $\{\lambda_1, \lambda_2, \lambda_3, \lambda_4\}$. The coefficients of the characteristic polynomial $P(x) = x^4 - e_1 x^3 + e_2 x^2 - e_3 x + e_4$ can be expressed in terms of the moments as $e_1 = 1$, $e_2 = \tfrac{1}{2}(1 - \mu_2)$, $e_3 = \tfrac{1}{6}(1 - 3\mu_2 + 2\mu_3)$ and $e_4 = \tfrac{1}{24}(1 - 6\mu_2 + 8\mu_3 + 3\mu_2^2 - 6\mu_4)$.
+The negativity is the sum of the absolute values of the negative roots of $P$. For the qubit--qutrit system, the polynomial has degree six, and its coefficients follow in the same way from $\mu_2, \ldots, \mu_6$. The reconstruction is unstable for this system (figure~\ref{fig:ng_stability}), because an error $h$ in a moment splits the double zero eigenvalue of the partial transpose of a pure state into two roots of order $\sqrt{h}$ (section~\ref{R-subsec:modelfree} of the additional results). Even for ideal mean moments and Gaussian noise of the uncertainties measured with DD, the mean error of the reconstructed negativity is 0.369 for shot noise alone.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=170mm]{figures/newton_girard_instability.pdf}
+\caption{Error of the negativity from the Newton--Girard reconstruction (roots with negative real part) for the pure state $|\psi(45^\circ)\rangle$ when one moment $\mu_k$ is shifted by $h$. Filled and open symbols: $+h$ and $-h$. (a)~Two qubits (moments $\mu_2, \mu_3, \mu_4$): the error is linear in $h$. (b)~Qubit--qutrit system (moments $\mu_2, \ldots, \mu_6$): for $\mu_2$, $\mu_3$, $\mu_5$ and $\mu_6$ one sign of $h$ gives the error $\propto \sqrt{h}$, whereas $\mu_4$ gives a linear error. Data: repository file \texttt{figures/data/docs\_ng\_instability.npz}.}
+\label{fig:ng_stability}
+\end{figure}
+
+We therefore constrain the spectrum of $\rho^{T_A}$ to sum to one, lie in $[-1/2, 1]$ and include at most $(d_A - 1)(d_B - 1)$ negative eigenvalues~\cite{Rana2013}, with $\mathcal{N} \leq [\min(d_A, d_B) - 1]/2$. For the calibrated moments $x_k$ with uncertainties $\sigma_k$ (shot noise and the mean squared residual of the calibrated moment on the reference states), we minimize $\chi^2(\lambda) = \sum_k [\mu_k(\lambda) - x_k]^2/\sigma_k^2$ over the spectra $\lambda$ that satisfy these constraints. The 95\% lower confidence bound is the smallest negativity among the spectra with $\chi^2 \leq \chi^2_{\min} + 2.71$, i.e., the one-sided 95\% bound of the profile likelihood (asymptotic $\chi^2$ distribution of the likelihood ratio), computed from the measured moments and not from the bootstrap replicas. The upper bound is not informative (section~\ref{R-subsec:modelfree} of the additional results).
+
+
+
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{0pt}
+\bibitem{Paper} Tulewicz P, Bartkiewicz K and Nori F 2026 Partial-transpose moments as spin-chirality correlators, manuscript; code, data and these documents: \url{https://github.com/barkol/pt-moments-chirality-correlators}
+
+\bibitem{Subrahmanyam1994} Subrahmanyam V 1994 Chirality operators for Heisenberg spin systems \textit{Phys. Rev. B} \textbf{50} 6468--6470
+
+\bibitem{Oszmaniec2024} Oszmaniec M, Brod D J and Galv\~ao E F 2024 Measuring relational information between quantum states, and applications \textit{New J. Phys.} \textbf{26} 013053
+
+\bibitem{Wagner2024} Wagner R \textit{et al} 2024 Quantum circuits for measuring weak values, Kirkwood--Dirac quasiprobability distributions, and state spectra \textit{Quantum Sci. Technol.} \textbf{9} 015030
+
+\bibitem{Fernandes2024} Fernandes C, Wagner R, Novo L and Galv\~ao E F 2024 Unitary-invariant witnesses of quantum imaginarity \textit{Phys. Rev. Lett.} \textbf{133} 190201
+
+\bibitem{Zhang2025Bargmann} Zhang L, Xie B and Li B 2025 Geometry of sets of Bargmann invariants \textit{Phys. Rev. A} \textbf{111} 042417
+
+\bibitem{Reascos2023chirality} Reascos L I, Murta B, Galv\~ao E F and Fern\'andez-Rossier J 2023 Quantum circuits to measure scalar spin chirality \textit{Phys. Rev. Res.} \textbf{5} 043087
+
+\bibitem{Li2026multistate} Li M-S, Wagner R and Zhang L 2026 Multistate imaginarity and coherence in qubit systems \textit{Phys. Rev. A} \textbf{113} 012428
+
+\bibitem{Verstraete2001} Verstraete F, Audenaert K, Dehaene J and De Moor B 2001 A comparison of the entanglement measures negativity and concurrence \textit{J. Phys. A: Math. Gen.} \textbf{34} 10327--10332
+
+\bibitem{PhysRevLett.77.1413} Peres A 1996 Separability criterion for density matrices \textit{Phys. Rev. Lett.} \textbf{77} 1413--1415
+
+\bibitem{HORODECKI19961} Horodecki M, Horodecki P and Horodecki R 1996 Separability of mixed states: necessary and sufficient conditions \textit{Phys. Lett. A} \textbf{223} 1--8
+
+\bibitem{deVicente2007} de Vicente J I 2007 Separability criteria based on the Bloch representation of density matrices \textit{Quantum Inf. Comput.} \textbf{7} 624--638
+
+\bibitem{Sanpera1998} Sanpera A, Tarrach R and Vidal G 1998 Local description of quantum inseparability \textit{Phys. Rev. A} \textbf{58} 826--830
+
+\bibitem{Wootters1998} Wootters W K 1998 Entanglement of formation of an arbitrary state of two qubits \textit{Phys. Rev. Lett.} \textbf{80} 2245--2248
+
+\bibitem{Putinar1993} Putinar M 1993 Positive polynomials on compact semi-algebraic sets \textit{Indiana Univ. Math. J.} \textbf{42} 969--984
+
+\bibitem{Scherer2006} Scherer C W and Hol C W J 2006 Matrix sum-of-squares relaxations for robust semi-definite programs \textit{Math. Program.} \textbf{107} 189--211
+
+\bibitem{Lasserre2001} Lasserre J B 2001 Global optimization with polynomials and the problem of moments \textit{SIAM J. Optim.} \textbf{11} 796--817
+
+\bibitem{Parrilo2003} Parrilo P A 2003 Semidefinite programming relaxations for semialgebraic problems \textit{Math. Program.} \textbf{96} 293--320
+
+\bibitem{MOSEK} MOSEK ApS 2025 \textit{MOSEK Optimizer API for Python} version 11 (Copenhagen: MOSEK ApS)
+
+\bibitem{Gatermann2004} Gatermann K and Parrilo P A 2004 Symmetry groups, semidefinite programs, and sums of squares \textit{J. Pure Appl. Algebra} \textbf{192} 95--128
+
+\bibitem{Peyrl2008} Peyrl H and Parrilo P A 2008 Computing sum of squares decompositions with rational coefficients \textit{Theor. Comput. Sci.} \textbf{409} 269--281
+
+\bibitem{Werner1989} Werner R F 1989 Quantum states with Einstein-Podolsky-Rosen correlations admitting a hidden-variable model \textit{Phys. Rev. A} \textbf{40} 4277--4281
+
+\bibitem{BHLMZ2015} Bartkiewicz K, Horodecki P, Lemr K, Miranowicz A and \.{Z}yczkowski K 2015 Method for universal detection of two-photon polarization entanglement \textit{Phys. Rev. A} \textbf{91} 032315
+
+\bibitem{Horodecki1998bound} Horodecki M, Horodecki P and Horodecki R 1998 Mixed-state entanglement and distillation: Is there a ``bound'' entanglement in nature? \textit{Phys. Rev. Lett.} \textbf{80} 5239--5242
+
+\bibitem{Horodecki1997} Horodecki P 1997 Separability criterion and inseparable mixed states with positive partial transposition \textit{Phys. Lett. A} \textbf{232} 333--339
+
+\bibitem{Bennett1999upb} Bennett C H \textit{et al} 1999 Unextendible product bases and bound entanglement \textit{Phys. Rev. Lett.} \textbf{82} 5385--5388
+
+\bibitem{Horodecki1999activation} Horodecki P, Horodecki M and Horodecki R 1999 Bound entanglement can be activated \textit{Phys. Rev. Lett.} \textbf{82} 1056--1059
+
+\bibitem{CompanionII} Bartkiewicz K, Tulewicz P and Nori F 2026 Icosahedral symmetry and separability of a bound entangled two-qutrit family certified on a superconducting processor, submitted
+
+\bibitem{Lewenstein2000} Lewenstein M, Kraus B, Cirac J I and Horodecki P 2000 Optimization of entanglement witnesses \textit{Phys. Rev. A} \textbf{62} 052310
+
+\bibitem{Hradil1997} Hradil Z 1997 Quantum-state estimation \textit{Phys. Rev. A} \textbf{55} R1561--R1564
+
+\bibitem{Banaszek2000} Banaszek K, D'Ariano G M, Paris M G A and Sacchi M F 2000 Maximum-likelihood estimation of the density matrix \textit{Phys. Rev. A} \textbf{61} 010304(R)
+
+\bibitem{Rana2013} Rana S 2013 Negative eigenvalues of partial transposition of arbitrary bipartite states \textit{Phys. Rev. A} \textbf{87} 054301
+\end{thebibliography}
+\end{document}

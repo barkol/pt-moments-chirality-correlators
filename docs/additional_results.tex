@@ -1,0 +1,876 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathrsfs,bm}
+\usepackage{graphicx,booktabs,multirow,multicol,placeins,etoolbox,xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xr}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\AtBeginEnvironment{table}{\scriptsize\renewcommand{\arraystretch}{0.88}\setlength\tabcolsep{3pt}}
+\renewcommand{\topfraction}{0.9}\renewcommand{\floatpagefraction}{0.8}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{plain}
+\externaldocument[D-]{extended_derivations}
+\hypersetup{pdftitle={Additional results for ``Partial-transpose moments as spin-chirality correlators''}, pdfauthor={Patrycja Tulewicz, Karol Bartkiewicz, Franco Nori}}
+\title{Additional results for ``Partial-transpose moments as spin-chirality correlators''}
+\author{Patrycja Tulewicz, Karol Bartkiewicz and Franco Nori}
+\date{2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+This document accompanies the paper ``Partial-transpose moments as spin-chirality correlators''~\cite{Paper}. It gives the details of the hardware runs on ibm\_kingston (configuration, calibration, results for all test states, control states, Werner states, dynamical decoupling and reproducibility), the noise analysis and the comparison of entanglement criteria at an equal number of copies (Monte Carlo ensembles, pseudo-pure states, hardware demonstration, localizing matrices). The derivations are in the companion document of extended derivations.
+\end{abstract}
+\tableofcontents
+
+\section{Hardware validation details}
+\label{sec:hardware}
+
+\subsection{Experimental configuration}
+\label{subsec:config}
+
+The hardware data come from two jobs on ibm\_kingston, both with 7500 shots per circuit. These are the main run with dynamical decoupling (DD) and an earlier run without DD. The run with DD reuses the transpiled circuits of the run without DD and adds 27 circuits. Table~\ref{tab:hardware_specs} lists the job identifiers, dates, numbers of circuits, processor time and the processor parameters at the time of both jobs. We developed the analysis and fixed the calibration rule (section~\ref{subsec:control}) on the run without DD. Figure~\ref{fig:fk}--\ref{fig:werner} document this run, and section~\ref{subsec:dd} gives the same quantities for the run with DD, the controlled test of DD and the reproducibility between jobs. All circuits were transpiled at Qiskit optimization level 3. We corrected the ancilla readout with the probabilities $P(0|0)$ and $P(0|1)$ measured on every physical qubit that carries an ancilla readout, $p_0 \to [p_0 - P(0|1)]/[P(0|0) - P(0|1)]$. We use the parity of the destructive SWAP test without readout correction.
+
+Every circuit was run without the DD and twirling options of the runtime. We scheduled every circuit as late as possible with the gate durations of the device and inserted the sequence X--Y--X--Y, with $Y = R_Z(-\pi/2)\,X\,R_Z(\pi/2)$, into every idle window of at least 256~ns between two instructions of an active qubit. The spacings of the pulses differ between the two colors of a two-coloring of the heavy-hex lattice, so that the coupling between simultaneously idle neighbors is also refocused. The sequences cover 93\% of the idle time of the active qubits (5257 sequences), and the timing of all other instructions is unchanged. The job with DD also contains the qubit--qutrit control state with the CNOT pair of the family, two further product states and the readout circuits of the data qubits (27 circuits). The ancilla readout correction uses 16 circuits.
+
+\begin{table}[htbp]
+\centering
+\caption{The ibm\_kingston processor and the jobs used in this work. Medians over the 67 physical qubits and the 98 CZ pairs used by the circuits, from the backend calibration at the time of each job.}
+\label{tab:hardware_specs}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Property & Without DD & With DD \\
+\midrule
+Architecture & \multicolumn{2}{c}{Heron} \\
+Qubits & \multicolumn{2}{c}{156} \\
+Native gates & \multicolumn{2}{c}{CZ, $\sqrt{X}$, $R_Z$, $X$} \\
+Median $T_1$ ($\mu$s) & 231 & 231 \\
+Median $T_2$ ($\mu$s) & 132 & 144 \\
+Median readout error & 0.66\% & 0.57\% \\
+Median CZ error & 0.17\% & 0.17\% \\
+Job identifier & \texttt{davcatil7guc73celmfg} & \texttt{davrueql7guc73cfdvu0} \\
+Date & 1~October 2026 & 2~October 2026 \\
+Circuits & 226 & 253 \\
+Shots per circuit & 7500 & 7500 \\
+Processor time (s) & 457 & 512 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{State preparation}
+
+We prepare the parametrized two-qubit states $|\psi(\theta)\rangle = \cos(\theta/2)|00\rangle + \sin(\theta/2)|11\rangle$ with a standard entangling circuit. We first apply $R_y(\theta)$ to qubit $A$, which produces $\cos(\theta/2)|0\rangle + \sin(\theta/2)|1\rangle$. Then a CNOT from $A$ to $B$ yields the target state. We prepare the Bell states with a Hadamard gate instead of $R_y$, the same CNOT and single-qubit $X$ and $Z$ corrections.
+
+For $2 \times 3$ states, we encode each qutrit in two physical qubits by using the computational subspace $\{|00\rangle, |01\rangle, |10\rangle\} \cong \{|0\rangle, |1\rangle, |2\rangle\}$, with the $|11\rangle$ state excluded by construction. The state $|\psi(\theta)\rangle = \cos(\theta/2)|0\rangle_A|00\rangle_B + \sin(\theta/2)|1\rangle_A|01\rangle_B$ is prepared with $R_y(\theta)$ on qubit $A$ followed by a CNOT from $A$ to the second qubit of the qutrit encoding.
+
+We prepare the product reference states with single-qubit gates only, $|01\rangle$, $|10\rangle$, $|{+}0\rangle$ and $|0{+}\rangle$ for two qubits and $|0,1\rangle$, $|1,2\rangle$, $|{+},0\rangle$ and $|0\rangle(|0\rangle + |1\rangle)/\sqrt{2}$ for the qubit--qutrit system. The control state $\cos(37.5^\circ)|01\rangle + \sin(37.5^\circ)|10\rangle$ is prepared with $R_y$, a CNOT and an $X$ gate on $B$, i.e., with the gate structure of the family. Its qubit--qutrit analog $\cos(37.5^\circ)|0,2\rangle + \sin(37.5^\circ)|1,0\rangle$ needs a CNOT on the first qubit of the qutrit encoding, conditioned on $A$ being in $|0\rangle$, so its transpiled circuits differ from those of the family. In the chosen layout, this CNOT acts between qubits that are not coupled, so that the transpiler inserts SWAP gates and moves the data qubits. The destructive SWAP test of this state therefore runs partly on physical qubits other than those of the family. Table~\ref{tab:twoq_counts} lists the resulting numbers of two-qubit gates.
+
+\subsection{Circuits}
+
+For $k = 2$, we use the destructive SWAP test~\cite{GarciaEscartin2013}. In this test, we apply a CNOT from each qubit of the first copy to the corresponding qubit of the second copy and a Hadamard gate on each qubit of the first copy, and then we measure all qubits. The purity is given by $\mathrm{Tr}\,\rho^2 = \langle (-1)^{\sum_i a_i b_i} \rangle$, where $a_i$ and $b_i$ are the outcomes of the $i$th qubit of the first and the second copy. For the qubit--qutrit system, the same circuit can be applied to the two-qubit encoding, which is exact because the unused level $|11\rangle$ is never populated. For $k \geq 3$, we use the Hadamard tests of section~\ref{D-sec:circuits} of the extended derivations, with the cyclic (for $I_k$) or cyclic and anticyclic (for $\mu_k$) controlled-SWAP networks. We ran the Hadamard test for $I_2$ on one family state and one product state of each system as a cross-check of the destructive test. The destructive test needs no ancilla and no controlled-SWAP gate, and on two qubits it uses 5 to 7 two-qubit gates after transpilation instead of 27 to 29 for the Hadamard test. For qubit--qubit ($2 \times 2$) systems, negativity reconstruction from three moments ($\mu_2$, $\mu_3$, $\mu_4$) requires circuits on up to four state copies (9 physical qubits). For qubit--qutrit ($2 \times 3$) systems, the five moments ($\mu_2, \ldots, \mu_6$) require up to six copies (19 qubits).
+
+\begin{table}[htbp]
+\centering
+\caption{Number of two-qubit (CZ) gates after transpilation, identical in both runs, for the family $|\psi(\theta)\rangle$, the Bell states, the four product reference states and the control state.}
+\label{tab:twoq_counts}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+System & Circuit & $|\psi(\theta)\rangle$ & Bell & Products & Control \\
+\midrule
+$2{\times}2$ & $\mu_2$ (destr.) & 7 & 7 & 5 & 7 \\
+$2{\times}2$ & $I_3$ & 59 & 59 & 56 & 59 \\
+$2{\times}2$ & $\mu_3$ & 65 & 65 & 62 & 65 \\
+$2{\times}2$ & $I_4$ & 97 & 97 & 93 & 97 \\
+$2{\times}2$ & $\mu_4$ & 97 & 97 & 93 & 97 \\
+$2{\times}3$ & $\mu_2$ (destr.) & 8 & -- & 6 & 38 \\
+$2{\times}3$ & $I_3$ & 89 & -- & 86 & 111 \\
+$2{\times}3$ & $\mu_3$ & 106 & -- & 103 & 126 \\
+$2{\times}3$ & $I_4$ & 139 & -- & 135 & 205 \\
+$2{\times}3$ & $\mu_4$ & 157 & -- & 153 & 217 \\
+$2{\times}3$ & $\mu_5$ & 194 & -- & 193 & 221 \\
+$2{\times}3$ & $\mu_6$ & 242 & -- & 236 & 361 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Statistical uncertainty estimation}
+
+We estimated all uncertainties by a bootstrap over shots. In each of $B = 1000$ replicas, we redrew the counts of every circuit, including the readout calibration circuits, from the binomial distribution with the measured frequency, which is equivalent to resampling the 7500 single-shot outcomes with replacement. We then repeated the whole analysis, including the calibration, on the redrawn counts. For the tomography circuits, we redrew the four-outcome counts from the multinomial distribution. We quote the standard deviation over the replicas and, for the Werner curves, the band between the 16th and the 84th percentiles.
+
+\subsection{Two-stage maximum likelihood calibration}
+\label{subsec:twostage}
+
+\textbf{Stage 1 (calibration):} For each circuit type $X$, we fit the degradation factor by minimizing
+\begin{equation}
+\chi^2 = \sum_{i} \frac{(z_X^{(i)} - f_X \cdot X^{\mathrm{theo}}(\theta_i))^2}{\sigma_i^2}
+\end{equation}
+over the reference states $i$. Here, $\sigma_i$ is the bootstrap standard deviation of the measured value of circuit $i$ (section~\ref{D-sec:mle} of the extended derivations). In the leave-one-out calibration, the reference states of $|\psi(\theta_j)\rangle$ are the other five family states, and the reference states of the Bell states and of the control state are all six family states. In the product-state calibration, they are the four product states. For the qubit--qutrit system, we add the transfer term $\delta_X$ of section~\ref{D-sec:mle} of the extended derivations, estimated by nested leave-one-out over the family and product states (calibration K3 in section~\ref{subsec:control}).
+
+\textbf{Stage 2 (estimation):} For each state, we fix the factors and correct the measured values, $X^{\mathrm{phys}} = z_X / f_X$ with the uncertainties $\sigma/f_X$. Then we fit the pseudo-pure model $\rho(\theta, \epsilon) = (1 - \epsilon)|\psi(\theta)\rangle\langle\psi(\theta)| + \epsilon\,\mathbb{I}/d$ to all measured moments, i.e., $\mu_2$, $I_3$, $I_4$, $\mu_3$, $\mu_4$ and, for the qubit--qutrit system, $\mu_5$ and $\mu_6$ (section~\ref{D-sec:mle} of the extended derivations). From the same corrected values, we compute $C_3$, $C_4$, the Newton--Girard negativity and the model-free lower bound (section~\ref{subsec:modelfree}). We evaluate $\chi^2$ on a grid with the steps $0.05^\circ$ in $\theta \in [0, 90^\circ]$ and $0.0005$ in $\epsilon \in [0, 1]$ and refine the minimum by bounded least squares. For the scaled intervals, we multiply the thresholds of section~\ref{D-sec:mle} of the extended derivations by $S^2 = \max(1, \chi^2_{\min}/\mathrm{dof})$.
+
+Figure~\ref{fig:fk} also lists the calibrated relative error of the leave-one-out calibration on the family, $\epsilon_X = \{\tfrac{1}{6}\sum_j [(X_j^{\mathrm{phys}} - X^{\mathrm{theo}}(\theta_j))/X^{\mathrm{theo}}(\theta_j)]^2\}^{1/2}$, where $X_j^{\mathrm{phys}}$ is corrected with the leave-one-out factors. For $\mu_6$ it is large, but so is the statistical uncertainty of the corrected $\mu_6$ (table~\ref{tab:moments23}), so that this moment has little weight in the fit. We also repeated the fits without the transfer term and with a binomial likelihood of the raw counts instead of the Gaussian one. This changes the fitted $\theta$, $\epsilon$ and $\mathcal{N}$ of the family states by at most 0.12 (qubit--qutrit) and 0.24 (two qubits) bootstrap standard deviations, and $\hat\epsilon$ of the qubit--qutrit control state by 0.65.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=170mm]{figures/degradation_factors_noDD.pdf}
+\caption{Run without DD. Factors $f_X$ on the six family (turquoise) and four product states (orange); bars: range of measured/ideal ratios. In-family calibration absorbs noise common to the family. Data: repository file \texttt{data/tables/tab\_fk.csv}.}
+\label{fig:fk}
+\end{figure}
+
+As a check on the run without DD, we repeated both stages without the transfer term with a binomial likelihood of the raw ancilla (or parity) counts. For the family states, it changes the fitted $\theta$, $\epsilon$ and $\mathcal{N}$ by at most 0.12 (qubit--qutrit) and 0.24 (two qubits) of their bootstrap standard deviations. For all other states, the largest change is 0.65 standard deviations of $\hat\epsilon$ for the qubit--qutrit control state. Note that since $\mu_2 = 1$ for every pure state, the measured $\mu_2$ can be used to read off $f_{\mu_2}$ directly. In the run without DD, its ratio to the ideal value lies between 0.914 and 0.939 for the two-qubit family and between 0.935 and 0.954 for the product states. Part of this difference comes from the readout of the data qubits, which we do not correct in this test. With the readout errors of the device calibration, the ideal parity is reduced from 0.995 for $\theta = 0$ to 0.982 for $\theta = 90^\circ$, i.e., by about half of the measured change from 0.939 to 0.914 (section~\ref{subsec:control}). In the run with DD, we measured the assignment probabilities of the data qubits with two circuits per measurement map, and the readout correction raises the parity by 0.009 (two qubits) and 0.008 (qubit--qutrit) on average. This correction is absorbed into $f_{\mu_2}$, and we use the uncorrected parity in both runs.
+
+\subsection{Results for the test states}
+
+For the run without DD, figure~\ref{fig:pseudopure}--\ref{tab:moments23} list the reconstructed negativities, the chirality corrections and the calibrated moments of every test state. The 68\% profile-likelihood intervals of $\mathcal{N}(\hat\rho)$ contain the ideal value for three of the six two-qubit family states, and with the uncertainties scaled by $\sqrt{\chi^2/\mathrm{dof}}$ they miss it by up to 0.008. For the qubit--qutrit family with the transfer term, the 68\% intervals contain the ideal value for five of the six states and the 95\% intervals for all six. Without the transfer term, the 68\% intervals contain it for two of the six.
+
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=170mm]{figures/model_free_bounds_noDD.pdf}
+\caption{Run without DD. Ideal $\mathcal{N}$, 95\% lower bound, Newton--Girard and product-calibrated estimates. Bounds depend on the calibration; in-family calibration absorbs noise common to the family. Data: repository file \texttt{data/tables/tab\_modelfree.csv}.}
+\label{fig:modelfree}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=170mm]{figures/chirality_corrections.pdf}
+\caption{Run without DD. (a) $C_3$ and (b) $C_4$ measured minus ideal, in-family (leave-one-out) and product-state calibration; in-family calibration absorbs noise common to the family. Full values: repository file \texttt{data/tables/chirality\_corrections\_noDD.csv}.}
+\label{fig:c3c4}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=170mm]{figures/moments_2x2_noDD.pdf}
+\caption{Run without DD. Calibrated moments of two-qubit states: (a) ideal value one; (b), (c) ideal values as black bars (not marked for the control $c$). Data: repository file \texttt{data/tables/tab\_moments22.csv}.}
+\label{fig:moments22}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Run without DD. Calibrated moments of the qubit--qutrit states (in-family calibration), $\mu_2 = I_2$ from the destructive SWAP test.}
+\label{tab:moments23}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+State & $\mu_2$ & $\mu_3$ & $\mu_4$ & $\mu_5$ & $\mu_6$ & $I_3$ & $I_4$ \\
+\midrule
+$\theta = 0^\circ$ & $1.009 \pm 0.005$ & $0.963 \pm 0.022$ & $1.041 \pm 0.034$ & $0.992 \pm 0.078$ & $1.905 \pm 2.554$ & $1.027 \pm 0.016$ & $1.109 \pm 0.032$ \\
+$\theta = 15^\circ$ & $1.011 \pm 0.005$ & $0.951 \pm 0.023$ & $0.934 \pm 0.032$ & $0.928 \pm 0.077$ & $0.491 \pm 0.328$ & $1.037 \pm 0.016$ & $0.996 \pm 0.031$ \\
+$\theta = 30^\circ$ & $1.008 \pm 0.005$ & $0.809 \pm 0.022$ & $0.721 \pm 0.028$ & $0.699 \pm 0.069$ & $0.746 \pm 0.450$ & $0.987 \pm 0.017$ & $1.007 \pm 0.031$ \\
+$\theta = 45^\circ$ & $1.000 \pm 0.006$ & $0.641 \pm 0.023$ & $0.585 \pm 0.029$ & $0.461 \pm 0.067$ & $0.374 \pm 0.360$ & $0.982 \pm 0.016$ & $0.964 \pm 0.031$ \\
+$\theta = 60^\circ$ & $0.989 \pm 0.006$ & $0.459 \pm 0.021$ & $0.395 \pm 0.028$ & $0.249 \pm 0.064$ & $-0.457 \pm 0.358$ & $1.003 \pm 0.017$ & $0.994 \pm 0.030$ \\
+$\theta = 90^\circ$ & $0.975 \pm 0.006$ & $0.320 \pm 0.022$ & $0.190 \pm 0.028$ & $0.028 \pm 0.062$ & $-0.102 \pm 0.345$ & $0.964 \pm 0.017$ & $0.929 \pm 0.031$ \\
+control & $0.894 \pm 0.007$ & $0.386 \pm 0.022$ & $0.210 \pm 0.028$ & $0.082 \pm 0.062$ & $-0.185 \pm 0.366$ & $0.992 \pm 0.016$ & $0.914 \pm 0.034$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Model-free lower bound and Newton--Girard conditioning}
+\label{subsec:modelfree}
+
+\paragraph{Roots of the characteristic polynomial.} For two qubits, the roots of the characteristic polynomial can be obtained either by Ferrari's method or by numerical root-finding, and the negativity is the sum of the absolute values of the negative roots.
+
+The partial transpose of any bipartite state has eigenvalues in $[-1/2, 1]$, and at most $(d_A - 1)(d_B - 1)$ of them are negative~\cite{Rana2013}, which extends the two-qubit result of Ref.~\cite{Sanpera1998}. Hence, $\rho^{T_A}$ has at most one negative eigenvalue for two qubits and at most two for the qubit--qutrit system. We fit a spectrum $\lambda$ with these constraints and with $\sum_i \lambda_i = 1$ to the calibrated moments by minimizing $\chi^2(\lambda) = \sum_k [\mu_k(\lambda) - x_k]^2/\sigma_k^2$. Here, $\sigma_k^2 = s_k^2 + \delta_k^2$, where $s_k$ is the bootstrap standard deviation of the corrected moment and $\delta_k$ is the root-mean-square residual of the calibrated moment on the reference states. To compute $\delta_k$ for $|\psi(\theta_j)\rangle$, we remove this state both from the reference set and from the calibration of every reference state (nested leave-one-out). The 95\% lower confidence bound is the smallest negativity among the constrained spectra with $\chi^2 \leq \chi^2_{\min} + 2.71$, i.e., the one-sided 95\% bound of the profile likelihood in its asymptotic $\chi^2$ approximation. We compute it on the measured moments (not on the bootstrap replicas) from $\mu_2, \mu_3, \mu_4$ for two qubits and from $\mu_2, \ldots, \mu_5$ for the qubit--qutrit system. It does not exceed the ideal negativity for any of the six family states of either system (figure~\ref{fig:modelfree}). The minimum of $\chi^2$ can also be used as a model-free point estimate. For the qubit--qutrit family it has the mean error 0.044, and its 68\% interval contains the ideal value for all six states. However, the upper end of this interval is 0.418 for $\theta = 30^\circ$ and reaches the largest possible value $1/2$ for $\theta \geq 45^\circ$, i.e., the interval is not informative from above. A pair of eigenvalues $\pm a$ leaves the odd moments unchanged and shifts the even moments by $2a^k$, so that for $2a^2$ below the uncertainty of $\mu_2$ the pair is invisible in the data and increases the negativity by $a$.
+
+For the Newton--Girard reconstruction of the qubit--qutrit negativity from $\mu_2, \ldots, \mu_6$, the double zero eigenvalue of a pure state makes the result sensitive to small errors. We perturbed the ideal moments of every family state by $\pm h$ in one moment at a time. For $\mu_2$, $\mu_3$, $\mu_5$ and $\mu_6$, the change of the reconstructed negativity scales as $h^{1/2}$ or slower at every $\theta$ of the family. For $\mu_5$ at $\theta = 45^\circ$, e.g., the derivative $|\Delta\mathcal{N}|/h$ is 21, 319 and 3529 for $h = 10^{-2}$, $10^{-4}$ and $10^{-6}$. For $\mu_4$ the change is linear in $h$ for $\theta \geq 30^\circ$. We also simulated the reconstruction with the ideal moments perturbed by Gaussian noise with the measured uncertainties. The mean error of the reconstructed negativity, averaged over the family, is 0.64 with all moments perturbed and 0.39 with $\mu_6$ kept ideal. When only $\mu_2$, $\mu_3$, $\mu_4$, $\mu_5$ or $\mu_6$ is perturbed, it is 0.03, 0.13, 0.13, 0.39 and 0.64, respectively. When all uncertainties are reduced by a factor of 30, the mean error is still 0.25. This shows that the problem is structural and does not come from $\mu_6$ alone.
+
+\subsection{Control state and calibration transfer}
+\label{subsec:control}
+
+We treated the control state as a blind test. Before evaluating any new calibration on it, we fixed the candidate calibrations, the acceptance criterion and the selection rule, and we removed the control circuits from all fits used for the selection. All candidates use the pseudo-pure fit of section~\ref{D-sec:mle} of the extended derivations and differ in the degradation factors and their uncertainties. K0 is the in-family calibration without a transfer term. K1 adds a transfer term $\delta_X$ estimated on the family. K2 fits both the factors and $\delta_X$ on the family and product states (and the Bell states for two qubits). K3 fits the factors on the family and $\delta_X$ on all these states. K4 describes the factor as $f = \exp(-a_X - \beta Y)$ with a common $\beta$ and a circuit feature $Y$. This feature is the number of CZ gates (CZ), the sum $\sum_g -\ln(1 - e_g)$ over the gate errors $e_g$ of the device calibration (err.) or the sum of the idle times of the active qubits divided by their $T_2$ (idle). K5 adds the transfer term to K4. For every system, we removed each non-control state in turn from all fits and imposed four conditions. Criterion A requires a mean squared standardized residual of the corrected moments between 0.5 and 1.5, a fraction of residuals below one between 0.55 and 0.85 and a fraction below two of at least 0.9. Criterion B requires 68\% and 95\% profile intervals of $\mathcal{N}$ that contain the ideal value for at least 50\% and 85\% of the states. Criterion C requires a mean absolute error of $\mathcal{N}$ of at most 0.03. For K4 and K5, criterion D requires $\beta$ within a factor of three of the value expected from the device calibration, i.e., of the median CZ error per gate and of one for the two other features. From the candidates that pass, we take the one with the fewest parameters. Table~\ref{tab:candidates} lists the results together with the single evaluation of the control state, which we made after the selection.
+
+For the qubit--qutrit system, only K3 passes, and for two qubits no candidate passes. For two qubits, K3 fails only criterion B, since three of the four Bell states lie outside the 95\% intervals around the ideal value $1/2$.  Neither passes the control test. For two qubits, we obtain 0.470 with the 95\% interval [0.460, 0.480], and for the qubit--qutrit system 0.449 with [0.414, 0.478], while the ideal value is 0.483. The candidate K5 with the idle time covers the qubit--qutrit control value, but it was rejected before the control was evaluated. Its $\beta$ is 5.6 times the device value, and its 95\% intervals contain the ideal value for only eight of the ten states. We do not change the selection after the evaluation. In this table, K0 includes the statistical uncertainty of the factors, so that its values differ slightly from those of figure~\ref{fig:pseudopure}.
+
+Figure~\ref{fig:transfer} compares the factors fitted on the family and on the product states. The structural differences of the circuits (three or four CZ gates) predict a logarithmic ratio of at most 0.016 with the device calibration, both from the gate errors and from the idle time. The measured ratio reaches 1.65 and exceeds the prediction by more than two standard deviations for eleven of the twelve circuit types. Moreover, the four product states share one circuit, but their factors are inconsistent with a common value for six of the seven qubit--qutrit and three of the five two-qubit circuit types ($p < 0.02$). This shows that the factor depends on the input state, i.e., on which levels of the encoding are populated, and not only on the depth of the circuit. The depth models K4 reduce the leave-one-out $\chi^2$ of the moments from 866 to 399 (two qubits) and from 1554 to 1090 (qubit--qutrit) with the CZ count, and to 581 and 1403 with the idle time. However, this requires $\beta$ between 5.6 and 12.9 times the device value. The job ran without dynamical decoupling and without twirling, so that the idle time is a natural candidate, but in this linear model it explains the transfer worse than the gate count. Nevertheless, the test of DD in section~\ref{subsec:dd} shows that most of the transfer error comes from the idle periods. A model linear in the idle time over $T_2$ describes incoherent decay, whereas DD also refocuses coherent errors, e.g., detuning and the coupling between neighboring qubits, whose effect depends on the coherences of the prepared state. The qubit--qutrit control state populates the level $|2\rangle$ of the qutrit, and among the reference states only $|1,2\rangle$ populates this level. Moreover, the factors of $|1,2\rangle$ deviate most from those of the family for $\mu_3$, $\mu_4$, $\mu_5$, $\mu_6$ and $I_4$.
+
+The tomography of the four Bell states (same job, 24 two-qubit tiles, readout corrected with the assignment matrices of the tiles) is described best by white noise with $\epsilon = 0.017$. Local depolarizing noise fits equally well (difference of the Akaike information criterion $\Delta\mathrm{AIC} = 2.0$ with one more parameter), while local dephasing and amplitude damping are worse by $\Delta\mathrm{AIC} = 205$ and 218. The computational basis states are consistent with no noise. Hence, the pseudo-pure model is consistent with the tomography, and the mixing comes with the entangling gate. In the leave-one-out fits, $\hat\epsilon$ grows with $\sin^2\theta$ (correlation 0.92 for two qubits and 0.89 for the qubit--qutrit system), from zero for $\theta \leq 30^\circ$ to 0.016 for $\theta = 90^\circ$ and the Bell states. Note that the mixing common to the family enters the factors. The negativity of the tomographed Bell states lies between 0.489 and 0.492, i.e., the prepared states do not reach the ideal value $1/2$. With $\epsilon = 0.017$, the state $|\psi(75^\circ)\rangle$ has $\mathcal{N} = 0.471$, which agrees with the estimate 0.470 for the two-qubit control state. The circuits of this state have the same numbers of CZ gates as those of the family and sums of idle time over $T_2$ that differ from those of the family by less than $10^{-3}$. Note that we made this comparison after the control evaluation, so that it does not replace the criterion fixed in advance. For the qubit--qutrit control state, $\hat\theta = 74.8^\circ$ and $\tfrac{1}{2}\sin\hat\theta = 0.483$ with the 68\% interval [0.468, 0.497], so that the pure part is recovered, while $\hat\epsilon = 0.052$ is about three times larger than for the Bell states. Its circuits contain 20 to 119 additional CZ gates, for which the device calibration predicts factors between 0.77 and 0.95 of those of the family, and its destructive SWAP test runs partly on other physical qubits.
+
+We do not correct the readout of the data qubits in the destructive SWAP test. A forward model with the readout errors of the device calibration follows the state dependence of the measured parity (correlation 0.95 for two qubits and 0.86 for the qubit--qutrit system). It lowers the ideal two-qubit parity from 0.995 for $\theta = 0$ to 0.982 for $\theta = 90^\circ$, i.e., by about half of the measured decrease. This bias enters $\hat\epsilon$. The ancilla readout of every circuit, including the control circuits, is corrected with the assignment probabilities measured in the same job.
+
+For two qubits, the difference between the control estimate and the ideal value thus agrees with the mixing of the prepared state. For the qubit--qutrit system, the present data cannot separate the state dependence of the factors from a stronger mixing of the prepared state. A conclusive test needs five additions. First, tomography of the control state on its own qubits and with its own preparation circuit would give the negativity of the prepared state as the reference value. Second, reference states should be prepared by the same transpiled circuit, with the same routing, and populate the same levels of the encoding, e.g., $\cos(\theta/2)|0,2\rangle + \sin(\theta/2)|1,0\rangle$ for several $\theta$. Third, the populations of every state in the computational basis should be measured, since the destructive SWAP test gives $2n(1 - n)$ for the population $n$ of a qubit and thus does not distinguish $n$ from $1 - n$. Fourth, the readout of the data qubits in the destructive SWAP test should be corrected. Fifth, dynamical decoupling or twirling would suppress state-dependent coherent errors. The run with DD (section~\ref{subsec:dd}) contains a qubit--qutrit control state with the CNOT pair of the family, the readout calibration of the data qubits and dynamical decoupling. Thus, it covers the fifth addition, the fourth in part and the second for a control that populates the levels of the family.
+
+\begin{table}[htbp]
+\centering
+\caption{Run without DD. Candidate calibrations of the control-state test, evaluated by leave-one-out over all non-control states (14 for $2{\times}2$, 10 for $2{\times}3$): mean squared standardized residual of the moments, fractions of residuals below one and two, numbers of states whose 68\% and 95\% profile intervals of $\mathcal{N}$ contain the ideal value, mean absolute error of $\mathcal{N}$, ratio of the fitted $\beta$ to the device value, and the result of the criterion fixed in advance. The last two columns give the single evaluation of the control state (ideal value 0.483), made after the selection.}
+\label{tab:candidates}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}llcccccccccc@{}}
+\toprule
+System & Calibration & $\chi^2$/res. & $|r| \leq 1$ & $|r| \leq 2$ & 68\% & 95\% & $|\Delta\mathcal{N}|$ & $\beta/\beta_{\mathrm{dev}}$ & Pass & Control & 95\% interval \\
+\midrule
+$2{\times}2$ & K0 & 10.68 & 0.17 & 0.47 & 9/14 & 9/14 & 0.006 & -- & no & 0.470 & [0.460, 0.480] \\
+$2{\times}2$ & K1 & 3.70 & 0.30 & 0.71 & 8/14 & 9/14 & 0.006 & -- & no & 0.471 & [0.459, 0.483] \\
+$2{\times}2$ & K2 & 1.22 & 0.53 & 0.96 & 8/14 & 10/14 & 0.013 & -- & no & 0.469 & [0.451, 0.486] \\
+$2{\times}2$ & K3 & 1.13 & 0.56 & 0.94 & 9/14 & 11/14 & 0.007 & -- & no & 0.470 & [0.452, 0.487] \\
+$2{\times}2$ & K4 (CZ) & 5.70 & 0.33 & 0.53 & 6/14 & 7/14 & 0.019 & 8.7 & no & 0.472 & [0.462, 0.482] \\
+$2{\times}2$ & K4 (err.) & 6.16 & 0.31 & 0.53 & 7/14 & 9/14 & 0.014 & 7.9 & no & 0.474 & [0.464, 0.484] \\
+$2{\times}2$ & K4 (idle) & 8.30 & 0.24 & 0.47 & 9/14 & 9/14 & 0.008 & 9.3 & no & 0.473 & [0.463, 0.483] \\
+$2{\times}2$ & K5 (CZ) & 1.19 & 0.54 & 0.97 & 7/14 & 11/14 & 0.023 & 8.7 & no & 0.473 & [0.459, 0.487] \\
+$2{\times}2$ & K5 (err.) & 1.31 & 0.56 & 0.91 & 8/14 & 11/14 & 0.015 & 7.9 & no & 0.475 & [0.460, 0.488] \\
+$2{\times}2$ & K5 (idle) & 1.37 & 0.60 & 0.93 & 9/14 & 10/14 & 0.011 & 9.3 & no & 0.472 & [0.456, 0.488] \\
+\midrule
+$2{\times}3$ & K0 & 19.79 & 0.33 & 0.54 & 6/10 & 9/10 & 0.010 & -- & no & 0.430 & [0.415, 0.445] \\
+$2{\times}3$ & K1 & 12.02 & 0.43 & 0.61 & 7/10 & 9/10 & 0.011 & -- & no & 0.433 & [0.415, 0.450] \\
+$2{\times}3$ & K2 & 1.72 & 0.61 & 0.94 & 6/10 & 8/10 & 0.056 & -- & no & 0.442 & [0.414, 0.469] \\
+$2{\times}3$ & K3 & 0.98 & 0.76 & 0.96 & 9/10 & 10/10 & 0.023 & -- & yes & 0.449 & [0.414, 0.478] \\
+$2{\times}3$ & K4 (CZ) & 15.57 & 0.14 & 0.37 & 4/10 & 5/10 & 0.036 & 12.9 & no & 0.387 & [0.360, 0.412] \\
+$2{\times}3$ & K4 (err.) & 16.19 & 0.16 & 0.37 & 4/10 & 5/10 & 0.037 & 10.7 & no & 0.386 & [0.360, 0.412] \\
+$2{\times}3$ & K4 (idle) & 20.04 & 0.14 & 0.41 & 4/10 & 6/10 & 0.047 & 5.6 & no & 0.459 & [0.445, 0.472] \\
+$2{\times}3$ & K5 (CZ) & 1.45 & 0.56 & 0.97 & 5/10 & 8/10 & 0.056 & 12.9 & no & 0.397 & [0.359, 0.433] \\
+$2{\times}3$ & K5 (err.) & 1.45 & 0.59 & 0.96 & 5/10 & 7/10 & 0.061 & 10.7 & no & 0.399 & [0.361, 0.436] \\
+$2{\times}3$ & K5 (idle) & 1.61 & 0.61 & 0.93 & 6/10 & 8/10 & 0.058 & 5.6 & no & 0.470 & [0.450, 0.491] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=170mm]{figures/calibration_transfer.pdf}
+\caption{Run without DD. (a) Factors $f_X$ fitted on the six family and four product states. (b) $\ln(f_{\mathrm{prod}}/f_{\mathrm{fam}})$, measured and predicted from the circuits; $\chi^2$ of products in the file. Full values: repository file \texttt{data/tables/calibration\_transfer\_noDD.csv}.}
+\label{fig:transfer}
+\end{figure}
+
+\subsection{Werner pattern reduction}
+\label{subsec:werner_chirality}
+
+Let us now consider the mixed Werner family $\rho_W(p) = p|\Psi^-\rangle\langle\Psi^-| + (1-p)\mathbb{I}/4$. A direct measurement of $\mu_4$ for a mixed state requires decomposing $\rho_W^{\otimes 4}$ into $4^4 = 256$ eigenvector tuples, which corresponds to 256 circuits per value of $p$, or 512 if the matching $I_4$ is measured in the same way. We avoid this cost by using local-unitary invariance. All four Bell states are related by local unitaries and the SWAP-test expectation value is invariant under a local unitary applied to every copy. Therefore, the outcome of a $k$-copy circuit for a tuple of Bell states depends only on the multiplicity pattern of the tuple, regardless of which Bell states appear in it. No circuit is needed for the patterns whose SWAP value vanishes, which leaves one, three and three patterns for $k = 2$, $k = 3$ and $k = 4$, respectively. Thus, we need seven measurement circuits in total, plus one matched-depth $|00\rangle$ calibration circuit for each $k$. Since $I_k = \sum_i w_i(p)^k$ follows analytically from the Bell-basis weights $w_i(p)$, the seven calibrated SWAP values can be reweighted to any Werner parameter $p$ without further hardware time.
+
+In the Bell basis $\{|B_i\rangle\}$ the Werner state can be written as $\rho_W(p) = \sum_i w_i(p)\,|B_i\rangle\langle B_i|$ with $w_1 = (1+3p)/4$ for $|\Psi^-\rangle$ and $w_{2,3,4} = (1-p)/4$. A $k$-copy SWAP-test circuit prepared on the tuple $(B_{i_1}, \ldots, B_{i_k})$ returns
+\begin{equation}
+s(i_1, \ldots, i_k) = \mathrm{Tr}\bigl[(\sigma_A^{-1} \otimes \sigma_B)\, B_{i_1} \otimes \cdots \otimes B_{i_k}\bigr],
+\end{equation}
+and the partial-transpose moment of the mixed state is the weighted sum
+\begin{equation}
+\mu_k(p) = \sum_{i_1 \ldots i_k} w_{i_1}(p) \cdots w_{i_k}(p)\, s(i_1, \ldots, i_k).
+\end{equation} The seven patterns with nonzero ideal value are: $(2)$ for $k = 2$, $(3)$, $(2,1)$ and $(1,1,1)$ for $k = 3$, and $(4)$, $(2,2)$ and $(1,1,1,1)$ for $k = 4$. Their ideal values are $s_{(2)} = 1$, $s_{(3)} = s_{(2,1)} = s_{(4)} = s_{(2,2)} = 1/4$ and $s_{(1,1,1)} = s_{(1,1,1,1)} = -1/4$. The purity moments can be computed analytically, $I_k(p) = \sum_i w_i(p)^k$, because the Bell states are orthonormal. Writing $W_\pi(p)$ for the sum of $w_{i_1} \cdots w_{i_k}$ over all ordered tuples with pattern $\pi$, the reconstruction is
+\begin{equation}
+C_4(p) = \sum_{\pi} W_\pi(p)\, s_\pi - I_4(p),
+\label{eq:werner_reconstruction}
+\end{equation}
+so seven measured numbers give the whole curve.
+
+\subsection{Werner states on hardware}
+
+We grouped the $4^k$ Bell $k$-tuples into the orbits of the label permutations induced by local Clifford unitaries on every copy, combined with cyclic shifts and reversal of the copies. Exact simulation of every tuple shows that the SWAP value is constant on every orbit. This gives 24 classes for $k = 2, 3, 4$ and the observables $\mu_k$ and $I_k$, of which 11 have nonzero ideal value. We measured one representative of every class and a second one of every nonzero class (35 circuits), and the matched-depth product tuples $|00\rangle^{\otimes k}$ and $|01\rangle^{\otimes k}$ for each $k$ and observable (12 circuits). We reconstruct both $\mu_k(p)$ and $I_k(p)$ from the measured class values, $X_k(p) = \sum_c W_c(p)\, s_c$, with $W_c(p)$ the sum of $w_{i_1}(p) \cdots w_{i_k}(p)$ over the tuples of class $c$ (table~\ref{tab:werner_classes}).
+
+The product tuples are prepared without the CNOT of the Bell preparation, so the calibration has the same weakness as the product-state calibration of the test states. As an in-family alternative, we calibrated each class with the other nonzero classes of the same observable and order, or, when it is the only nonzero class, with its second representative. This rescales the curves but cannot remove the additive offsets of the classes with vanishing ideal value, which dominate $C_3$ at small $p$ (figure~\ref{fig:werner}). As an independent cross-check, we use two-qubit tomography of the four Bell states in nine measurement bases with readout correction, followed by a numerical mixture. The fraction 0.23 of bootstrap replicas with a false alarm of $C_4$ for the product-tuple calibration shows that $C_4$ resolves the threshold only at the level of its statistical uncertainty.
+
+\begin{table}[htbp]
+\centering
+\caption{Run without DD. Classes of Bell $k$-tuples for the Werner reconstruction: one representative, the number of ordered tuples in the class, the ideal SWAP value, the raw measured values of the one or two representative circuits (readout corrected), and the class value calibrated with the matched-depth product tuples.}
+\label{tab:werner_classes}
+\scriptsize
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Observable & Representative & Tuples & Ideal & Raw values & Calibrated \\
+\midrule
+$\mu_2$ & $\Phi^+\Phi^+$ & 4 & 1.00 & 0.887, 0.891 & $1.028 \pm 0.008$ \\
+$\mu_2$ & $\Phi^+\Phi^-$ & 12 & 0.00 & 0.043 & $0.049 \pm 0.014$ \\
+$I_2$ & $\Phi^+\Phi^+$ & 4 & 1.00 & 0.885, 0.870 & $0.997 \pm 0.008$ \\
+$I_2$ & $\Phi^+\Phi^-$ & 12 & 0.00 & 0.037 & $0.042 \pm 0.014$ \\
+$\mu_3$ & $\Phi^+\Phi^+\Phi^+$ & 4 & 0.25 & 0.215, 0.195 & $0.259 \pm 0.010$ \\
+$\mu_3$ & $\Phi^+\Phi^+\Phi^-$ & 36 & 0.25 & 0.179, 0.187 & $0.231 \pm 0.011$ \\
+$\mu_3$ & $\Phi^+\Phi^-\Psi^+$ & 24 & $-0.25$ & $-0.201$, $-0.191$ & $-0.247 \pm 0.011$ \\
+$I_3$ & $\Phi^+\Phi^+\Phi^+$ & 4 & 1.00 & 0.654, 0.676 & $1.007 \pm 0.014$ \\
+$I_3$ & $\Phi^+\Phi^+\Phi^-$ & 36 & 0.00 & 0.048 & $0.072 \pm 0.018$ \\
+$I_3$ & $\Phi^+\Phi^-\Psi^+$ & 24 & 0.00 & 0.011 & $0.016 \pm 0.018$ \\
+$\mu_4$ & $\Phi^+\Phi^+\Phi^+\Phi^+$ & 4 & 0.25 & 0.147, 0.123 & $0.194 \pm 0.011$ \\
+$\mu_4$ & $\Phi^+\Phi^+\Phi^+\Phi^-$ & 48 & 0.00 & 0.017 & $0.024 \pm 0.017$ \\
+$\mu_4$ & $\Phi^+\Phi^+\Phi^-\Phi^-$ & 24 & 0.25 & 0.143, 0.136 & $0.200 \pm 0.012$ \\
+$\mu_4$ & $\Phi^+\Phi^+\Phi^-\Psi^+$ & 96 & 0.00 & 0.014 & $0.021 \pm 0.017$ \\
+$\mu_4$ & $\Phi^+\Phi^-\Phi^+\Phi^-$ & 12 & 0.25 & 0.142, 0.143 & $0.205 \pm 0.012$ \\
+$\mu_4$ & $\Phi^+\Phi^-\Phi^+\Psi^+$ & 48 & 0.00 & $-0.008$ & $-0.012 \pm 0.017$ \\
+$\mu_4$ & $\Phi^+\Phi^-\Psi^+\Psi^-$ & 24 & $-0.25$ & $-0.151$, $-0.127$ & $-0.200 \pm 0.012$ \\
+$I_4$ & $\Phi^+\Phi^+\Phi^+\Phi^+$ & 4 & 1.00 & 0.519, 0.549 & $0.795 \pm 0.013$ \\
+$I_4$ & $\Phi^+\Phi^+\Phi^+\Phi^-$ & 48 & 0.00 & 0.043 & $0.064 \pm 0.017$ \\
+$I_4$ & $\Phi^+\Phi^+\Phi^-\Phi^-$ & 24 & 0.00 & 0.018 & $0.027 \pm 0.018$ \\
+$I_4$ & $\Phi^+\Phi^+\Phi^-\Psi^+$ & 96 & 0.00 & $-0.009$ & $-0.014 \pm 0.017$ \\
+$I_4$ & $\Phi^+\Phi^-\Phi^+\Phi^-$ & 12 & 0.00 & $-0.008$ & $-0.011 \pm 0.017$ \\
+$I_4$ & $\Phi^+\Phi^-\Phi^+\Psi^+$ & 48 & 0.00 & 0.005 & $0.007 \pm 0.018$ \\
+$I_4$ & $\Phi^+\Phi^-\Psi^+\Psi^-$ & 24 & 0.00 & 0.001 & $0.001 \pm 0.018$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+
+\subsection{Main run with dynamical decoupling}
+\label{subsec:dd}
+
+The run with DD contains all circuits of the run without DD, transpiled identically, with the DD sequences of section~\ref{subsec:config} (section~6 of the paper). In addition, it contains the qubit--qutrit control state $\cos(37.5^\circ)|0,1\rangle + \sin(37.5^\circ)|1,0\rangle$ (7 circuits). This state uses the CNOT pair of the family, and for every moment its circuit has the number of CZ gates, the layout and the measurement map of $|\psi(45^\circ)\rangle$. The run also contains the product states $|0,0\rangle$ and $|1,0\rangle$ for all seven qubit--qutrit circuit types (14 circuits) and the readout calibration of the data qubits of the destructive SWAP test (6 circuits). We analyze the run with the same code and the same calibration rule as the run without DD. Figure~\ref{fig:dd_fk} compares the degradation factors. With DD, the qubit--qutrit factors increase, in particular $f_{\mu_6}$ from 0.04 to 0.30, while the two-qubit factors change little. The transfer gap of $\mu_3$ decreases from 0.099 to 0.009. For the qubit--qutrit system with the transfer term, the leave-one-out criterion of section~\ref{subsec:control} gives the mean squared standardized residual 0.97 and the mean error 0.010, and 8 and 9 of the ten states lie inside the 68\% and 95\% intervals.  With in-family calibration, the mean absolute errors of $\mathcal{N}(\hat\rho)$ over the family are 0.011 for two qubits and 0.004 for the qubit--qutrit system with DD, and 0.004 and 0.010 without DD (figure~\ref{fig:pseudopure}), so that DD lowers the error for the qubit--qutrit system but not for two qubits. Figure~\ref{fig:pseudopure} lists the pseudo-pure estimates, figure~\ref{fig:dd_modelfree} the model-free results and figure~\ref{fig:dd_coverage} the coverage of the intervals in both runs. The largest qubit--qutrit error occurs for $\theta = 90^\circ$, for which the fit gives $\hat\theta = 77.4^\circ$ and $\hat\epsilon = 0.017$, and its 95\% interval does not contain the ideal value. 
+
+The model-free lower bound from $\mu_2, \ldots, \mu_5$ is positive for the product state $|\psi(0)\rangle$, while the bound from $\mu_2, \ldots, \mu_6$ is zero and correct for all six states. Table~\ref{tab:dd_ngbudget} shows simulations with the measured uncertainties. With shot noise, the bound from $\mu_2, \ldots, \mu_5$ is positive for $|\psi(0)\rangle$ in 6\% of the realizations and the bound from $\mu_2, \ldots, \mu_6$ in 6\%. Hence, one false detection among six states is consistent with the one-sided 95\% level. The Newton--Girard reconstruction from $\mu_2, \ldots, \mu_6$ gives the mean error 0.358 on the data and 0.369 in the simulation with shot noise only, i.e., it remains unusable even though $f_{\mu_6}$ increased from 0.04 to 0.30. The constrained spectral estimate has the mean error 0.033. 
+
+Figure~\ref{fig:dd_controls} shows the control states of both runs with both criteria. The control with the CNOT pair of the family misses the main criterion by 0.002 and passes the criterion of the test of DD, since 0.019 $<$ 0.022 and $\chi^2/\mathrm{dof} = 2.6$. Figure~\ref{fig:werner} gives the Werner reconstruction with DD. 
+
+Before the main run with DD, we tested DD in a separate job (figure~\ref{fig:dd_ab}). Arm A consists of 52 qubit--qutrit circuits of the run without DD. They measure $\mu_3$ and $\mu_4$ of the family, of the four product states and of both control states, and $\mu_2$, $I_3$, $I_4$ and $\mu_5$ of the family and of the new control. Arm B consists of the same circuits with DD. We executed both arms in one job in random order, with 2000 to 12000 shots per circuit. We fixed in advance the statistics, the primary test $z = (|G_B| - |G_A|)/\sigma$ for $\mu_3$, and the decision rule, i.e., DD removes the transfer error if $z \leq -3$, $|G_B| < 2\sigma$ and the control passes the criterion above. We obtained $z = -11.0$ and $|G_B| = 0.026 \pm 0.010$, so that the outcome is that DD reduces the transfer error significantly but does not remove it. The Werner states point the same way: with DD, 40\% of the bootstrap replicas still show a false alarm of $C_3$ for some $p \leq 1/3$ (figure~\ref{fig:werner}), so that we do not claim that DD removes the false alarm of $C_3$. The spread of the product ratios of $\mu_3$ also decreases, from 0.037 to 0.007, i.e., DD also reduces the dependence of the factor on the product state. 
+
+Table~\ref{tab:dd_repro} compares the circuits of arm B with the same circuits in the main run with DD, and arm A with the run without DD. The raw expectation values drift between jobs on the same day by more than the shot noise. After normalization by the family mean of the same job, the $\mu_3$ factors agree to 4\% with DD and to 41\% without DD, while the $\mu_5$ factor with DD differs by a factor of 1.8. 
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=170mm]{figures/degradation_factors_DD.pdf}
+\caption{Factors $f_X$ without DD (open) and with DD (turquoise); (c) transfer gap of the qubit--qutrit circuits. DD reduces the transfer gap but does not remove it. Data: repository file \texttt{data/tables/tab\_dd\_fk.csv}.}
+\label{fig:dd_fk}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=170mm]{figures/pseudo_pure_mle.pdf}
+\caption{Pseudo-pure estimate with in-family calibration: $\mathcal{N}(\hat\rho)-\mathcal{N}_{\mathrm{ideal}}$, bootstrap s.d. (bars), 68\% interval (bands), (a) without DD, (b) with DD; red: controls; open squares: without transfer term; MAE (mean absolute error) over the family printed. Full values: repository files \texttt{data/tables/pseudo\_pure\_mle\_noDD.csv} and \texttt{data/tables/pseudo\_pure\_mle\_DD.csv}.}
+\label{fig:pseudopure}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=170mm]{figures/model_free_bounds_DD.pdf}
+\caption{Run with DD, $2{\times}3$. (a) Bounds, spectral estimate with 68\% interval; (b) Newton--Girard. The bound depends on the calibration: 0.009 for $|\psi(0)\rangle$ (false detection), 0.385 for the routed control (ideal 0.483). Data: repository file \texttt{data/tables/tab\_dd\_modelfree.csv}.}
+\label{fig:dd_modelfree}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Simulated qubit--qutrit reconstruction from the ideal moments of the six family states with Gaussian noise of the measured uncertainties (200 realizations per state): mean absolute error of the Newton--Girard and of the constrained spectral estimate, fraction of 68\% profile intervals that contain the ideal value, fraction of correct 95\% lower bounds from $\mu_2, \ldots, \mu_5$ and from $\mu_2, \ldots, \mu_6$, and for $|\psi(0)\rangle$ the fraction of positive bounds (false detections).}
+\label{tab:dd_ngbudget}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Uncertainties & NG error & Spectral error & 68\% cover & Bound $\mu_2$--$\mu_5$ & Bound $\mu_2$--$\mu_6$ & $\theta = 0$: $\mu_2$--$\mu_5$ & $\theta = 0$: $\mu_2$--$\mu_6$ \\
+\midrule
+with DD, shots & 0.369 & 0.035 & 0.86 & 0.97 & 0.97 & 0.06 & 0.06 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=170mm]{figures/control_states_DD.pdf}
+\caption{Control states (ideal 0.483, dashed): estimate, bootstrap s.d. and 95\% interval; $\chi^2$/dof and criteria: 95\% interval, test of DD. The routed control is not recovered with or without DD. Data: repository file \texttt{data/tables/tab\_dd\_controls.csv}.}
+\label{fig:dd_controls}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=170mm]{figures/werner_thresholds.pdf}
+\caption{Werner reconstruction, without DD (gray) and with DD (turquoise): (a) $C_3(0)$, (b) $p$ at $|C_3|>1/36$ ($\circ$) and $|C_4|>1/27$ ($\square$), (c) false alarms for $C_3\,/\,C_4$. DD reduces the $C_3$ false alarm (100\% to 40\%) but does not remove it. Full values: repository files \texttt{data/tables/werner\_noDD.csv} and \texttt{data/tables/werner\_DD.csv}.}
+\label{fig:werner}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=170mm]{figures/dd_ab_test.pdf}
+\caption{Test of DD, arm A (no DD, open) vs B (DD): (a) ratio $R$, (b) transfer gap $G$, spread $S$, (c) negativity errors. DD reduces $G(\mu_3)$ ($-0.168 \pm 0.015$) but does not remove it. Data: repository file \texttt{data/tables/tab\_dd\_ab.csv}.}
+\label{fig:dd_ab}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Reproducibility between jobs for the circuits of the test of DD. Without DD: arm A versus the run without DD; with DD: arm B versus the run with DD. Mean family factor in each job, their ratio (main run over test), and the root-mean-square deviation of the ratios normalized by the family mean of the same job. Raw expectation values with DD differ by $0.034 \pm 0.033$ on average (mean $\pm$ standard deviation over 52 circuits, $\chi^2/\mathrm{dof} = 5.3$).}
+\label{tab:dd_repro}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+ & \multicolumn{4}{c}{Without DD} & \multicolumn{4}{c}{With DD} \\
+Circuit & $f$ (test) & $f$ (run) & Ratio & RMS & $f$ (test) & $f$ (run) & Ratio & RMS \\
+\midrule
+$\mu_2$ & 0.915 & 0.915 & 1.00 & 0.009 & 0.922 & 0.929 & 1.01 & 0.010 \\
+$I_3$ & 0.529 & 0.603 & 1.14 & 0.039 & 0.606 & 0.656 & 1.08 & 0.020 \\
+$\mu_3$ & 0.435 & 0.615 & 1.41 & 0.177 & 0.614 & 0.640 & 1.04 & 0.059 \\
+$I_4$ & 0.371 & 0.379 & 1.02 & 0.083 & 0.493 & 0.528 & 1.07 & 0.047 \\
+$\mu_4$ & 0.380 & 0.402 & 1.06 & 0.085 & 0.415 & 0.478 & 1.15 & 0.131 \\
+$\mu_5$ & 0.189 & 0.222 & 1.18 & 0.284 & 0.168 & 0.307 & 1.82 & 0.149 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=170mm]{figures/interval_coverage.pdf}
+\caption{Family states (of six) whose interval contains the ideal $\mathcal{N}$ or whose bound does not exceed it: without DD (open) and with DD; counts at right. Data: repository file \texttt{data/tables/tab\_dd\_coverage.csv}.}
+\label{fig:dd_coverage}
+\end{figure}
+
+\FloatBarrier
+\subsection{Hardware analysis in detail}
+\label{subsec:hwdetail}
+
+
+
+\subsubsection{Product-state calibration}
+\label{subsec:hw_prod}
+In the run without DD, the degradation factors fitted on product states differ from those of the family (for the qubit--qutrit $\mu_3$ circuit, 0.663--0.695 versus 0.536--0.575), since the family circuits contain an additional CNOT (106 instead of 103 two-qubit gates), so that the degradation depends on the prepared state and not only on the circuit (section~\ref{subsec:control} and figure~\ref{fig:transfer}). The product-state calibration gives the mean absolute negativity errors 0.011 for two qubits and 0.071 for the qubit--qutrit system and a false detection for $|\psi(0)\rangle$ ($\mathcal{N}(\hat\rho) = 0.215 \pm 0.011$, 95\% lower confidence limit 0.097). With DD, the mean ratio of the measured to the ideal value of the qubit--qutrit $\mu_3$ circuit differs between the product states and the family by 0.009 instead of 0.099, and the product-state calibration gives the mean errors 0.017 and 0.025. For $|\psi(0)\rangle$, it still gives $\mathcal{N}(\hat\rho) = 0.092 \pm 0.022$, whose 95\% lower confidence limit is zero only after the uncertainties are scaled by $\sqrt{\chi^2/\mathrm{dof}}$. Hence, DD removes most of the state dependence of the factors, but the product states remain worse reference states than the family.
+
+\subsubsection{Accuracy and goodness of fit}
+\label{subsec:hw_fit}
+In the run with DD, the root-mean-square error of $\mathcal{N}(\hat\rho)$ over both families is 0.011, which we take as the scale of the residual calibration error. For two qubits, the mean $\chi^2$ per degree of freedom is 2.4, i.e., the statistical uncertainties do not cover this error, and for the qubit--qutrit system with the transfer term it is 0.48. The mean absolute errors and the bootstrap uncertainties are in figure~\ref{fig:pseudopure}.
+
+\subsubsection{Model-free bound and Newton--Girard reconstruction}
+\label{subsec:hw_ng}
+The model-free bounds from $\mu_2, \ldots, \mu_5$ (figure~\ref{fig:dd_modelfree}) are given in section~6 of the paper. With DD, $\mu_6$ has $f = 0.30$ instead of 0.04, and if we include it, the bounds are 0.000, 0.071, 0.179, 0.286, 0.371 and 0.457, i.e., correct for all six states, but we did not fix this choice before the measurement. The full Newton--Girard reconstruction from $\mu_2, \ldots, \mu_6$ remains unusable for this system, with the mean error 0.358 (0.586 without DD; the reason is given in section~\ref{D-app:newton_girard} of the extended derivations). Even for ideal mean moments with the shot noise of this run, the reconstruction gives the mean error 0.369. For two qubits, the Newton--Girard reconstruction with the in-family factors gives a mean error of 0.059.
+
+\subsubsection{Werner states}
+\label{subsec:hw_werner}
+We measured 35 circuits instead of the 672 tuples, one for each of the 24 classes of Bell $k$-tuples and a second one for each of the 11 classes with nonzero ideal value, and 12 matched-depth circuits on the product tuples for the degradation factors (section~\ref{subsec:werner_chirality}). Without DD, we obtained $C_3(0) = -0.056 \pm 0.014$ instead of zero and a false alarm on the whole separable range $p \leq 1/3$, since the classes with vanishing ideal value contributed $-0.047$. With DD, these classes still give values of up to 0.049, but their contributions nearly cancel ($0.003$), and $C_3(0) = 0.023 \pm 0.014$. The margin is small, since 40\% of the bootstrap replicas show a false alarm for some $p \leq 1/3$, and when we calibrate on the Bell tuples themselves, the false alarm remains for $p \leq 0.121$ (figure~\ref{fig:werner}). The false alarms lie mostly on the positive side: in 36\% of the replicas $C_3 > 1/36$ near $p = 0$, a value that no two-qubit state reached in our numerical search (section~\ref{D-sec:sep_higher_dim} of the extended derivations), and in 3\% $C_3 < -1/36$; with the Bell-tuple calibration ($C_3(0) = 0.029 \pm 0.017$) the fractions are 54\% and 4\%. The false alarms of $C_4$ (21\% and 49\%) lie below $-1/27$. As a cross-check, mixing the four Bell states reconstructed by tomography on the same processor (fidelities from 0.987 to 0.992) gives the thresholds $p = 0.336 \pm 0.001$ for $C_3$ and $p = 0.370 \pm 0.001$ for $C_4$.
+
+\subsubsection{Effect of dynamical decoupling and drift}
+\label{subsec:hw_dd}
+With DD, the qubit--qutrit factors increase from 0.549 to 0.741 for $\mu_3$, from 0.383 to 0.533 for $I_4$, from 0.189 to 0.270 for $\mu_5$ and from 0.036 to 0.302 for $\mu_6$, whereas the two-qubit factors change by less than 3\%. We tested the effect of DD in a separate job (job identifier \texttt{davona84oijs73e7ufdg}). In this job, 52 qubit--qutrit circuits of the run without DD were executed with and without DD in random order, and we fixed the statistics and the decision rule in advance (section~\ref{subsec:dd} and figure~\ref{fig:dd_ab}). In this test, DD reduced the difference between the $\mu_3$ ratios of the product states and of the family from 0.194 to $0.026 \pm 0.010$, a reduction by 11 standard deviations, but did not remove it. By the rule fixed in advance, DD therefore reduces the transfer error and does not remove it, and the 40\% of bootstrap replicas with a false alarm of $C_3$ for the Werner states (section~\ref{subsec:hw_werner}) agree with this outcome, so that we do not claim that DD removes false alarms. The factors also drift between jobs (see above), so we always take them from the same job as the measured states.
+
+\FloatBarrier
+\section{Noise analysis}
+\label{sec:noise}
+
+Hardware noise leads to a degradation of the signal which depends on the circuit depth. For the negativity measurements, we account for the per-moment degradation factors $f_X$ through the maximum likelihood calibration (section~\ref{sec:hardware}). Under depolarizing noise, the calibrated estimator underestimates entanglement, and thus this noise model alone does not produce false positives (section~\ref{subsec:bias}). However, this is a property of the noise model, and it does not bound the systematic error of a given device.
+
+\subsection{Depolarizing noise model}
+
+Under depolarizing noise, the state becomes
+\begin{equation}
+\rho_{\mathrm{noisy}} = (1-\eta)\rho + \frac{\eta}{d}\mathbb{I}_d.
+\end{equation}
+
+For pure target states, the measured purity can be related to the noise by
+\begin{equation}
+I_2^{\mathrm{noisy}} \approx 1 - \frac{3\eta}{2} \quad \text{(for two-qubit systems)}.
+\end{equation}
+
+\subsection{Scaling of the root-mean-square error}
+
+From a Monte Carlo simulation ($N = 10^5$ Haar-random states), we obtain the root-mean-square error (RMSE)
+\begin{align}
+\mathrm{RMSE}_{2\times2} &= (0.245 \pm 0.004)\eta, \quad R^2 = 0.998, \\
+\mathrm{RMSE}_{2\times3} &= (0.219 \pm 0.002)\eta, \quad R^2 = 0.999.
+\end{align}
+
+Within the noise typical of noisy intermediate-scale quantum (NISQ) devices ($\eta \approx 0.04$--$0.08$), RMSE remains below 0.022.
+
+\subsection{Bias direction}
+\label{subsec:bias}
+
+Depolarizing noise consistently underestimates entanglement:
+\begin{equation}
+\mathcal{N}(\rho_{\mathrm{noisy}}) \approx (1-\eta)\mathcal{N}(\rho).
+\end{equation}
+
+Under this noise model the protocol therefore never falsely reports entanglement in separable states.
+
+\FloatBarrier
+\section{Entanglement criteria at an equal number of copies}
+\label{sec:criteria}
+
+With $k$ copies, the data are $\mu_j = \mathrm{Tr}[(\rho^{T_A})^j]$ and $I_j = \mathrm{Tr}[\rho^j]$ for $j \leq k$, where $\mu_1 = I_1 = 1$ and $\mu_2 = I_2$.
+
+\subsection{Criteria}
+\label{subsec:crit_list}
+Table~\ref{tab:criteria} lists the criteria. For three copies, the $p_3$-PPT condition~\cite{Elben2020mixed}, the condition $e_3 < 0$ on the third elementary symmetric polynomial of the spectrum of $\rho^{T_A}$~\cite{Neven2021symmetry} and the $p_3$-OPPT criterion~\cite{Yu2021optimal} use only $\mu_2$ and $\mu_3$. The $p_3$-OPPT criterion is optimal among such criteria (section~5 of the paper), so an entangled state that it does not detect cannot be detected by any criterion based on $\mu_2$ and $\mu_3$ alone. However, the witness $|C_3| > 1/36$ also uses $I_3$, which is measured on the same three copies. The optimal criterion based on $\mu_2$, $\mu_3$ and $I_3$ asks whether a separable state with the same three values exists (section~\ref{subsec:crit_opt}). For four copies, we use the condition that $e_3 < 0$ or $e_4 < 0$~\cite{Neven2021symmetry}, denoted by $D_4$, the $p_4$-OPPT criterion~\cite{Yu2021optimal}, which tests whether $\mu_4$ lies in the range allowed for a nonnegative spectrum with the given $\mu_2$ and $\mu_3$, and $|C_4| > 1/27$. For two qubits, $\mu_2$, $\mu_3$ and $\mu_4$ determine the spectrum of $\rho^{T_A}$, and $e_4 = \det\rho^{T_A}$ is negative for every entangled state~\cite{Augusiak2008}. Thus, $D_4$ and $p_4$-OPPT detect every entangled two-qubit state. The Hankel-matrix condition of theorem~2 of Ref.~\cite{Yu2021optimal} reduces for four copies to the $p_3$-PPT condition, and we do not list it separately. For qubit--qutrit states, we use the certified bound $|C_3| \leq 1/36 + 10^{-6}$ (section~\ref{D-sec:C3_qutrit} of the extended derivations) and the numerical bound $|C_4| \leq 1/27$ (section~\ref{D-sec:extremal_sep_state} of the extended derivations).
+
+\begin{table}[htbp]
+\centering
+\caption{Entanglement criteria compared in this section. A criterion detects entanglement when its condition holds. Here $k$ is the number of copies, $\alpha = \lfloor 1/\mu_2 \rfloor$, $x = [\alpha + \sqrt{\alpha(\mu_2(\alpha+1) - 1)}]/[\alpha(\alpha+1)]$, and $e_j$ are the elementary symmetric polynomials of the spectrum of $\rho^{T_A}$ (section~\ref{D-app:newton_girard} of the extended derivations).}
+\label{tab:criteria}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}cllll@{}}
+\toprule
+$k$ & Criterion & Condition & Data & Ref. \\
+\midrule
+3 & $p_3$-PPT & $\mu_3 < \mu_2^2$ & $\mu_2, \mu_3$ & \cite{Elben2020mixed} \\
+3 & $D_3$ & $e_3 < 0$, i.e., $\mu_3 < (3\mu_2 - 1)/2$ & $\mu_2, \mu_3$ & \cite{Neven2021symmetry} \\
+3 & $p_3$-OPPT & $\mu_3 < \alpha x^3 + (1 - \alpha x)^3$ & $\mu_2, \mu_3$ & \cite{Yu2021optimal} \\
+3 & $C_3$ & $|\mu_3 - I_3| > 1/36$ & $\mu_3, I_3$ & paper \\
+3 & Optimal $(\mu_2, \mu_3, I_3)$ & no separable state with the same $\mu_2$, $\mu_3$, $I_3$ & $\mu_2, \mu_3, I_3$ & this section \\
+4 & $D_4$ & $e_3 < 0$ or $e_4 < 0$ & $\mu_2, \mu_3, \mu_4$ & \cite{Neven2021symmetry} \\
+4 & $p_4$-OPPT & $\mu_4 \notin [\mu_4^{\min}, \mu_4^{\max}]$ at the given $\mu_2$, $\mu_3$ & $\mu_2, \mu_3, \mu_4$ & \cite{Yu2021optimal} \\
+4 & $C_4$ & $|\mu_4 - I_4| > 1/27$ & $\mu_4, I_4$ & paper \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The function $\mu_3^{\min}(\mu_2) = \alpha x^3 + (1 - \alpha x)^3$ is the smallest $\mu_3$ that can be attained by a nonnegative spectrum with the given $\mu_2$~\cite{Yu2021optimal}. To evaluate $p_4$-OPPT, we use the fact that at the extrema of $\mu_4$ the spectrum can be shown to take at most three distinct positive values~\cite{Yu2021optimal}. We enumerate their multiplicities, solve the constraints on $\mu_2$ and $\mu_3$ by a one-dimensional root search and fall back on constrained optimization for degenerate spectra.
+
+\subsection{Monte Carlo protocol}
+\label{subsec:crit_mc}
+We drew $10^6$ two-qubit states from each of nine ensembles and $10^5$ qubit--qutrit states from each of eight ensembles. The Hilbert--Schmidt and Bures ensembles are $\rho = GG^\dagger/\mathrm{Tr}(GG^\dagger)$ and $\rho \propto (\mathbb{I} + U)GG^\dagger(\mathbb{I} + U)^\dagger$, where $G$ is a square complex Ginibre matrix and $U$ is a Haar-random unitary~\cite{Zyczkowski2001,Osipov2010}. The rank-$r$ ensembles use a $d \times r$ Ginibre matrix $G$, where $d = d_A d_B$. The pure + white ensemble is $q|\psi\rangle\langle\psi| + (1-q)\mathbb{I}/d$ with $q$ uniform in $[0, 1]$ and a Haar-random $|\psi\rangle$. The pure + separable ensemble replaces $\mathbb{I}/d$ with a mixture of $K$ random pure product states with Dirichlet weights, where $K \in \{1, \ldots, 8\}$ is drawn once for each batch of $10^5$ states. The filtered / colored ensemble has nonzero local Bloch vectors. Half of its states are pure + white states transformed by a local filter $A \otimes B$ with Ginibre matrices $A$ and $B$ and then normalized, and the other half are $s|\psi\rangle\langle\psi| + (1-s)|ab\rangle\langle ab|$ with $s$ uniform in $[0, 1]$ and a random product state $|ab\rangle$. The Bell-diagonal states have Dirichlet weights, and the X states have Dirichlet populations $p_i$ and coherences $u\sqrt{p_ip_j}\,e^{i\varphi}$ with $u$ and $\varphi/2\pi$ uniform in $[0, 1]$.
+
+We computed the moments from the exact spectra of $\rho$ and $\rho^{T_A}$, i.e., without shot noise. A state is entangled if the smallest eigenvalue $\lambda_{\min}$ of $\rho^{T_A}$ is below $-10^{-10}$, and every criterion is applied with the same tolerance $10^{-10}$. The run is split into batches of $10^5$ states (two qubits) or $10^4$ states (qubit--qutrit) with separate seeds. Every batch is saved on completion, and a restarted run skips the saved batches, so that the run can be interrupted without changing the result. The run stops if any criterion detects a state with positive partial transpose, or if $D_4$ disagrees with the partial transpose for a two-qubit state with $|\lambda_{\min}| > 10^{-6}$ and $|e_4| > 10^{-12}$. Near the boundary we keep every state and count the disagreements. There are 31 of them among the $9 \times 10^6$ two-qubit states, all in the filtered / colored ensemble, with $|\lambda_{\min}| < 7.6 \times 10^{-6}$ and $|e_4| < 10^{-15}$. In these states several eigenvalues of $\rho^{T_A}$ are close to zero, and their product $e_4$ is below the double precision. They change the $D_4$ column of table~\ref{tab:mc22} by less than $0.01\%$ and do not enter the three-copy criteria.
+
+Before the run, we tested the implementation as follows. (i) The function $\mu_3^{\min}$ agrees with a constrained numerical minimization to $10^{-9}$ for six values of $\mu_2$, and so do the $p_4$-OPPT ranges for $d = 4$ and $d = 6$. (ii) For Werner states, the thresholds are $p = 1/3$ for entanglement, $p_3$-PPT, $p_3$-OPPT, $C_3$ and $D_4$, $p = 1/2$ for $D_3$ and $p = (4/81)^{1/3} \approx 0.367$ for $C_4$. (iii) For pure states, $p_3$-PPT and $p_3$-OPPT detect exactly the entangled states, and $C_4 = (\mathrm{Tr}\,\rho_A^2)^2 - 1$. (iv) No criterion detects any of $2 \times 10^5$ random separable states, i.e., mixtures of four product states, which have $\max|C_3| = 0.0253$ and $\max|C_4| = 0.0337$. (v) For $10^6$ Hilbert--Schmidt states of two qubits, the fractions of all states that have a negative partial transpose, that violate $p_3$-PPT and that violate $p_3$-OPPT are $75.76\%$, $25.66\%$ and $40.06\%$, as compared with $75.68\%$, $25.53\%$ and $39.97\%$ in table~I of Ref.~\cite{Yu2021optimal}. The differences are below 2.2 standard deviations of the joint sampling error of the two samples of $10^6$ states.
+
+\subsection{Two qubits}
+\label{subsec:crit_22}
+Table~\ref{tab:mc22} shows the fraction of entangled states detected by each criterion. The criteria based on $\mu_2$ and $\mu_3$ form the hierarchy $p_3$-PPT $\subset$ $p_3$-OPPT in every ensemble, i.e., we found no state detected by $p_3$-PPT and missed by $p_3$-OPPT. The witness $|C_3| > 1/36$ is not comparable with $p_3$-OPPT. Beyond $p_3$-OPPT it detects a further $7.2\%$ of all entangled Hilbert--Schmidt states and $13.4\%$ of all entangled pure + white states, between $3.0\%$ and $5.7\%$ in the Bures, rank-three, pure + separable and X ensembles, and $0.4\%$ in the filtered / colored ensemble. There is no such advantage for the Bell-diagonal states and for the states of rank two. The maximum of $C_3$ over all two-qubit states is $1/36$ (200 local maximizations from random starting points give $\max C_3 = 0.0277777777777769$), so that only the branch $C_3 < -1/36$ detects entanglement. In contrast, $\max C_4 = 0.0405 > 1/27$. The four-copy witness $|C_4| > 1/27$ detects fewer entangled states than $|C_3| > 1/36$ in every ensemble, although it uses one copy more, and it detects no entangled state missed by both $p_3$-OPPT and $C_3$, except at most $0.02\%$ of the filtered / colored states, all with $C_4 > 1/27$.
+
+\begin{table}[htbp]
+\centering
+\caption{Fraction (in \%) of the entangled two-qubit states detected by the criteria of table~\ref{tab:criteria} in nine ensembles of $10^6$ states. The second column gives the fraction of entangled states among all states. ``OPPT or $C_3$'' detects a state if $p_3$-OPPT or $|C_3| > 1/36$ does, and ``$C_3$ only'' is the fraction detected by $|C_3| > 1/36$ and missed by $p_3$-OPPT. The optimal $(\mu_2, \mu_3, I_3)$ column is an estimate with one standard deviation (section~\ref{subsec:crit_opt}). The $D_4$ column is also the result of $p_4$-OPPT.}
+\label{tab:mc22}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+ & & \multicolumn{7}{c}{Three copies} & \multicolumn{2}{c}{Four copies} \\
+\cmidrule(lr){3-9}\cmidrule(l){10-11}
+Ensemble & Entangled & $p_3$-PPT & $D_3$ & $p_3$-OPPT & $C_3$ & OPPT or $C_3$ & $C_3$ only & Optimal $(\mu_2, \mu_3, I_3)$ & $C_4$ & $D_4$ \\
+\midrule
+Hilbert--Schmidt & 75.7 & 33.8 & 29.4 & 52.9 & 48.7 & 60.2 & 7.2 & $67.1 \pm 1.2$ & 40.2 & 100.0 \\
+Bures & 92.7 & 49.5 & 61.4 & 69.2 & 64.0 & 72.5 & 3.3 & $80.2 \pm 1.0$ & 58.6 & 100.0 \\
+Rank 2 & 100.0 & 67.1 & 93.7 & 93.7 & 72.8 & 93.7 & 0.0 & -- & 69.1 & 100.0 \\
+Rank 3 & 92.9 & 45.1 & 53.9 & 64.0 & 56.8 & 67.0 & 3.0 & -- & 50.6 & 100.0 \\
+Pure + separable & 66.0 & 54.2 & 65.2 & 72.5 & 72.0 & 78.2 & 5.7 & $81.6 \pm 0.6$ & 68.1 & 100.0 \\
+Filtered / colored & 75.8 & 33.5 & 75.5 & 75.7 & 40.0 & 76.1 & 0.4 & $87.6 \pm 1.0$ & 38.2 & 100.0 \\
+Bell-diagonal & 50.1 & 77.7 & 46.2 & 96.3 & 78.3 & 96.3 & 0.0 & -- & 68.7 & 100.0 \\
+X states & 53.2 & 47.9 & 41.8 & 70.7 & 56.4 & 75.0 & 4.3 & $79.8 \pm 0.8$ & 49.9 & 100.0 \\
+Pure + white & 51.6 & 63.3 & 70.9 & 80.5 & 91.7 & 93.9 & 13.4 & $98.7 \pm 0.2$ & 86.5 & 100.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Optimal three-copy criterion}
+\label{subsec:crit_opt}
+Every separable two-qubit state is a mixture of at most four pure product states~\cite{Sanpera1998}. For a given $(\mu_2, \mu_3, I_3)$, we therefore minimize the distance between these three values and those of $\sigma = \sum_{i=1}^4 w_i |a_ib_i\rangle\langle a_ib_i|$ over the 19 parameters of the weights and the local Bloch angles, with 12 random starting points. A residual below $10^{-7}$ means that the data are consistent with a separable state, and a residual above $10^{-4}$ means detection. Residuals in between are counted as not detected. For each of six ensembles, we applied this test to 150 entangled states, drawn from the first batch of $10^5$ states, that neither $p_3$-OPPT nor $|C_3| > 1/36$ detects. The estimate of table~\ref{tab:mc22} is $u + (1 - u)h$, where $u$ is the fraction detected by $p_3$-OPPT or $C_3$ and $h$ is the fraction of the 150 states detected by the optimal test, with the binomial standard deviation of $h$. As a negative control, 20 random separable states give residuals of at most $2.3 \times 10^{-12}$. As a positive control, for each ensemble all 20 tested states detected by $C_3$ and missed by $p_3$-OPPT give residuals above $10^{-4}$. We repeated the optimization for 24 randomly chosen detected states with 60 starting points and mixtures of six product states, and the residual did not decrease in any of them (the smallest residual is $1.8 \times 10^{-4}$). These numbers come from nonconvex optimization and from small samples, so that they can be regarded only as estimates.
+
+The pure + white ensemble is the pseudo-pure family of equation~(15) of the paper, for which the optimal test detects every entangled state (section~\ref{subsec:crit_pp}). Numerically, $h = 0.787$ and the estimate is $98.7\%$, while $20\%$ of the 150 states have residuals between $10^{-7}$ and $10^{-4}$, and including them gives $99.9\%$. The states not confirmed as detected have $|\lambda_{\min}| \leq 3.7 \times 10^{-3}$, whereas the median of $|\lambda_{\min}|$ of the detected states is $1.6 \times 10^{-2}$. Hence, they lie close to the separability boundary, where the residual falls below our detection threshold.
+
+\subsection{Pseudo-pure states}
+\label{subsec:crit_pp}
+Here we prove the pseudo-pure bound, equation~(14) of the paper. We first show that a pseudo-pure spectrum is the unique maximizer of $I_3$ at a fixed $I_2$.
+
+\begin{lemma}
+\label{lem:max_I3}
+Let $p \in \mathbb{R}^d$ be a probability vector with $\sum_i p_i^2 = P > 1/d$. Then $\sum_i p_i^3 \leq x^3 + (d-1)y^3$, where $x \geq y$, $x + (d-1)y = 1$ and $x^2 + (d-1)y^2 = P$, with equality if and only if $p$ is a permutation of $(x, y, \ldots, y)$.
+\end{lemma}
+
+\begin{proof}
+We write $p_i = 1/d + u_i$ with $\sum_i u_i = 0$ and $\sum_i u_i^2 = r^2 = P - 1/d > 0$. Then $\sum_i p_i^3 = 1/d^2 + 3r^2/d + \sum_i u_i^3$, so that we have to maximize $\sum_i u_i^3$ on the sphere $\sum_i u_i^2 = r^2$ in the hyperplane $\sum_i u_i = 0$, first without the constraints $p_i \geq 0$. The maximum exists and satisfies $3u_i^2 = \lambda + 2\nu u_i$ for Lagrange multipliers $\lambda$ and $\nu$, so that the $u_i$ take at most two values, $a > b$. If $k$ of them equal $a$, the two constraints give $a = r\sqrt{(d-k)/(dk)}$ and $b = -ka/(d-k)$, and
+\begin{equation}
+\sum_i u_i^3 = r^3 \sqrt{d}\, \frac{d - 2k}{\sqrt{k(d - k)}},
+\end{equation}
+which decreases strictly with $k$. Hence the maximum is attained only for $k = 1$, i.e., for permutations of $u = r(d - 1, -1, \ldots, -1)/\sqrt{d(d-1)}$. Since $P \leq 1$, we have $r^2 \leq (d-1)/d$, and thus $p_i = 1/d - r/\sqrt{d(d-1)} \geq 0$ for the small components. The maximizer is therefore a probability vector, and it is the unique maximizer also under the constraints $p_i \geq 0$. It has the form $(x, y, \ldots, y)$ with $x \geq y$.
+\end{proof}
+
+\begin{proof}[Proof of the bound (14) of the paper]
+Let $\rho = q|\psi\rangle\langle\psi| + (1-q)\mathbb{I}/(2d)$ with $1/(d+1) \leq q \leq 1$. Its spectrum is $(x, y, \ldots, y)$ with $y = (1-q)/(2d)$ and $x = q + y$, so that $I_2(\rho) = [1 + (2d-1)q^2]/(2d)$, i.e., $q = [(2dI_2 - 1)/(2d - 1)]^{1/2}$. By lemma~\ref{lem:max_I3} in dimension $2d$, $I_3(\rho)$ is the largest value of $I_3$ at this $I_2$, and every state $\sigma$ with $I_2(\sigma) = I_2(\rho)$ and $I_3(\sigma) = I_3(\rho)$ has the same spectrum. Since $x > y$ for $q > 0$, we have $\sigma = q|\phi\rangle\langle\phi| + (1-q)\mathbb{I}/(2d)$, where $|\phi\rangle$ is the eigenvector of $\sigma$ for the eigenvalue $x$. Local unitaries change neither the moments nor separability. Since $A$ is a qubit, $|\phi\rangle$ has at most two Schmidt coefficients, and we can take $|\phi\rangle = c|00\rangle + s|11\rangle$ with $c, s \geq 0$ and $c^2 + s^2 = 1$. Let $\Pi$ be the projector of the qudit onto the span of $|0\rangle$ and $|1\rangle$. Then
+\begin{equation}
+\sigma = \Bigl[q|\phi\rangle\langle\phi| + \tfrac{1-q}{2d}\,\mathbb{I} \otimes \Pi\Bigr] + \tfrac{1-q}{2d}\,\mathbb{I} \otimes (\mathbb{I} - \Pi),
+\label{eq:pp_split}
+\end{equation}
+where the second term is separable and the two terms act on orthogonal subspaces of $B$. Hence $\sigma^{T_A}$ is the direct sum of the partial transposes of the two terms, and $\sigma$ is PPT if and only if the first term is PPT. The first term is proportional to a two-qubit state, which is separable if and only if it is PPT~\cite{PhysRevLett.77.1413,HORODECKI19961}. Therefore, $\sigma$ is separable if and only if it is PPT, also for $d \geq 4$, where PPT states can in general be entangled. The spectrum of $\sigma^{T_A}$ is $y + q\lambda_i$ with $\lambda = (c^2, s^2, cs, -cs, 0, \ldots, 0)$, and thus $\sigma$ is separable if and only if
+\begin{equation}
+2cs \leq \frac{1 - q}{dq}.
+\label{eq:pp_sep}
+\end{equation}
+The spectrum of $\sigma$ is $y + q\kappa_i$ with $\kappa = (1, 0, \ldots, 0)$. Since $\sum_i \lambda_i = \sum_i \kappa_i = 1$, $\sum_i \lambda_i^2 = \sum_i \kappa_i^2 = 1$, $\sum_i \lambda_i^3 = 1 - 3c^2s^2$ and $\sum_i \kappa_i^3 = 1$, only the terms of order $q^3$ survive in $C_3 = \mathrm{Tr}(\sigma^{T_A})^3 - \mathrm{Tr}\,\sigma^3$, and
+\begin{equation}
+C_3(\sigma) = -\tfrac{3}{4}\, q^3 (2cs)^2.
+\end{equation}
+By inequality~\eqref{eq:pp_sep}, every separable $\sigma$ with the same $I_2$ and $I_3$ as $\rho$ has $|C_3(\sigma)| \leq \tfrac{3}{4}q^3[(1-q)/(dq)]^2 = 3q(1-q)^2/(4d^2)$, and since $(1-q)/(dq) \leq 1$ for $q \geq 1/(d+1)$, the bound is attained at $2cs = (1-q)/(dq)$. The same formulas hold for $\rho$ with $c$ and $s$ the Schmidt coefficients of $|\psi\rangle$, so that $\rho$ is entangled if and only if $2cs > (1-q)/(dq)$, i.e., if and only if $|C_3(\rho)| > 3q(1-q)^2/(4d^2)$. In this case no separable state has the same $\mu_2$, $\mu_3$ and $I_3$ as $\rho$, since such a state would have the same $C_3 = \mu_3 - I_3$. For two qubits and $|\psi\rangle$ locally equivalent to $|\psi(\theta)\rangle$, we have $2cs = \sin\theta$. Finally, $\mathrm{d}[q(1-q)^2]/\mathrm{d}q = (1 - q)(1 - 3q)$, so that the bound is maximal at $q = 1/3 \geq 1/(d+1)$, where it equals $1/(9d^2)$. For $d = 2$ and $d = 3$, it reads $3q(1-q)^2/16$ and $q(1-q)^2/12$.
+\end{proof}
+
+For $q < 1/(d+1)$, every state of the family is separable, since $2cs \leq 1 < (1-q)/(dq)$. We checked lemma~\ref{lem:max_I3} for $2 \times 10^5$ random spectra with $d = 4$. For two qubits, the separable maximum of $|C_3|$ on a grid of $2001$ values of $q$ and $4001$ values of $2cs$ agrees with $3q(1-q)^2/16$ to the grid resolution, $2.7 \times 10^{-5}$, and the formulas for $C_3$ and $I_2$ hold on 2000 random states of the family with deviations below $10^{-15}$. For $d = 2, \ldots, 5$, the formula for $C_3(\sigma)$ holds for 200 random pure states and 50 values of $q$ each with deviations below $10^{-14}$, and the PPT property agrees with $|C_3| \leq 3q(1-q)^2/(4d^2)$ in every case. A maximization of $|C_3|$ over all PPT states with the same $I_2$ and $I_3$, with the equalities as exact constraints, gave at most 1.000001 times the bound (69 of 96 runs converged to the constraints within $10^{-10}$ for $q \in \{0.3, 0.5, 0.7\}$), where the excess is of the size expected from this tolerance (see below), and a maximization over the pure state under the PPT constraint reached the bound and did not exceed it. Note that the identification of $\sigma$ uses the exact equalities of $I_2$ and $I_3$. Since $I_3$ is maximal at the pseudo-pure spectrum, errors $\varepsilon$ in $I_2$ and $I_3$ allow spectra that differ from it by $O(\sqrt{\varepsilon})$, and separable states with such moments can exceed the bound by a similar amount. In the hardware demonstration of section~\ref{subsec:crit_demo}, the state has the pseudo-pure form by construction and $q$ is known, and we use only the second part of the proof, i.e., that $q|\phi\rangle\langle\phi| + (1-q)\mathbb{I}/(2d)$ is separable if and only if $|C_3| \leq 3q(1-q)^2/(4d^2)$.
+
+\subsection{Pseudo-pure family and robustness}
+\label{subsec:crit_family}
+The gap remains when both qubits undergo amplitude damping with $\gamma \leq 0.2$, which makes the local Bloch vectors nonzero, and its largest width grows from 0.157 to 0.167 (figure~\ref{fig:damping}).
+
+For the states $\rho(\theta, q) = q|\psi(\theta)\rangle\langle\psi(\theta)| + (1-q)\mathbb{I}/4$, the thresholds are $q > 1/(1 + 2\sin\theta)$ for entanglement and $q > 1/(3\sin^{2/3}\theta)$ for $|C_3| > 1/36$, and the other thresholds can be found by a root search in $q$. Table~\ref{tab:family} gives them for $\sin\theta = 0.70$, near the largest gap between $C_3$ and $p_3$-OPPT, and for the analogous qubit--qutrit family with $|\psi\rangle = \cos(\theta/2)|0,0\rangle + \sin(\theta/2)|1,1\rangle$ and white noise $\mathbb{I}/6$, for which we evaluated the criteria on a grid with the step $10^{-3}$ in $q$. In the qubit--qutrit case, the three-copy advantage of $C_3$ persists, whereas with four copies $p_4$-OPPT is stronger than $C_4$. We also applied amplitude damping with the parameter $\gamma$ to both qubits of $\rho(\theta, q)$, which makes the local Bloch vectors nonzero, and computed the thresholds on a grid with the step $5 \times 10^{-5}$ in $q$ and 157 values of $\theta$ between $0.04$ and $\pi/2$. The gap does not close, and its largest width grows slightly with $\gamma$ (figure~\ref{fig:damping}). For $\gamma = 0$, $C_3$ has the lower threshold for $0.30 < \sin\theta < 0.95$ and $p_3$-OPPT for $\sin\theta < 0.30$, while for $\sin\theta > 0.95$ the gap is below $10^{-3}$ and it closes for Werner states.
+
+\begin{table}[htbp]
+\centering
+\caption{Thresholds $q^*$ above which each criterion detects the state $q|\psi(\theta)\rangle\langle\psi(\theta)| + (1-q)\mathbb{I}/d$. The first column is the entanglement threshold.}
+\label{tab:family}
+\footnotesize
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Family & Entangled & $p_3$-PPT & $D_3$ & $p_3$-OPPT & $|C_3| > 1/36$ & $|C_4| > 1/27$ & $p_4$-OPPT \\
+\midrule
+$2{\times}2$, $\sin\theta = 0.70$ & 0.417 & 0.584 & 0.580 & 0.580 & 0.423 & 0.454 & -- \\
+$2{\times}3$, $\sin\theta = 0.565$ & 0.372 & 0.730 & -- & 0.669 & 0.488 & 0.543 & 0.414 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=170mm]{figures/damping_thresholds.pdf}
+\caption{Gap between $|C_3| > 1/36$ and $p_3$-OPPT under amplitude damping $\gamma$: (a) thresholds in $q$ at the widest gap; (b) its $\sin\theta$ (point) and the range where it exceeds $10^{-3}$ (bar). Data: repository file \texttt{data/tables/tab\_damping.csv}.}
+\label{fig:damping}
+\end{figure}
+
+\subsection{Qubit--qutrit states}
+\label{subsec:crit_23}
+Table~\ref{tab:mc23} shows the results for the qubit--qutrit ensembles, for which the partial transpose decides separability~\cite{HORODECKI19961}. With three copies, $|C_3| > 1/36 + 10^{-6}$ detects between $1.0\%$ and $13.5\%$ of the entangled states that $p_3$-OPPT misses, except for the states of rank two, where it detects none. However, with four copies, $p_4$-OPPT with $d = 6$ detects between $83.9\%$ and $100\%$ of the entangled states, and none of the $8 \times 10^5$ states is detected by $|C_4| > 1/27$ and missed by $p_4$-OPPT. Only three states, all in the filtered / colored ensemble, are detected by $|C_3| > 1/36 + 10^{-6}$ and missed by $p_4$-OPPT.
+
+\begin{table}[htbp]
+\centering
+\caption{Fraction (in \%) of the entangled qubit--qutrit states detected by the criteria of table~\ref{tab:criteria} in eight ensembles of $10^5$ states. The last column gives the number of states detected by $|C_4| > 1/27$ and missed by $p_4$-OPPT.}
+\label{tab:mc23}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+ & & \multicolumn{4}{c}{Three copies} & \multicolumn{4}{c}{Four copies} \\
+\cmidrule(lr){3-6}\cmidrule(l){7-10}
+Ensemble & Entangled & $p_3$-PPT & $p_3$-OPPT & $C_3$ & $C_3$ only & $D_4$ & $p_4$-OPPT & $C_4$ & $C_4$ only \\
+\midrule
+Hilbert--Schmidt & 97.3 & 24.8 & 36.4 & 18.8 & 1.0 & 38.7 & 83.9 & 5.4 & 0 \\
+Bures & 99.9 & 53.6 & 68.1 & 55.1 & 3.1 & 84.9 & 96.4 & 32.6 & 0 \\
+Rank 2 & 100.0 & 94.4 & 99.7 & 94.5 & 0.0 & 100.0 & 100.0 & 87.2 & 0 \\
+Rank 3 & 100.0 & 78.3 & 88.8 & 76.4 & 2.2 & 99.9 & 99.9 & 56.4 & 0 \\
+Rank 4 & 100.0 & 57.3 & 73.2 & 53.0 & 2.1 & 89.9 & 97.6 & 29.3 & 0 \\
+Pure + separable & 91.5 & 55.1 & 67.8 & 62.6 & 3.3 & 80.4 & 87.3 & 56.6 & 0 \\
+Filtered / colored & 83.8 & 41.4 & 71.6 & 48.5 & 1.4 & 89.6 & 90.1 & 44.4 & 0 \\
+Pure + white & 67.9 & 64.1 & 71.1 & 84.3 & 13.5 & 78.2 & 96.0 & 75.8 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Requirements for hardware}
+\label{subsec:crit_hw}
+To estimate the number of shots needed to resolve the gap, we model each of $\mu_3$ and $I_3$ as the mean of $N$ outcomes $\pm 1$ with the expectation value $f_X X$, where $f_X$ is the degradation factor, and use the estimator $\hat X = \bar z/f_X$, whose variance is $(1 - f_X^2X^2)/(Nf_X^2)$. The detection is significant at five standard deviations if the margin $|C_3| - 1/36$ exceeds five standard deviations of $\hat\mu_3 - \hat I_3$. In the middle of the gap, at $\sin\theta = 0.70$ and $q = 0.501$, we have $\lambda_{\min} = -0.051$, $C_3 = -0.0463$ and the margin $0.019$, while $\mu_3$ exceeds $\mu_3^{\min}(\mu_2)$ of $p_3$-OPPT by $0.0024$. This requires $N = 1.4 \times 10^5$ shots per moment for $f_X = 1$ and $N = 2.4 \times 10^5$ with the two-qubit factors of the run with DD, $f_{I_3} = 0.768$ and $f_{\mu_3} = 0.770$ (figure~\ref{fig:dd_fk}). The largest margin among the states that $p_3$-OPPT misses is $0.044$, at $q = 0.579$ on the boundary of $p_3$-OPPT, and requires $N = 2.4 \times 10^4$ and $4.2 \times 10^4$, respectively. This model does not include the variance of the Bell-tuple protocol used for Werner states in the paper.
+
+The calibration is the stronger limitation. A relative error $\delta$ of the factors of $\mu_3$ and $I_3$ with opposite signs shifts $C_3$ by $\delta(\mu_3 + I_3)$, and this shift stays below the margin for $\delta < 4.1\%$ in the middle of the gap and for $\delta < 7.6\%$ at the boundary of $p_3$-OPPT. With DD, the factors of $\mu_3$ and $I_3$ of the qubit--qutrit circuits differ between two jobs by $4\%$ and $8\%$ (table~\ref{tab:dd_repro}). Hence, the gap can be tested on hardware only with degradation factors calibrated in the same job, e.g., on reference states of the same family, and with a relative calibration error below about $4\%$.
+
+\subsection{Hardware demonstration}
+\label{subsec:crit_demo}
+Here we give the details of the hardware demonstration of the three-copy advantage in section~5 of the paper.
+
+\textbf{White noise added in the analysis.} Let $\psi = |\psi(\theta)\rangle\langle\psi(\theta)|$, $b = (1-q)/d$ and $\rho_q = q\psi + b\,\mathbb{I}$, where $d = 4$ for two qubits and $d = 6$ for the qubit--qutrit system. Since $\mathbb{I}^{T_A} = \mathbb{I}$ and $\mathrm{Tr}\,\psi^{T_A} = \mathrm{Tr}\,\psi = 1$, the binomial expansion gives
+\begin{align}
+\mu_2(\rho_q) &= q^2 \mu_2(\psi) + 2qb + db^2, \\
+\mu_3(\rho_q) &= q^3 \mu_3(\psi) + 3q^2 b\, \mu_2(\psi) + 3qb^2 + db^3, \\
+I_3(\rho_q) &= q^3 I_3(\psi) + 3q^2 b\, I_2(\psi) + 3qb^2 + db^3.
+\end{align}
+Since $\mathrm{Tr}[(X^{T_A})^2] = \mathrm{Tr}\,X^2$ for every operator $X$, we have $\mu_2(\psi) = I_2(\psi)$, the terms linear in $b$ cancel in $C_3 = \mu_3 - I_3$, and
+\begin{equation}
+C_3(\rho_q) = q^3 C_3(\psi)
+\label{eq:demo_C3}
+\end{equation}
+holds exactly. The same formulas hold with $\psi$ replaced by any state. We derived them symbolically and checked them on 50 random mixed states of two qubits and 50 of a qubit and a qutrit at $q \in \{0.3, 0.5, 0.7\}$, with the largest deviation $1.1 \times 10^{-16}$. The state $\rho_q$ is not prepared, as for the Werner states of section~6 of the paper, which we composed from Bell tuples in the analysis. 
+
+\textbf{Data and estimator.} We use the 226 circuits of the run with DD that repeat the circuits of the run without DD (table~\ref{tab:hardware_specs}), and we checked circuit by circuit that their counts agree with the data in the repository. As in section~6 of the paper, we correct the ancilla readout and fit the degradation factors of $\mu_3$, $I_3$ and of the destructive SWAP test to the other five states of the family by maximum likelihood, so that $|\psi(\theta)\rangle$ does not enter its own calibration. We take $\mu_2(\psi)$ from the destructive SWAP test with this calibration. For $|\psi(45^\circ)\rangle$, it gives $\mu_2(\psi) = 0.9996 \pm 0.0048$, while the ideal value is one, and setting $\mu_2(\psi) = 1$ changes the $p_3$-OPPT margin by at most $2 \times 10^{-4}$.
+
+\textbf{Uncertainties.} We use three components of the uncertainty of $C_3(\psi)$. The statistical one, $\sigma_{\mathrm{boot}}$, comes from a bootstrap over the shots of all circuits ($B = 1000$), in which the whole calibration is repeated in every replica. The calibration uncertainty, $\sigma_{\mathrm{cal}}$, is the root-mean-square deviation of the leave-one-out estimates of $C_3$ from the ideal values for the other five states of the family. The job-to-job uncertainty, $\sigma_{\mathrm{job}}$, is the root-mean-square difference between the runs with and without DD over the six states of the family, divided by $\sqrt{2}$. We add them in quadrature, and by equation~\eqref{eq:demo_C3} the uncertainty of $C_3(\rho_q)$ is $q^3$ times this value (table~\ref{tab:demo_budget}). Other variants of the estimator, e.g., with mean ratios or with binomial weights in place of maximum likelihood, give $C_3(\psi(45^\circ))$ between $-0.408$ and $-0.401$. The product-state calibration gives $-0.358$, closer to the bound, and we do not use it (section~\ref{subsec:hw_prod}). For the margin $\mu_3(\rho_q) - \mu_3^{\min}(\mu_2(\rho_q))$ of $p_3$-OPPT~\cite{Yu2021optimal}, we take the bootstrap replicas of $\mu_2(\psi)$ and $\mu_3(\psi)$ and add the calibration and job-to-job uncertainties of both quantities, propagated linearly.
+
+\begin{table}[htbp]
+\centering
+\caption{Third-order chirality correction of $|\psi(45^\circ)\rangle$ from the run with DD and its uncertainty budget: estimate, ideal value, bootstrap ($\sigma_{\mathrm{boot}}$), calibration ($\sigma_{\mathrm{cal}}$) and job-to-job ($\sigma_{\mathrm{job}}$) uncertainties and their sum in quadrature ($\sigma$), the estimate from the run without DD, and the calibrated moments with their uncertainties (for $\mu_3$ including $\sigma_{\mathrm{cal}}$ and $\sigma_{\mathrm{job}}$, for $I_3$ and $\mu_2$ the bootstrap only). The ideal value of $\mu_3$ is 0.625, and those of $I_3$ and $\mu_2$ are one.}
+\label{tab:demo_budget}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+System & $C_3(\psi)$ & ideal & $\sigma_{\mathrm{boot}}$ & $\sigma_{\mathrm{cal}}$ & $\sigma_{\mathrm{job}}$ & $\sigma$ & without DD & $\mu_3(\psi)$ & $I_3(\psi)$ & $\mu_2(\psi)$ \\
+\midrule
+$2{\times}2$ & $-0.401$ & $-0.375$ & 0.017 & 0.019 & 0.020 & 0.032 & $-0.369$ & $0.616 \pm 0.022$ & $1.017 \pm 0.010$ & $0.9996 \pm 0.0048$ \\
+$2{\times}3$ & $-0.378$ & $-0.375$ & 0.022 & 0.049 & 0.018 & 0.057 & $-0.340$ & $0.615 \pm 0.034$ & $0.993 \pm 0.015$ & $0.9986 \pm 0.0051$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Two qubits.} For $\theta = 45^\circ$, the ideal state $\rho_q$ is entangled for $q > 0.415$ and is detected by $|C_3| > 1/36$ for $q > 0.420$ and by $p_3$-OPPT for $q > 0.577$. Figure~\ref{fig:demoscan} gives the results from the run with DD. Here $z_{C_3} = (-1/36 - C_3)/\sigma$ and $z_{\mathrm{pp}}$ with the bound $3q(1-q)^2/16$ of equation~(14) of the paper in place of $1/36$, so that positive values mean detection, while $z_{\mathrm{OPPT}}$ is the $p_3$-OPPT margin divided by its uncertainty, so that negative values mean detection. The bound (13) of the paper applies since $\rho_q$ has the pseudo-pure form by construction, with $q$ known rather than inferred from $\mu_2$. The witness $|C_3| > 1/36$ detects entanglement at more than five standard deviations for $q \geq 0.49$, and $z_{\mathrm{OPPT}}$ lies between $-0.6$ and $0.5$ for $0.48 \leq q \leq 0.58$. The separable state with $q = 0.40$ is a control, for which $|C_3| > 1/36$ does not detect entanglement ($z_{C_3} = -1.0$) and the $p_3$-OPPT margin is positive ($z_{\mathrm{OPPT}} = 4.4$). At $q = 0.62$, both criteria detect entanglement, with $z_{C_3} = 8.8$ and $z_{\mathrm{OPPT}} = -4.4$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=170mm]{figures/three_copy_demo_scan.pdf}
+\caption{Two-qubit states $\rho_q$ from the run with DD: (a) $C_3(\rho_q)$ with the separable range $|C_3|\leq 1/36$ (gray), (b) $p_3$-OPPT margin, (c) significances $z$; lines: ideal values, dotted: $5\sigma$. Full values: repository file \texttt{data/tables/three\_copy\_demo\_scan.csv}.}
+\label{fig:demoscan}
+\end{figure}
+
+For the other two angles of the family, the data do not show the gap. For $\theta = 60^\circ$, the ideal thresholds of $|C_3| > 1/36$ and $p_3$-OPPT are $0.367$ and $0.374$, so that the gap is too narrow. For $\theta = 30^\circ$, $|C_3| > 1/36$ detects the ideal state only for $q > 0.529$, and on our grid, which ends at $q = 0.62$, the data give at most $z_{C_3} = 1.4$, whereas $p_3$-OPPT requires $q > 0.653$.
+
+\textbf{Replica without DD.} The run without DD gives $C_3(\psi(45^\circ)) = -0.369$ and, with the same uncertainty components, the significances of table~\ref{tab:demo_repl}, i.e., $z_{C_3} = 4.5$ and $5.2$ at $q = 0.50$ and $0.52$. Its $p_3$-OPPT margin is slightly negative from $q = 0.48$, with $z_{\mathrm{OPPT}}$ between $-1.0$ and $-0.1$ for $0.48 \leq q \leq 0.56$. Thus, both runs show that $C_3$ detects entanglement at about five standard deviations from $q \approx 0.50$ while $p_3$-OPPT does not, but the side of the $p_3$-OPPT boundary on which the measured pair $(\mu_2, \mu_3)$ lies depends on the run.
+
+\textbf{Qubit--qutrit system.} For $\theta = 45^\circ$ and $\rho_q$ with $\mathbb{I}/6$, the ideal thresholds are $0.321$ for entanglement, $0.420$ for $|C_3| > 1/36$ and $0.532$ for $p_3$-OPPT. The in-family calibration is weaker for this system, $\sigma_{\mathrm{cal}} = 0.049$ (table~\ref{tab:demo_budget}), and thus $|C_3| > 1/36$ reaches only $z_{C_3} = 2.2$, $2.7$ and $3.2$ at $q = 0.48$, $0.50$ and $0.52$, while $p_3$-OPPT does not detect entanglement there (table~\ref{tab:demo_repl}). Equation~(14) of the paper with $d = 3$ gives the bound $q(1-q)^2/12$, which applies for the same reason as for two qubits. With it, the detection reaches $z_{\mathrm{pp}} = 4.95$, $5.21$ and $5.43$ at $q = 0.48$, $0.50$ and $0.52$, while $z_{\mathrm{OPPT}}$ stays between $0.1$ and $1.8$. The limitations below apply to this system as well.
+
+\begin{table}[htbp]
+\centering
+\caption{Replica and qubit--qutrit system. Left: two qubits, $z_{C_3}$ from the runs with and without DD and from their mean, and the $p_3$-OPPT margin and $z_{\mathrm{OPPT}}$ from the run without DD. Right: qubit--qutrit system with $\mathbb{I}/6$, run with DD, $z_{C_3}$ with the bound $1/36$, $z_{\mathrm{pp}}$ with the bound $q(1-q)^2/12$ of equation~(14) of the paper and the $p_3$-OPPT margin with $z_{\mathrm{OPPT}}$. All for $\theta = 45^\circ$.}
+\label{tab:demo_repl}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}cccccccccc@{}}
+\toprule
+ & \multicolumn{5}{c}{$2{\times}2$} & \multicolumn{4}{c}{$2{\times}3$, with DD} \\
+\cmidrule(lr){2-6}\cmidrule(l){7-10}
+$q$ & $z_{C_3}$ with DD & $z_{C_3}$ without & $z_{C_3}$ mean & margin without & $z_{\mathrm{OPPT}}$ without & $z_{C_3}$ & $z_{\mathrm{pp}}$ & $\mu_3 - \mu_3^{\min}(\mu_2)$ & $z_{\mathrm{OPPT}}$ \\
+\midrule
+0.44 & $2.3$ & $1.3$ & $2.0$ & $0.0026$ & $1.3$ & $0.9$ & $4.29$ & $0.0146 \pm 0.0030$ & $4.9$ \\
+0.48 & $4.6$ & $3.6$ & $4.4$ & $-0.0002$ & $-0.1$ & $2.2$ & $4.95$ & $0.0081 \pm 0.0045$ & $1.8$ \\
+0.50 & $5.5$ & $4.5$ & $5.4$ & $-0.0014$ & $-0.5$ & $2.7$ & $5.21$ & $0.0042 \pm 0.0050$ & $0.8$ \\
+0.52 & $6.3$ & $5.2$ & $6.2$ & $-0.0025$ & $-0.8$ & $3.2$ & $5.43$ & $0.0007 \pm 0.0055$ & $0.1$ \\
+0.56 & $7.5$ & $6.4$ & $7.5$ & $-0.0040$ & $-1.0$ & $3.9$ & $5.77$ & $-0.0052 \pm 0.0067$ & $-0.8$ \\
+0.58 & $8.0$ & $6.9$ & $8.0$ & $-0.0077$ & $-1.7$ & $4.2$ & $5.91$ & $-0.0076 \pm 0.0074$ & $-1.0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Limitations.} The three limitations of the analysis (white noise added in the analysis, post hoc analysis, small ideal $p_3$-OPPT margin) are stated in section~5 of the paper. We kept the estimator and the uncertainty components of section~6 of the paper and did not change them after seeing the results, and we show the whole grid of $q$, the three angles and both runs. The values at different $q$ come from the same three measured numbers and are therefore strongly correlated, i.e., they are not independent confirmations.
+
+\textbf{Data and code.} The analysis uses only the counts of the two jobs above. The analysis script, the bootstrap replicas, the results for all angles, both systems and both runs, the tables and the figure layer of figure~4c,d of the paper are in the repository (\texttt{data/three\_copy\_demo/} and \texttt{code/three\_copy\_demo/}).
+
+\subsection{Localizing matrices}
+\label{subsec:crit_loc}
+Here we give the details of the localizing matrices of section~5 of the paper, which detect entanglement missed by the optimal criteria based on the partial-transpose moments at the same number of copies.
+
+\textbf{Construction.} Let $\Omega = \mathbb{I}_A \otimes \rho_B$ and $\Lambda = \rho_A \otimes \mathbb{I}_B$. The operators
+\begin{equation}
+R_1 = \rho, \qquad R_2 = \Omega - \rho, \qquad R_3 = \Lambda - \rho, \qquad R_4 = \mathbb{I} - \Lambda - \Omega + \rho
+\label{eq:loc_R}
+\end{equation}
+are linear in $\rho$. For a product state $|ab\rangle\langle ab|$ they equal $P_a \otimes P_b$, $(\mathbb{I} - P_a) \otimes P_b$, $P_a \otimes (\mathbb{I} - P_b)$ and $(\mathbb{I} - P_a) \otimes (\mathbb{I} - P_b)$, where $P_a = |a\rangle\langle a|$ and $P_b = |b\rangle\langle b|$, so that all four are positive for every separable state. The conditions $R_2 \geq 0$ and $R_3 \geq 0$ form the reduction criterion~\cite{Horodecki1999reduction}. For a qubit $A$, the identity $\sigma_y X^T \sigma_y = \mathrm{Tr}(X)\,\mathbb{I} - X$ gives $R_2 = (\sigma_y \otimes \mathbb{I})\rho^{T_A}(\sigma_y \otimes \mathbb{I})$, so that $R_2 \geq 0$ is the PPT condition. Let $u_1, \ldots, u_4 = \mathbb{I}, \rho, \Omega, \Lambda$. For two positive operators $P$ and $Q$, the matrix
+\begin{equation}
+G_{ij}[P, Q] = \mathrm{Tr}(u_i P u_j Q) = \mathrm{Tr}\big[(P^{1/2} u_i Q^{1/2})^\dagger P^{1/2} u_j Q^{1/2}\big]
+\label{eq:loc_G}
+\end{equation}
+is a Gram matrix in the Hilbert--Schmidt inner product and is therefore positive semidefinite, and so is its real part. For every separable state, the three-copy matrices $G[R_a, \mathbb{I}]$, $a = 2, 3, 4$, and the four-copy matrices $G[R_a, R_b]$ for the nine pairs $(a, b) = (2,1), (3,1), (4,1), (2,2), (3,3), (4,4), (2,3), (2,4), (3,4)$ are positive semidefinite, and a negative eigenvalue of any of them certifies entanglement. Every entry is the trace of a product of at most three or four factors $\rho$, $\Omega$ and $\Lambda$. It is therefore an expectation value $\mathrm{Tr}[(P_\sigma \otimes P_\tau)\rho^{\otimes k}]$ of permutation operators $P_\sigma$ and $P_\tau$ acting on the $k$ copies of $A$ and of $B$. All three-copy matrices together need 13 such expectation values, and all matrices up to four copies need 29. We use the real parts of the matrices and detect entanglement when the smallest eigenvalue divided by the Frobenius norm is below $-10^{-9}$.
+
+\textbf{Relation to earlier work.} The three-copy matrices $G[R_2, \mathbb{I}]$ and $G[R_3, \mathbb{I}]$ coincide with the matrices of Scala and Sarbicki~\cite{Scala2026a} before their symmetrization under partial transposition. These authors obtained them by testing the reduction criterion on squared affine combinations of $\mathbb{I}$, the marginals and the state. We checked the coincidence numerically to $5 \times 10^{-16}$. They are not new. The matrix $G[P, \mathbb{I}]$ is the tracial localizing matrix of Ref.~\cite{Klep2022} with the localizer $P$, evaluated on $(\rho, \Omega, \Lambda)$, and $G[P, Q]$ uses two localizers. Both give trace-polynomial inequalities that hold for all separable states, which are nonlinear entanglement witnesses of the type of Ref.~\cite{Rico2024}. The Gram argument is the one used for the Hankel matrices of the partial-transpose moments in Ref.~\cite{Yu2021optimal}. Those Hankel matrices, and those of the moments of other positive maps such as the $k$-reduction map~\cite{Yi2026}, contain the powers of a single operator, whereas the localizing matrices mix the state with its marginals. To our knowledge, the four-copy matrices with two localizers have not been considered before. The same holds for their comparison with the optimal criteria based on the partial-transpose moments, for the role of the chiral part described below and for the four-copy bound obtained from separable states with the same invariants.
+
+\textbf{Removing the chiral part.} Under $\rho \to \rho^{T_A}$, every invariant $\mathrm{Tr}[(P_\sigma \otimes P_\tau)\rho^{\otimes k}]$ becomes $\mathrm{Tr}[(P_{\sigma^{-1}} \otimes P_\tau)\rho^{\otimes k}]$. If $\rho$ is separable, so is $\rho^{T_A}$, and the matrices $G(\rho^{T_A})$, obtained by evaluating the same polynomials at $\rho^{T_A}$, are positive semidefinite. The average $\bar G = [G(\rho) + G(\rho^{T_A})]/2$ is therefore a valid test as well. It depends only on the invariants that do not change under partial transposition, as do the product-observable statistics of local randomized measurements~\cite{Wyderka2023,Scala2026a}. At three copies the only invariant that changes sign is $C_3$, and
+\begin{equation}
+G[R_a, \mathbb{I}](\rho) = \bar G[R_a, \mathbb{I}](\rho) + \tfrac{1}{2}\,C_3\, E_{22}, \qquad a = 2, 3,
+\label{eq:loc_odd}
+\end{equation}
+where $E_{22}$ has the single nonzero entry 1 at the position of $(u_2, u_2) = (\rho, \rho)$. Thus $\bar G$ replaces $I_3$ by $(\mu_3 + I_3)/2$ and coincides with the symmetrized matrix of Ref.~\cite{Scala2026a}, which is measurable with third-order local randomized measurements. We checked equation~\eqref{eq:loc_odd} and this coincidence on 3000 random states to $10^{-15}$. At four copies several invariants change sign, among them $C_4$.
+
+\textbf{Monte Carlo.} We used the ensembles of section~\ref{subsec:crit_mc} with batches of 4000 states and drew batches until every ensemble contained at least $10^5$ entangled states, which required between $1.08 \times 10^5$ and $2.08 \times 10^5$ states. The tolerances of $p_3$-OPPT, $p_4$-OPPT and of the entanglement test are those of section~\ref{subsec:crit_mc}. We stop the run if any matrix, $G$, $\bar G$ or $G(\rho^{T_A})$, or any other criterion detects a state with positive partial transpose. In addition, $2 \times 10^4$ mixtures of product states and $2 \times 10^4$ states with $0 < \lambda_{\min}(\rho^{T_A}) < 0.01$ for each system gave no detection, with the smallest normalized eigenvalue above $-5 \times 10^{-12}$. We repeated the run with other seeds and reproduced the fractions of table~\ref{tab:loc_mc} within $1.9$ standard deviations. The errors in table~\ref{tab:loc_mc} come from the spread between batches, which matters for the pure + separable ensemble, where $K$ is drawn once per batch.
+
+\begin{table}[htbp]
+\centering
+\caption{Fraction (in \%) of the entangled qubit--qutrit states detected by $p_k$-OPPT and by the localizing matrices $G$ with $k = 3$ and $k = 4$ copies. ``Beyond'' is the fraction detected by the matrices and missed by $p_k$-OPPT, with one standard deviation, and ``of missed'' is the same number as a fraction of the entangled states missed by $p_k$-OPPT. Each ensemble contains at least $10^5$ entangled states.}
+\label{tab:loc_mc}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+ & & \multicolumn{4}{c}{Three copies} & \multicolumn{4}{c}{Four copies} \\
+\cmidrule(lr){3-6}\cmidrule(l){7-10}
+Ensemble & Entangled & $p_3$-OPPT & $G$ & Beyond & Of missed & $p_4$-OPPT & $G$ & Beyond & Of missed \\
+\midrule
+Hilbert--Schmidt & 97.3 & 36.8 & 45.4 & $11.13 \pm 0.08$ & 17.6 & 84.0 & 73.5 & $0.53 \pm 0.02$ & 3.3 \\
+Bures & 99.9 & 68.1 & 76.7 & $9.85 \pm 0.11$ & 30.9 & 96.4 & 93.0 & $0.49 \pm 0.02$ & 13.4 \\
+Rank 4 & 100.0 & 73.4 & 78.2 & $6.96 \pm 0.08$ & 26.2 & 97.7 & 94.9 & $0.33 \pm 0.02$ & 14.4 \\
+Pure + separable & 92.8 & 65.8 & 68.8 & $6.04 \pm 0.57$ & 17.7 & 86.9 & 83.4 & $0.60 \pm 0.06$ & 4.6 \\
+Filtered / colored & 83.8 & 71.8 & 63.8 & $3.68 \pm 0.06$ & 13.1 & 90.2 & 90.4 & $1.69 \pm 0.04$ & 17.2 \\
+Pure + white & 67.9 & 71.3 & 94.0 & $22.71 \pm 0.14$ & 79.1 & 96.0 & 97.7 & $1.78 \pm 0.04$ & 44.1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:loc_mc} shows that with three copies the matrices detect between $3.7\%$ and $22.7\%$ of the entangled states beyond $p_3$-OPPT, or between $13.1\%$ and $79.1\%$ of the states that $p_3$-OPPT misses. With four copies they detect between $0.33\%$ and $1.78\%$ beyond $p_4$-OPPT, or between $3.3\%$ and $44.1\%$ of the missed states. The advantage at four copies comes entirely from the four-copy matrices, whereas $|C_4| > 1/27$ detects no state beyond $p_4$-OPPT (section~\ref{subsec:crit_23}). Table~\ref{tab:loc_ablation} shows the effect of removing the chiral part. At three copies, $\bar G$ detects at most $0.22\%$ of the entangled states beyond $p_3$-OPPT, and $94$--$100\%$ of the detections of $G$ beyond $p_3$-OPPT are lost for qubit--qutrit states and more than $99.7\%$ for two qubits. The chiral part does not act as a separate scalar. Adding $|C_3| > 1/36$ to $\bar G$ recovers only $9.2$--$59.8\%$ of these detections for qubit--qutrit states and $39.3$--$99.8\%$ for two qubits, so that $C_3$ has to enter the matrix. At four copies, averaging removes $65$--$100\%$ of the detections beyond $p_4$-OPPT, so that the advantage resides mostly, but not entirely, in the chiral part. No state is detected by $\bar G$ and missed by $G$, and the results change by less than one percentage point when the threshold $10^{-9}$ is raised to $10^{-5}$.
+
+\begin{table}[htbp]
+\centering
+\caption{Removing the chiral part. Fraction (in \%) of the entangled states detected beyond $p_k$-OPPT by the full matrices $G$, by their averages $\bar G$ over $\rho$ and $\rho^{T_A}$, by $|C_k| > c_k$ with $c_3 = 1/36$ and $c_4 = 1/27$, and by $\bar G$ or $|C_k| > c_k$. ``Lost'' is the fraction of the detections of $G$ beyond $p_k$-OPPT that $\bar G$ misses, and ``Recovered'' is the fraction that $\bar G$ or $|C_k| > c_k$ detects. For two qubits, $p_4$-OPPT detects every entangled state.}
+\label{tab:loc_ablation}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Ensemble & $G$ & $\bar G$ & $|C_k| > c_k$ & $\bar G$ or $|C_k| > c_k$ & Lost & Recovered \\
+\midrule
+\multicolumn{7}{@{}l}{Qubit--qutrit, three copies} \\
+Hilbert--Schmidt & 11.13 & 0.00 & 1.02 & 1.02 & 100.0 & 9.2 \\
+Bures & 9.85 & 0.06 & 3.09 & 3.09 & 99.4 & 31.4 \\
+Rank 4 & 6.96 & 0.06 & 1.99 & 2.00 & 99.1 & 28.8 \\
+Pure + separable & 6.04 & 0.09 & 3.20 & 3.21 & 98.6 & 53.0 \\
+Filtered / colored & 3.68 & 0.22 & 1.32 & 1.51 & 94.0 & 39.9 \\
+Pure + white & 22.71 & 0.00 & 13.57 & 13.57 & 100.0 & 59.8 \\
+\midrule
+\multicolumn{7}{@{}l}{Qubit--qutrit, four copies} \\
+Hilbert--Schmidt & 0.53 & 0.12 & 0.00 & 0.12 & 77.7 & 22.3 \\
+Bures & 0.49 & 0.13 & 0.00 & 0.13 & 73.1 & 26.9 \\
+Rank 4 & 0.33 & 0.12 & 0.00 & 0.12 & 64.7 & 35.3 \\
+Pure + separable & 0.60 & 0.11 & 0.00 & 0.11 & 81.4 & 18.6 \\
+Filtered / colored & 1.69 & 0.06 & 0.00 & 0.06 & 96.7 & 3.3 \\
+Pure + white & 1.78 & 0.00 & 0.00 & 0.00 & 100.0 & 0.0 \\
+\midrule
+\multicolumn{7}{@{}l}{Two qubits, three copies} \\
+Hilbert--Schmidt & 8.86 & 0.01 & 7.14 & 7.14 & 99.9 & 75.4 \\
+Bures & 5.40 & 0.01 & 3.38 & 3.38 & 99.8 & 59.2 \\
+Rank 4 & 8.82 & 0.00 & 7.09 & 7.09 & 99.9 & 75.7 \\
+Pure + separable & 4.53 & 0.01 & 3.67 & 3.68 & 99.8 & 75.5 \\
+Filtered / colored & 0.87 & 0.00 & 0.36 & 0.36 & 99.8 & 39.3 \\
+Pure + white & 12.19 & 0.00 & 13.48 & 13.48 & 100.0 & 99.8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Pseudo-pure family.} For $\rho(\theta, q) = q|\psi(\theta)\rangle\langle\psi(\theta)| + (1-q)\mathbb{I}/6$ with $|\psi(\theta)\rangle = \cos\theta|00\rangle + \sin\theta|11\rangle$ and $\sin 2\theta = 0.497$, the state is entangled for $q > 0.4015$. The four-copy matrices detect it for $q > 0.4364$ and $p_4$-OPPT for $q > 0.4803$, while $\bar G$ requires $q > 0.4906$. With three copies the thresholds are $0.4939$ for $G$, $0.6944$ for $p_3$-OPPT and $0.7788$ for $\bar G$. For $\theta = \pi/4$, the three-copy matrices detect every entangled state of the family, $q > 1/4$, whereas $p_3$-OPPT requires $q > 0.3207$ and $p_4$-OPPT $q > 0.2575$, and $\bar G$ requires $q > 0.4766$ with three copies and $q > 0.2883$ with four. In this family, the whole advantage over $p_k$-OPPT thus requires the chiral part. All thresholds were found by a scan of $q$ followed by bisection, and the detection is monotonic in $q$.
+
+\textbf{Bound for all four-copy observables.} Every observable on $\rho^{\otimes 4}$ whose expectation value is invariant under local unitaries can be replaced by its average over $U^{\otimes 4} \otimes V^{\otimes 4}$, which is a linear combination of the operators $P_\sigma \otimes P_\tau$ by the Schur--Weyl duality. Therefore, if a separable state has the same invariants $\mathrm{Tr}[(P_\sigma \otimes P_\tau)\rho^{\otimes k}]$ for all $k \leq 4$ as $\rho$, no such observable, and no function of their expectation values, can detect $\rho$. We took $240$ entangled qubit--qutrit states missed by $p_4$-OPPT, $40$ from each of the six ensembles. For each of them, we searched for a mixture of 10 product states with the same 36 connected invariants by Levenberg--Marquardt minimization of the squared scaled differences from 30 random starting points. For 17 unresolved states, we repeated the search with 14 product states and new starting points. A residual below $10^{-12}$ identifies a separable state with the same four-copy data. Separable targets were found from random starting points to $10^{-14}$, and entangled two-qubit states, for which $p_4$-OPPT is the PPT criterion, were never matched. Such a separable state exists for 30 of the 40 Hilbert--Schmidt states, for 20 Bures, 4 rank-4, 22 pure + separable, 10 filtered / colored and 0 pure + white states, in total for 86 of the 240 states. The localizing matrices detect 41 of them, none with a separable twin, and 113 remain open. The repeated search did not lower the residual of any of the 17 states. Thus, for most Hilbert--Schmidt states missed by $p_4$-OPPT, four copies cannot reveal entanglement by any criterion invariant under local unitaries. Polynomial invariants detect every entangled state when sufficiently many copies are available~\cite{Fraser2026}, but at four copies this is far from the case. The search is a nonconvex optimization, so that a match is certain, whereas an open state is not proven detectable.
+
+\textbf{Experimental cost.} The violations are small. The median of the smallest eigenvalue divided by the Frobenius norm over the states detected beyond $p_k$-OPPT is $-1.9 \times 10^{-3}$ for $k = 3$ and $-3.2 \times 10^{-4}$ for $k = 4$. For a fixed witness $w = c^T G c$, with $c$ the eigenvector of the smallest eigenvalue, we model every expectation value of permutation operators as the mean of $N$ outcomes $\pm 1$ and require $|w|$ to exceed five times the worst-case uncertainty. The best four-copy witnesses among 40 sampled states of each ensemble need $N \approx 3.9 \times 10^{7}$ (rank 4), $9.3 \times 10^{7}$ (Bures), $3.5 \times 10^{8}$ (pure + separable) and $6.2 \times 10^{8}$ (Hilbert--Schmidt) shots for each expectation value, and the family above at $\sin 2\theta = 0.497$ and $q = 0.478$ needs $3.6 \times 10^{9}$. A four-copy demonstration thus needs between about $4 \times 10^7$ and $4 \times 10^9$ shots per expectation value. With three copies, the same family at $q = 0.65$ needs $1.1 \times 10^{6}$. Since the advantage resides mostly in the chiral part, these expectation values have to be measured with collective operations on the copies, such as the controlled permutations of section~\ref{D-sec:circuits} of the extended derivations, and not with local randomized measurements alone.
+
+\section{Summary statements}
+\label{sec:summary}
+This section repeats, in the form of short summaries, results that are detailed above and are cited in the paper.
+
+\textbf{Beyond scalar invariants.} For a separable state, $\rho$, $\mathbb{I}_A \otimes \rho_B - \rho$, $\rho_A \otimes \mathbb{I}_B - \rho$ and $\mathbb{I} - \rho_A \otimes \mathbb{I}_B - \mathbb{I}_A \otimes \rho_B + \rho$ are positive, so for any two of them, $P$ and $Q$, the matrix $G_{ij} = \mathrm{Tr}(u_i P u_j Q)$ with $u_i \in \{\mathbb{I}, \rho, \mathbb{I}_A \otimes \rho_B, \rho_A \otimes \mathbb{I}_B\}$ is positive semidefinite. With $Q = \mathbb{I}$, it requires three copies and coincides with the matrices of Scala and Sarbicki~\cite{Scala2026a,Scala2025}. With two such localizers, it requires four copies and is an instance of the tracial localizing matrices of trace-polynomial optimization~\cite{Klep2022,Rico2024}, which extend the Hankel matrices of Ref.~\cite{Yu2021optimal}. For qubit--qutrit states, these matrices detect $11.1\%$ of the entangled Hilbert--Schmidt states beyond $p_3$-OPPT and $0.53\%$ beyond $p_4$-OPPT, and $22.7\%$ and $1.78\%$ of the entangled pure states with white noise (section~\ref{subsec:crit_loc}). They are, however, far from a complete four-copy test. For 30 of 40 tested Hilbert--Schmidt states missed by $p_4$-OPPT, a separable state has the same four-copy invariants, so that no observable invariant under local unitaries detects them. At three copies, the advantage resides almost entirely in the chiral part of the data. Averaging over $\rho$ and $\rho^{T_A}$, which keeps the invariants unchanged by partial transposition, as in the third-order local randomized measurements of Ref.~\cite{Scala2026a} (statistics of product observables do not contain $\det T$ and $I_{14}$, which flip sign~\cite{Wyderka2023}), replaces $I_3$ by $(\mu_3 + I_3)/2$ at three copies and gives the measurable matrices of Ref.~\cite{Scala2026a}. This averaging removes $94$--$100\%$ of the detections beyond $p_3$-OPPT for qubit--qutrit states and more than $99.7\%$ for two qubits, while at four copies it removes $65$--$100\%$.
+
+In the middle of the gap, at $\sin\theta = 0.70$ and $q = 0.501$, the margin is $0.019$, and a detection at five standard deviations with the degradation factors of our run with DD requires about $2.4 \times 10^5$ shots for each of $\mu_3$ and $I_3$ and relative calibration errors of the factors below $4\%$ (section~\ref{subsec:crit_hw}). The factors of the qubit--qutrit circuits differ between jobs by $4\%$ and $8\%$ (table~\ref{tab:dd_repro}), so we calibrate them in the same job.
+
+The full Newton--Girard reconstruction from $\mu_2, \ldots, \mu_6$ fails for this system (mean error 0.358), since the double zero eigenvalue of the partial transpose of a pure qubit--qutrit state turns a moment error $h$ into a change of $\mathcal{N}$ of order $\sqrt{h}$ (sections~\ref{subsec:modelfree} and~\ref{D-app:newton_girard} of the extended derivations).
+
+Classical shadows~\cite{Huang2020shadows,Elben2023toolbox} never require more than one copy at a time, but the number of random Pauli measurements grows exponentially with the number of qubits $n$. The SWAP-based approach uses $O(1)$ circuit configurations on $kn+1$ qubits, i.e., three configurations on up to nine qubits for two-qubit negativity. It is better if multi-copy coherence is available~\cite{Islam2015} and the set of target observables is small, and randomized measurements are better if few qubits are available and repetitions are inexpensive. Permutation~\cite{Liu2022permutation} and realignment moments~\cite{Tarabunga2025moments} can be accessed with either approach.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{0pt}
+\bibitem{Paper} Tulewicz P, Bartkiewicz K and Nori F 2026 Partial-transpose moments as spin-chirality correlators, manuscript; code, data and these documents: \url{https://github.com/barkol/pt-moments-chirality-correlators}
+
+\bibitem{GarciaEscartin2013} Garc\'{\i}a-Escart\'{\i}n J C and Chamorro-Posada P 2013 Swap test and Hong-Ou-Mandel effect are equivalent \textit{Phys. Rev. A} \textbf{87} 052330
+
+\bibitem{Rana2013} Rana S 2013 Negative eigenvalues of partial transposition of arbitrary bipartite states \textit{Phys. Rev. A} \textbf{87} 054301
+
+\bibitem{Sanpera1998} Sanpera A, Tarrach R and Vidal G 1998 Local description of quantum inseparability \textit{Phys. Rev. A} \textbf{58} 826--830
+
+\bibitem{Elben2020mixed} Elben A \textit{et al} 2020 Mixed-state entanglement from local randomized measurements \textit{Phys. Rev. Lett.} \textbf{125} 200501
+
+\bibitem{Neven2021symmetry} Neven A \textit{et al} 2021 Symmetry-resolved entanglement detection using partial transpose moments \textit{npj Quantum Inf.} \textbf{7} 152
+
+\bibitem{Yu2021optimal} Yu X-D, Imai S and G\"uhne O 2021 Optimal entanglement certification from moments of the partial transpose \textit{Phys. Rev. Lett.} \textbf{127} 060504
+
+\bibitem{Augusiak2008} Augusiak R, Demianowicz M and Horodecki P 2008 Universal observable detecting all two-qubit entanglement and determinant-based separability tests \textit{Phys. Rev. A} \textbf{77} 030301(R)
+
+\bibitem{Zyczkowski2001} \.{Z}yczkowski K and Sommers H-J 2001 Induced measures in the space of mixed quantum states \textit{J. Phys. A: Math. Gen.} \textbf{34} 7111--7125
+
+\bibitem{Osipov2010} Osipov V A, Sommers H-J and \.{Z}yczkowski K 2010 Random Bures mixed states and the distribution of their purity \textit{J. Phys. A: Math. Theor.} \textbf{43} 055302
+
+\bibitem{PhysRevLett.77.1413} Peres A 1996 Separability criterion for density matrices \textit{Phys. Rev. Lett.} \textbf{77} 1413--1415
+
+\bibitem{HORODECKI19961} Horodecki M, Horodecki P and Horodecki R 1996 Separability of mixed states: necessary and sufficient conditions \textit{Phys. Lett. A} \textbf{223} 1--8
+
+\bibitem{Horodecki1999reduction} Horodecki M and Horodecki P 1999 Reduction criterion of separability and limits for a class of distillation protocols \textit{Phys. Rev. A} \textbf{59} 4206--4216
+
+\bibitem{Scala2026a} Scala G and Sarbicki G 2026 Third-order local randomized measurements for finite-size entanglement certification arXiv:2604.13165
+
+\bibitem{Klep2022} Klep I, Magron V and Vol\v{c}i\v{c} J 2022 Optimization over trace polynomials \textit{Ann. Henri Poincar\'e} \textbf{23} 67--100
+
+\bibitem{Rico2024} Rico A and Huber F 2024 Entanglement detection with trace polynomials \textit{Phys. Rev. Lett.} \textbf{132} 070202
+
+\bibitem{Yi2026} Yi C, Li X and Zhu H 2026 Certifying entanglement dimensionality by $k$-reduction moments \textit{PRX Quantum} \textbf{7} 010356
+
+\bibitem{Wyderka2023} Wyderka N \textit{et al} 2023 Complete characterization of quantum correlations by randomized measurements \textit{Phys. Rev. Lett.} \textbf{131} 090201
+
+\bibitem{Fraser2026} Fraser T C, Blakaj V, Rubboli R, Huber F and Fanizza M 2026 Complete entanglement detection using polynomial invariants arXiv:2606.16712
+
+\bibitem{Scala2025} Scala G, Bera A and Sarbicki G 2025 Entanglement detection via third-order local invariants from randomized measurements \textit{Quantum Sci. Technol.} \textbf{11} 015022
+
+\bibitem{Huang2020shadows} Huang H-Y, Kueng R and Preskill J 2020 Predicting many properties of a quantum system from very few measurements \textit{Nat. Phys.} \textbf{16} 1050--1057
+
+\bibitem{Elben2023toolbox} Elben A \textit{et al} 2023 The randomized measurement toolbox \textit{Nat. Rev. Phys.} \textbf{5} 9--24
+
+\bibitem{Islam2015} Islam R \textit{et al} 2015 Measuring entanglement entropy in a quantum many-body system \textit{Nature} \textbf{528} 77--83
+
+\bibitem{Liu2022permutation} Liu Z, Tang Y, Dai H et al 2022 Detecting entanglement in quantum many-body systems via permutation moments \textit{Phys. Rev. Lett.} \textbf{129} 260501
+
+\bibitem{Tarabunga2025moments} Tarabunga P S and Haug T 2026 Quantifying mixed-state entanglement via partial transpose and realignment moments \textit{Quantum} \textbf{10} 2194
+\end{thebibliography}
+\end{document}

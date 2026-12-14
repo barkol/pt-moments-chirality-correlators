@@ -1,0 +1,56 @@
+circuits: 226/226 measured; missing: 0
+  fits to the data: 56 s; agreement of loo moments with loo_rodzina 0e+00
+  pseudo-pure bootstrap: 1000 replicas, 20 chunks to compute
+    1/20
+    2/20
+    3/20
+    4/20
+    5/20
+    6/20
+    7/20
+    8/20
+    9/20
+    10/20
+    11/20
+    12/20
+    13/20
+    14/20
+    15/20
+    16/20
+    17/20
+    18/20
+    19/20
+    20/20
+written key 'pseudoczysty' to <REPRO_OUTPUT>/processed/noDD_estimators/results_kingston_loo.json
+  loo|22|N_mixed|cover68_profile: 3/6
+  loo|22|N_mixed|cover68_scaled: 5/6
+  loo|22|N_mixed|mean_abs_dN: 0.004
+  loo|22|N_pure|cover68_profile: 5/6
+  loo|22|N_pure|cover68_scaled: 6/6
+  loo|22|N_pure|mean_abs_dN: 0.002
+  loo|22|max_binom_minus_gauss_sd: 0.241
+  loo|22|mean_chi2_per_dof: 3.688
+  loo|23|N_mixed|cover68_profile: 2/6
+  loo|23|N_mixed|cover68_scaled: 2/6
+  loo|23|N_mixed|mean_abs_dN: 0.016
+  loo|23|N_pure|cover68_profile: 2/6
+  loo|23|N_pure|cover68_scaled: 2/6
+  loo|23|N_pure|mean_abs_dN: 0.013
+  loo|23|max_binom_minus_gauss_sd: 0.120
+  loo|23|mean_chi2_per_dof: 2.294
+  produkty|22|N_mixed|cover68_profile: 3/6
+  produkty|22|N_mixed|cover68_scaled: 4/6
+  produkty|22|N_mixed|mean_abs_dN: 0.011
+  produkty|22|N_pure|cover68_profile: 5/6
+  produkty|22|N_pure|cover68_scaled: 6/6
+  produkty|22|N_pure|mean_abs_dN: 0.003
+  produkty|22|max_binom_minus_gauss_sd: 0.667
+  produkty|22|mean_chi2_per_dof: 5.361
+  produkty|23|N_mixed|cover68_profile: 1/6
+  produkty|23|N_mixed|cover68_scaled: 2/6
+  produkty|23|N_mixed|mean_abs_dN: 0.071
+  produkty|23|N_pure|cover68_profile: 1/6
+  produkty|23|N_pure|cover68_scaled: 1/6
+  produkty|23|N_pure|mean_abs_dN: 0.076
+  produkty|23|max_binom_minus_gauss_sd: 0.372
+  produkty|23|mean_chi2_per_dof: 15.008

@@ -1,0 +1,51 @@
+{
+ "HS": {
+  "n": 40,
+  "matched": 30,
+  "NCL4": 0,
+  "open": 10,
+  "min_cost_NCL4": null,
+  "open_costs_median": 1.6033732680388986e-08
+ },
+ "Bures": {
+  "n": 40,
+  "matched": 20,
+  "NCL4": 6,
+  "open": 14,
+  "min_cost_NCL4": 7.940503787058577e-07,
+  "open_costs_median": 3.5408790630483974e-08
+ },
+ "rank4": {
+  "n": 40,
+  "matched": 4,
+  "NCL4": 10,
+  "open": 26,
+  "min_cost_NCL4": 6.454300834042102e-07,
+  "open_costs_median": 1.799306579902844e-07
+ },
+ "pure+sep": {
+  "n": 40,
+  "matched": 22,
+  "NCL4": 2,
+  "open": 16,
+  "min_cost_NCL4": 6.886684228532688e-07,
+  "open_costs_median": 6.07049704923009e-08
+ },
+ "pure+white": {
+  "n": 40,
+  "matched": 0,
+  "NCL4": 17,
+  "open": 23,
+  "min_cost_NCL4": 2.5943491549515146e-07,
+  "open_costs_median": 1.42216312585139e-07
+ },
+ "Bloch": {
+  "n": 40,
+  "matched": 10,
+  "NCL4": 6,
+  "open": 24,
+  "min_cost_NCL4": 2.563962257029213e-09,
+  "open_costs_median": 8.391974389610848e-11
+ },
+ "CONFLICTS_NCL4_matched": []
+}

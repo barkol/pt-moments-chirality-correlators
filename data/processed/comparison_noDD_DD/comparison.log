@@ -1,0 +1,177 @@
+[K0] ibm_kingston without DD: plan 4d7ca6b81d5e, 226 circuits with results
+eps (LOO): {'22_mu3': 0.021, '22_mu4': 0.051, '23_mu3': 0.118, '23_mu4': 0.103, '23_mu5': 0.228, '23_mu6': 1.799} -> choice: {'22': ('mu3', 'mu4'), '23': ('mu3', 'mu4', 'mu5')}
+[loo_mle] mean |dN|: {'22_N_NG': 0.052, '22_N_fam': 0.002, '22_N_fam__mu3_mu4': 0.002, '23_N_NG': 0.586, '23_N_fam': 0.014, '23_N_fam__mu3_mu4': 0.014, '23_N_fam__mu3_mu4_mu5': 0.014, '23_N_fam__mu3_mu4_mu5_mu6': 0.012}
+[loo_srednia] mean |dN|: {'22_N_NG': 0.045, '22_N_fam': 0.004, '22_N_fam__mu3_mu4': 0.004, '23_N_NG': 1.005, '23_N_fam': 0.021, '23_N_fam__mu3_mu4': 0.026, '23_N_fam__mu3_mu4_mu5': 0.021, '23_N_fam__mu3_mu4_mu5_mu6': 0.022}
+[loo_binom] mean |dN|: {'22_N_NG': 0.051, '22_N_fam': 0.002, '22_N_fam__mu3_mu4': 0.002, '23_N_NG': 0.586, '23_N_fam': 0.014, '23_N_fam__mu3_mu4': 0.014, '23_N_fam__mu3_mu4_mu5': 0.014, '23_N_fam__mu3_mu4_mu5_mu6': 0.012}
+[produkty_mle] mean |dN|: {'22_N_NG': 0.059, '22_N_fam': 0.027, '22_N_fam__mu3_mu4': 0.027, '23_N_NG': 0.509, '23_N_fam': 0.082, '23_N_fam__mu3_mu4': 0.074, '23_N_fam__mu3_mu4_mu5': 0.082, '23_N_fam__mu3_mu4_mu5_mu6': 0.091}
+binom vs gauss: max |d|/sigma = 0.11 , >1 sigma: 0 / 111
+  Werner bootstrap: resuming from replica 1000
+Werner [zmierzone]: C3 x 0.000+-0.030, C4 x 0.367+-0.047, alarm C3 [[0.0, 0.333]] P=1.00
+Werner [loo_rodzina]: C3 x 0.000+-0.037, C4 x 0.336+-0.059, alarm C3 [[0.0, 0.333]] P=1.00
+Werner [tomografia]: C3 x 0.337+-0.001, C4 x 0.371+-0.001, alarm C3 [] P=0.00
+written <REPRO_OUTPUT>/processed/comparison_noDD_DD/K0/loo.json
+  fits to the data: 48 s; agreement of loo moments with loo_rodzina 0e+00
+  pseudo-pure bootstrap: 1000 replicas, 0 chunks to compute
+written key 'pseudoczysty' to <REPRO_OUTPUT>/processed/comparison_noDD_DD/K0/loo.json
+  loo|22|N_mixed|cover68_profile: 3/6
+  loo|22|N_mixed|cover68_scaled: 5/6
+  loo|22|N_mixed|mean_abs_dN: 0.004
+  loo|22|N_pure|cover68_profile: 5/6
+  loo|22|N_pure|cover68_scaled: 6/6
+  loo|22|N_pure|mean_abs_dN: 0.002
+  loo|22|max_binom_minus_gauss_sd: 0.241
+  loo|22|mean_chi2_per_dof: 3.688
+  loo|23|N_mixed|cover68_profile: 2/6
+  loo|23|N_mixed|cover68_scaled: 2/6
+  loo|23|N_mixed|mean_abs_dN: 0.016
+  loo|23|N_pure|cover68_profile: 2/6
+  loo|23|N_pure|cover68_scaled: 2/6
+  loo|23|N_pure|mean_abs_dN: 0.013
+  loo|23|max_binom_minus_gauss_sd: 0.120
+  loo|23|mean_chi2_per_dof: 2.294
+  produkty|22|N_mixed|cover68_profile: 3/6
+  produkty|22|N_mixed|cover68_scaled: 4/6
+  produkty|22|N_mixed|mean_abs_dN: 0.011
+  produkty|22|N_pure|cover68_profile: 5/6
+  produkty|22|N_pure|cover68_scaled: 6/6
+  produkty|22|N_pure|mean_abs_dN: 0.003
+  produkty|22|max_binom_minus_gauss_sd: 0.667
+  produkty|22|mean_chi2_per_dof: 5.361
+  produkty|23|N_mixed|cover68_profile: 1/6
+  produkty|23|N_mixed|cover68_scaled: 2/6
+  produkty|23|N_mixed|mean_abs_dN: 0.071
+  produkty|23|N_pure|cover68_profile: 1/6
+  produkty|23|N_pure|cover68_scaled: 1/6
+  produkty|23|N_pure|mean_abs_dN: 0.076
+  produkty|23|max_binom_minus_gauss_sd: 0.372
+  produkty|23|mean_chi2_per_dof: 15.008
+  [K0] loo + pseudo-pure: 300 s
+  LOO moments agree with loo_rodzina (max |dx| = 0.0e+00)
+  variants on the data (with profile intervals): 394 s
+  NG bootstrap: 1000 replicas, 0 chunks to compute (the rest from <REPRO_OUTPUT>/processed/comparison_noDD_DD/K0/ng_boot_ckpt)
+written <REPRO_OUTPUT>/processed/comparison_noDD_DD/K0/ng.json
+  22|A_spec.N|mean_abs_dN: 0.022
+  22|A_spec.lo95|valid_lower: 6/6
+  22|A_spec_stat.N|mean_abs_dN: 0.022
+  22|A_spec_stat.lo95|valid_lower: 4/6
+  22|A_spec_stat|cover68: 3/6
+  22|A_spec|cover68: 4/6
+  22|C_holder.N|mean_abs_dN: 0.105
+  22|C_lo_23.lo|valid_lower: 6/6
+  22|C_lo_234.lo|valid_lower: 6/6
+  22|C_p3.N|mean_abs_dN: 0.081
+  22|NG4.N|mean_abs_dN: 0.052
+  23|A_spec.N|mean_abs_dN: 0.044
+  23|A_spec.lo95|valid_lower: 6/6
+  23|A_spec_stat.N|mean_abs_dN: 0.035
+  23|A_spec_stat.lo95|valid_lower: 5/6
+  23|A_spec_stat|cover68: 5/6
+  23|A_spec|cover68: 6/6
+  23|B_NG4.N|mean_abs_dN: 0.069
+  23|B_NG5.N|mean_abs_dN: 0.143
+  23|B_spec4.N|mean_abs_dN: 0.029
+  23|B_spec4.lo95|valid_lower: 6/6
+  23|B_spec4|cover68: 5/6
+  23|C_holder.N|mean_abs_dN: 0.119
+  23|C_lo_23.lo|valid_lower: 6/6
+  23|C_lo_234.lo|valid_lower: 6/6
+  23|C_lo_2345.lo|valid_lower: 6/6
+  23|C_p3.N|mean_abs_dN: 0.063
+  23|NG6.N|mean_abs_dN: 0.586
+  [K0] ng_variants: 395 s
+<env>/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:3045: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+<env>/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:3046: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+  22 K0            chi2/dof 10.68  |r|<=1 0.17  |r|<=2 0.47  cov68 9/14  cov95 9/14  |dN| 0.006  beta None  PASS False
+  22 K3            chi2/dof 1.13  |r|<=1 0.56  |r|<=2 0.94  cov68 9/14  cov95 11/14  |dN| 0.007  beta None  PASS False
+  23 K0            chi2/dof 19.79  |r|<=1 0.33  |r|<=2 0.54  cov68 6/10  cov95 9/10  |dN| 0.010  beta None  PASS False
+  23 K3            chi2/dof 0.98  |r|<=1 0.76  |r|<=2 0.96  cov68 9/10  cov95 10/10  |dN| 0.023  beta None  PASS True
+  [K0] control K0/K3: 22 s
+[K1] ibm_kingston with DD (XY4): plan 150580f13fad, 253 circuits with results
+eps (LOO): {'22_mu3': 0.02, '22_mu4': 0.055, '23_mu3': 0.071, '23_mu4': 0.033, '23_mu5': 0.11, '23_mu6': 0.201} -> choice: {'22': ('mu3', 'mu4'), '23': ('mu3', 'mu4', 'mu5', 'mu6')}
+[loo_mle] mean |dN|: {'22_N_NG': 0.059, '22_N_fam': 0.009, '22_N_fam__mu3_mu4': 0.009, '23_N_NG': 0.358, '23_N_fam': 0.015, '23_N_fam__mu3_mu4': 0.013, '23_N_fam__mu3_mu4_mu5': 0.018, '23_N_fam__mu3_mu4_mu5_mu6': 0.015}
+[loo_srednia] mean |dN|: {'22_N_NG': 0.061, '22_N_fam': 0.006, '22_N_fam__mu3_mu4': 0.006, '23_N_NG': 0.388, '23_N_fam': 0.012, '23_N_fam__mu3_mu4': 0.022, '23_N_fam__mu3_mu4_mu5': 0.021, '23_N_fam__mu3_mu4_mu5_mu6': 0.012}
+[loo_binom] mean |dN|: {'22_N_NG': 0.059, '22_N_fam': 0.011, '22_N_fam__mu3_mu4': 0.011, '23_N_NG': 0.359, '23_N_fam': 0.015, '23_N_fam__mu3_mu4': 0.015, '23_N_fam__mu3_mu4_mu5': 0.018, '23_N_fam__mu3_mu4_mu5_mu6': 0.015}
+[produkty_mle] mean |dN|: {'22_N_NG': 0.077, '22_N_fam': 0.022, '22_N_fam__mu3_mu4': 0.022, '23_N_NG': 0.384, '23_N_fam': 0.027, '23_N_fam__mu3_mu4': 0.024, '23_N_fam__mu3_mu4_mu5': 0.032, '23_N_fam__mu3_mu4_mu5_mu6': 0.027}
+binom vs gauss: max |d|/sigma = 0.36 , >1 sigma: 0 / 123
+  Werner bootstrap: resuming from replica 1000
+Werner [zmierzone]: C3 x 0.421+-0.041, C4 x 0.379+-0.058, alarm C3 [] P=0.40
+Werner [loo_rodzina]: C3 x 0.424+-0.043, C4 x 0.335+-0.080, alarm C3 [[0.0, 0.121]] P=0.58
+Werner [tomografia]: C3 x 0.336+-0.001, C4 x 0.370+-0.001, alarm C3 [] P=0.03
+written <REPRO_OUTPUT>/processed/comparison_noDD_DD/K1/loo.json
+  fits to the data: 42 s; agreement of loo moments with loo_rodzina 0e+00
+  pseudo-pure bootstrap: 1000 replicas, 0 chunks to compute
+written key 'pseudoczysty' to <REPRO_OUTPUT>/processed/comparison_noDD_DD/K1/loo.json
+  loo|22|N_mixed|cover68_profile: 2/6
+  loo|22|N_mixed|cover68_scaled: 2/6
+  loo|22|N_mixed|mean_abs_dN: 0.011
+  loo|22|N_pure|cover68_profile: 3/6
+  loo|22|N_pure|cover68_scaled: 4/6
+  loo|22|N_pure|mean_abs_dN: 0.009
+  loo|22|max_binom_minus_gauss_sd: 0.239
+  loo|22|mean_chi2_per_dof: 2.360
+  loo|23|N_mixed|cover68_profile: 4/6
+  loo|23|N_mixed|cover68_scaled: 5/6
+  loo|23|N_mixed|mean_abs_dN: 0.016
+  loo|23|N_pure|cover68_profile: 4/6
+  loo|23|N_pure|cover68_scaled: 5/6
+  loo|23|N_pure|mean_abs_dN: 0.014
+  loo|23|max_binom_minus_gauss_sd: 0.193
+  loo|23|mean_chi2_per_dof: 2.831
+  produkty|22|N_mixed|cover68_profile: 1/6
+  produkty|22|N_mixed|cover68_scaled: 3/6
+  produkty|22|N_mixed|mean_abs_dN: 0.017
+  produkty|22|N_pure|cover68_profile: 4/6
+  produkty|22|N_pure|cover68_scaled: 5/6
+  produkty|22|N_pure|mean_abs_dN: 0.008
+  produkty|22|max_binom_minus_gauss_sd: 0.276
+  produkty|22|mean_chi2_per_dof: 3.246
+  produkty|23|N_mixed|cover68_profile: 2/6
+  produkty|23|N_mixed|cover68_scaled: 4/6
+  produkty|23|N_mixed|mean_abs_dN: 0.025
+  produkty|23|N_pure|cover68_profile: 4/6
+  produkty|23|N_pure|cover68_scaled: 5/6
+  produkty|23|N_pure|mean_abs_dN: 0.019
+  produkty|23|max_binom_minus_gauss_sd: 0.286
+  produkty|23|mean_chi2_per_dof: 2.377
+  [K1] loo + pseudo-pure: 329 s
+  LOO moments agree with loo_rodzina (max |dx| = 0.0e+00)
+  variants on the data (with profile intervals): 400 s
+  NG bootstrap: 1000 replicas, 0 chunks to compute (the rest from <REPRO_OUTPUT>/processed/comparison_noDD_DD/K1/ng_boot_ckpt)
+written <REPRO_OUTPUT>/processed/comparison_noDD_DD/K1/ng.json
+  22|A_spec.N|mean_abs_dN: 0.021
+  22|A_spec.lo95|valid_lower: 6/6
+  22|A_spec_stat.N|mean_abs_dN: 0.018
+  22|A_spec_stat.lo95|valid_lower: 6/6
+  22|A_spec_stat|cover68: 3/6
+  22|A_spec|cover68: 5/6
+  22|C_holder.N|mean_abs_dN: 0.105
+  22|C_lo_23.lo|valid_lower: 6/6
+  22|C_lo_234.lo|valid_lower: 6/6
+  22|C_p3.N|mean_abs_dN: 0.088
+  22|NG4.N|mean_abs_dN: 0.059
+  23|A_spec.N|mean_abs_dN: 0.033
+  23|A_spec.lo95|valid_lower: 6/6
+  23|A_spec_stat.N|mean_abs_dN: 0.033
+  23|A_spec_stat.lo95|valid_lower: 5/6
+  23|A_spec_stat|cover68: 5/6
+  23|A_spec|cover68: 5/6
+  23|B_NG4.N|mean_abs_dN: 0.077
+  23|B_NG5.N|mean_abs_dN: 0.175
+  23|B_spec4.N|mean_abs_dN: 0.036
+  23|B_spec4.lo95|valid_lower: 6/6
+  23|B_spec4|cover68: 4/6
+  23|C_holder.N|mean_abs_dN: 0.106
+  23|C_lo_23.lo|valid_lower: 5/6
+  23|C_lo_234.lo|valid_lower: 6/6
+  23|C_lo_2345.lo|valid_lower: 5/6
+  23|C_p3.N|mean_abs_dN: 0.087
+  23|NG6.N|mean_abs_dN: 0.358
+  [K1] ng_variants: 401 s
+  22 K0            chi2/dof 9.16  |r|<=1 0.36  |r|<=2 0.54  cov68 6/14  cov95 8/14  |dN| 0.010  beta None  PASS False
+  22 K3            chi2/dof 1.05  |r|<=1 0.69  |r|<=2 0.94  cov68 8/14  cov95 11/14  |dN| 0.012  beta None  PASS False
+  23 K0            chi2/dof 5.08  |r|<=1 0.39  |r|<=2 0.63  cov68 9/10  cov95 9/10  |dN| 0.010  beta None  PASS False
+  23 K3            chi2/dof 0.97  |r|<=1 0.66  |r|<=2 0.99  cov68 8/10  cov95 9/10  |dN| 0.010  beta None  PASS True
+  [K1] control K0/K3: 29 s
+written <REPRO_OUTPUT>/processed/comparison_noDD_DD/COMPARISON.md, comparison.json

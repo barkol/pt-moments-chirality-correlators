@@ -1,0 +1,1 @@
+max errors [C3 = 3/4 det T, C4 = 3/4 det T + 1/4 r^T cof(T) s, 16(det rho^TA - det rho) = det(T - r s^T), C4 = det T - det(T - r s^T)/4]: [1.94289029e-16 1.38777878e-16 1.94289029e-16 1.66533454e-16]

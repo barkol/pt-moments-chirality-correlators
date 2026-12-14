@@ -1,0 +1,11 @@
+[regression] x, s, delta = K1/ng.json (max |d| = 0.0e+00)
+2x3 states: ['kalspl01_th075', 'kalspl_th075', 'psi_th000', 'psi_th015', 'psi_th030', 'psi_th045', 'psi_th060', 'psi_th090']
+variants on the data (9 states, profile intervals): 631 s
+[regression] 2x3 variants vs K1/ng.json: max |d| = 0.00e+00 (kalspl_th075|NG6.N)
+[check] C_lo_23456 = A_spec.lo95 (the same procedure) on all states
+  bootstrap of the new control: 1000 replicas, 0 chunks to compute
+diagnosis (ng_variants.diagnosis, DD sigmas): 17 s -> ng_diagnosis_dd.json
+  MC of the error budget [shots]: 6 x 200 realisations, 0 chunks to compute
+  MC [shots+systematics]: incomplete checkpoint (0/120), skipped
+  MC [shots_noDD]: incomplete checkpoint (0/120), skipped
+written ng23_dd.json (650 s)

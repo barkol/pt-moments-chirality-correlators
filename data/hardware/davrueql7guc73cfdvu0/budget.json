@@ -1,0 +1,42 @@
+{
+ "created": "2026-10-02T11:04:36.742213+00:00",
+ "usage": null,
+ "noDD": {
+  "n_circuits": 253,
+  "shots_total": 1897500,
+  "est_293": 555.9675,
+  "est_270": 512.3249999999999,
+  "need_remaining": 659.362625,
+  "need_rule": "1.15*est(293 us) + 20 s",
+  "instance": "us-east (paid instance)",
+  "consumed": null,
+  "limit_to_set": 660,
+  "note": "usage unavailable: limit = need of a new instance (nothing consumed)",
+  "parts": {
+   "1": {
+    "n_circuits": 253,
+    "est_seconds": 555.9675,
+    "need": 659.362625
+   }
+  }
+ },
+ "DD": {
+  "n_circuits": 253,
+  "shots_total": 1897500,
+  "est_293": 555.9675,
+  "est_270": 512.3249999999999,
+  "need_remaining": 659.362625,
+  "need_rule": "1.15*est(293 us) + 20 s",
+  "instance": "us-east (paid instance)",
+  "consumed": null,
+  "limit_to_set": 660,
+  "note": "usage unavailable: limit = need of a new instance (nothing consumed)",
+  "parts": {
+   "1": {
+    "n_circuits": 253,
+    "est_seconds": 555.9675,
+    "need": 659.362625
+   }
+  }
+ }
+}

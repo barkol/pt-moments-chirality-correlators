@@ -1,0 +1,17 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usepackage{quantikz}
+\begin{document}\fontsize{8}{9.6}\selectfont
+\begin{quantikz}[row sep=0.35cm, column sep=0.25cm]
+    \lstick{$A_1$} & \qw & \swap{1} & \qw & \qw & \qw & \qw & \qw & \qw & \qw \\
+    \lstick{$A_2$} & \qw & \targX{} & \swap{1} & \qw & \qw & \qw & \qw & \qw & \qw \\
+    \lstick{$A_3$} & \qw & \qw & \targX{} & \swap{1} & \qw & \qw & \qw & \qw & \qw \\
+    \lstick{$A_4$} & \qw & \qw & \qw & \targX{} & \qw & \qw & \qw & \qw & \qw \\
+    \lstick{$B_1$} & \qw & \qw & \qw & \qw & \qw & \qw & \swap{1} & \qw & \qw \\
+    \lstick{$B_2$} & \qw & \qw & \qw & \qw & \qw & \swap{1} & \targX{} & \qw & \qw \\
+    \lstick{$B_3$} & \qw & \qw & \qw & \qw & \swap{1} & \targX{} & \qw & \qw & \qw \\
+    \lstick{$B_4$} & \qw & \qw & \qw & \qw & \targX{} & \qw & \qw & \qw & \qw \\
+    \lstick{Anc} & \gate{H} & \ctrl{-8} & \ctrl{-7} & \ctrl{-6} & \ctrl{-2} & \ctrl{-3} & \ctrl{-4} & \gate{H} & \meter{}
+\end{quantikz}
+\end{document}

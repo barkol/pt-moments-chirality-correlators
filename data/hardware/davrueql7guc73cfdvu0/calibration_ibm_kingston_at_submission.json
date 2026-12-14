@@ -1,0 +1,11235 @@
+{
+ "taken_utc": "2026-10-02T14:51:33.076488+00:00",
+ "properties_for_datetime": "2026-10-02T14:30:00+00:00",
+ "last_update_date": "2026-10-02 15:47:11+02:00",
+ "qubits": {
+  "2": {
+   "T1": 242.70347277390275,
+   "T2": 109.49746812133509,
+   "readout_error": 0.00927734375,
+   "init_error": 0.006085259976667861,
+   "prob_meas0_prep1": 0.010009765625,
+   "prob_meas1_prep0": 0.008544921875,
+   "readout_length": 2180
+  },
+  "3": {
+   "T1": 188.97214287425248,
+   "T2": 269.61839107670795,
+   "readout_error": 0.005126953125,
+   "init_error": 0.0006000621976513694,
+   "prob_meas0_prep1": 0.00927734375,
+   "prob_meas1_prep0": 0.0009765625,
+   "readout_length": 2180
+  },
+  "5": {
+   "T1": 147.01047319308816,
+   "T2": 84.48532361290448,
+   "readout_error": 0.0037841796875,
+   "init_error": 0.00040038662946015335,
+   "prob_meas0_prep1": 0.0068359375,
+   "prob_meas1_prep0": 0.000732421875,
+   "readout_length": 2180
+  },
+  "6": {
+   "T1": 240.5184738358869,
+   "T2": 167.00956132010523,
+   "readout_error": 0.0084228515625,
+   "init_error": 0.002846183950906908,
+   "prob_meas0_prep1": 0.012939453125,
+   "prob_meas1_prep0": 0.00390625,
+   "readout_length": 2180
+  },
+  "9": {
+   "T1": 156.58393900424073,
+   "T2": 44.36722541438729,
+   "readout_error": 0.00341796875,
+   "init_error": 0.0006012449511152445,
+   "prob_meas0_prep1": 0.005615234375,
+   "prob_meas1_prep0": 0.001220703125,
+   "readout_length": 2180
+  },
+  "10": {
+   "T1": 256.26815406124643,
+   "T2": 24.995536462961518,
+   "readout_error": 0.003173828125,
+   "init_error": 0.00039777605789725537,
+   "prob_meas0_prep1": 0.005615234375,
+   "prob_meas1_prep0": 0.000732421875,
+   "readout_length": 2180
+  },
+  "15": {
+   "T1": 139.32006884386348,
+   "T2": 178.29113600426263,
+   "readout_error": 0.011474609375,
+   "init_error": 0.0013994385978278144,
+   "prob_meas0_prep1": 0.021240234375,
+   "prob_meas1_prep0": 0.001708984375,
+   "readout_length": 2180
+  },
+  "19": {
+   "T1": 67.67968320720068,
+   "T2": 112.40723816248716,
+   "readout_error": 0.0101318359375,
+   "init_error": 0.0028058228594703854,
+   "prob_meas0_prep1": 0.012451171875,
+   "prob_meas1_prep0": 0.0078125,
+   "readout_length": 2180
+  },
+  "20": {
+   "T1": 345.1244878447953,
+   "T2": 92.65135020820475,
+   "readout_error": 0.00390625,
+   "init_error": 0.0010381111634347186,
+   "prob_meas0_prep1": 0.00634765625,
+   "prob_meas1_prep0": 0.00146484375,
+   "readout_length": 2180
+  },
+  "21": {
+   "T1": 188.24839565237565,
+   "T2": 270.2374794522479,
+   "readout_error": 0.0045166015625,
+   "init_error": 0.000456326697442298,
+   "prob_meas0_prep1": 0.008056640625,
+   "prob_meas1_prep0": 0.0009765625,
+   "readout_length": 2180
+  },
+  "25": {
+   "T1": 397.8447034721866,
+   "T2": 30.74163094453682,
+   "readout_error": 0.0032958984375,
+   "init_error": 0.000798475808700132,
+   "prob_meas0_prep1": 0.006103515625,
+   "prob_meas1_prep0": 0.00048828125,
+   "readout_length": 2180
+  },
+  "29": {
+   "T1": 201.93994037554688,
+   "T2": 93.4978057622234,
+   "readout_error": 0.00634765625,
+   "init_error": 0.0004005420104738233,
+   "prob_meas0_prep1": 0.01220703125,
+   "prob_meas1_prep0": 0.00048828125,
+   "readout_length": 2180
+  },
+  "30": {
+   "T1": 244.19489647705979,
+   "T2": 100.52978118051442,
+   "readout_error": 0.0123291015625,
+   "init_error": 0.003609110038240646,
+   "prob_meas0_prep1": 0.019287109375,
+   "prob_meas1_prep0": 0.00537109375,
+   "readout_length": 2180
+  },
+  "37": {
+   "T1": 209.08154095067928,
+   "T2": 31.841466066233405,
+   "readout_error": 0.004150390625,
+   "init_error": 0.0004005487753266549,
+   "prob_meas0_prep1": 0.00537109375,
+   "prob_meas1_prep0": 0.0029296875,
+   "readout_length": 2180
+  },
+  "39": {
+   "T1": 155.58593231121418,
+   "T2": 84.30638881754959,
+   "readout_error": 0.0103759765625,
+   "init_error": 0.0031611696056477686,
+   "prob_meas0_prep1": 0.01318359375,
+   "prob_meas1_prep0": 0.007568359375,
+   "readout_length": 2180
+  },
+  "40": {
+   "T1": 380.66788458198357,
+   "T2": 62.50328463588745,
+   "readout_error": 0.0032958984375,
+   "init_error": 0.0006000738680403095,
+   "prob_meas0_prep1": 0.00634765625,
+   "prob_meas1_prep0": 0.000244140625,
+   "readout_length": 2180
+  },
+  "41": {
+   "T1": 312.75080288570985,
+   "T2": 82.94248298578101,
+   "readout_error": 0.00537109375,
+   "init_error": 0.002615892172230718,
+   "prob_meas0_prep1": 0.00732421875,
+   "prob_meas1_prep0": 0.00341796875,
+   "readout_length": 2180
+  },
+  "43": {
+   "T1": 212.62387314622447,
+   "T2": 73.37503349281963,
+   "readout_error": 0.0040283203125,
+   "init_error": 0.0015107776411140332,
+   "prob_meas0_prep1": 0.00634765625,
+   "prob_meas1_prep0": 0.001708984375,
+   "readout_length": 2180
+  },
+  "44": {
+   "T1": 198.7894989506128,
+   "T2": 321.7931196307202,
+   "readout_error": 0.0037841796875,
+   "init_error": 0.0004007485623122254,
+   "prob_meas0_prep1": 0.007080078125,
+   "prob_meas1_prep0": 0.00048828125,
+   "readout_length": 2180
+  },
+  "46": {
+   "T1": 143.027538590903,
+   "T2": 82.81669482464481,
+   "readout_error": 0.005126953125,
+   "init_error": 0.0006600144047704004,
+   "prob_meas0_prep1": 0.008544921875,
+   "prob_meas1_prep0": 0.001708984375,
+   "readout_length": 2180
+  },
+  "47": {
+   "T1": 341.7653893900583,
+   "T2": 371.00256967090206,
+   "readout_error": 0.0037841796875,
+   "init_error": 0.00021056694372893135,
+   "prob_meas0_prep1": 0.00732421875,
+   "prob_meas1_prep0": 0.000244140625,
+   "readout_length": 2180
+  },
+  "48": {
+   "T1": 240.93492459461652,
+   "T2": 21.43622638756321,
+   "readout_error": 0.0048828125,
+   "init_error": 0.00020643299232756793,
+   "prob_meas0_prep1": 0.008056640625,
+   "prob_meas1_prep0": 0.001708984375,
+   "readout_length": 2180
+  },
+  "49": {
+   "T1": 281.65094060758577,
+   "T2": 108.87744167577279,
+   "readout_error": 0.007568359375,
+   "init_error": 0.0026386806542164185,
+   "prob_meas0_prep1": 0.010009765625,
+   "prob_meas1_prep0": 0.005126953125,
+   "readout_length": 2180
+  },
+  "50": {
+   "T1": 213.93188912150072,
+   "T2": 197.33957634230163,
+   "readout_error": 0.00341796875,
+   "init_error": 0.0012862127804925917,
+   "prob_meas0_prep1": 0.00439453125,
+   "prob_meas1_prep0": 0.000244140625,
+   "readout_length": 2180
+  },
+  "51": {
+   "T1": 162.735792994098,
+   "T2": 156.78456597209438,
+   "readout_error": 0.0152587890625,
+   "prob_meas0_prep1": 0.018798828125,
+   "prob_meas1_prep0": 0.01171875,
+   "readout_length": 2180
+  },
+  "53": {
+   "T1": 465.5126402052936,
+   "T2": 55.43454964828101,
+   "readout_error": 0.0078125,
+   "init_error": 0.0007235908257138656,
+   "prob_meas0_prep1": 0.014892578125,
+   "prob_meas1_prep0": 0.000732421875,
+   "readout_length": 2180
+  },
+  "55": {
+   "T1": 276.9518946545752,
+   "T2": 105.822395063395,
+   "readout_error": 0.009033203125,
+   "init_error": 0.005269015826273161,
+   "prob_meas0_prep1": 0.01220703125,
+   "prob_meas1_prep0": 0.005859375,
+   "readout_length": 2180
+  },
+  "57": {
+   "T1": 250.2166779832778,
+   "T2": 336.0369760138272,
+   "readout_error": 0.0047607421875,
+   "init_error": 0.0028759758854393198,
+   "prob_meas0_prep1": 0.005859375,
+   "prob_meas1_prep0": 0.003662109375,
+   "readout_length": 2180
+  },
+  "58": {
+   "T1": 249.79549431543523,
+   "T2": 152.54830478403775,
+   "readout_error": 0.0108642578125,
+   "init_error": 0.004848911068182044,
+   "prob_meas0_prep1": 0.0087890625,
+   "prob_meas1_prep0": 0.012939453125,
+   "readout_length": 2180
+  },
+  "59": {
+   "T1": 300.3482418509674,
+   "T2": 481.3632535855519,
+   "readout_error": 0.0050048828125,
+   "init_error": 0.0010850826061005294,
+   "prob_meas0_prep1": 0.007080078125,
+   "prob_meas1_prep0": 0.0029296875,
+   "readout_length": 2180
+  },
+  "60": {
+   "T1": 218.96746699670575,
+   "T2": 2.5401792639781484,
+   "readout_error": 0.0037841796875,
+   "init_error": 0.00022448315469484722,
+   "prob_meas0_prep1": 0.005615234375,
+   "prob_meas1_prep0": 0.001953125,
+   "readout_length": 2180
+  },
+  "61": {
+   "T1": 143.47763913594062,
+   "T2": 65.803615033185,
+   "readout_error": 0.009521484375,
+   "init_error": 0.0021100625290356783,
+   "prob_meas0_prep1": 0.016357421875,
+   "prob_meas1_prep0": 0.002685546875,
+   "readout_length": 2180
+  },
+  "64": {
+   "T1": 212.27722692910586,
+   "T2": 155.2415067307257,
+   "readout_error": 0.0032958984375,
+   "init_error": 0.0002,
+   "prob_meas0_prep1": 0.005126953125,
+   "prob_meas1_prep0": 0.00146484375,
+   "readout_length": 2180
+  },
+  "65": {
+   "T1": 305.4746369787369,
+   "T2": 269.8696462617804,
+   "readout_error": 0.008544921875,
+   "init_error": 0.0008013312922563058,
+   "prob_meas0_prep1": 0.01611328125,
+   "prob_meas1_prep0": 0.0009765625,
+   "readout_length": 2180
+  },
+  "67": {
+   "T1": 294.4438558184248,
+   "T2": 284.59118535432293,
+   "readout_error": 0.009765625,
+   "init_error": 0.0010007134227162536,
+   "prob_meas0_prep1": 0.0068359375,
+   "prob_meas1_prep0": 0.000732421875,
+   "readout_length": 2180
+  },
+  "68": {
+   "T1": 141.57290924188592,
+   "T2": 128.80153606837388,
+   "readout_error": 0.01123046875,
+   "init_error": 0.001444449388801857,
+   "prob_meas0_prep1": 0.019775390625,
+   "prob_meas1_prep0": 0.002685546875,
+   "readout_length": 2180
+  },
+  "69": {
+   "T1": 172.09761784041288,
+   "T2": 161.47998150225934,
+   "readout_error": 0.0172119140625,
+   "init_error": 0.0031130142745989004,
+   "prob_meas0_prep1": 0.019775390625,
+   "prob_meas1_prep0": 0.0146484375,
+   "readout_length": 2180
+  },
+  "70": {
+   "T1": 285.69571700765454,
+   "T2": 70.63339414179723,
+   "readout_error": 0.0142822265625,
+   "prob_meas0_prep1": 0.018310546875,
+   "prob_meas1_prep0": 0.01025390625,
+   "readout_length": 2180
+  },
+  "71": {
+   "T1": 278.12853744571635,
+   "T2": 205.94959834654614,
+   "readout_error": 0.0054931640625,
+   "init_error": 0.0017997202872386024,
+   "prob_meas0_prep1": 0.00732421875,
+   "prob_meas1_prep0": 0.003662109375,
+   "readout_length": 2180
+  },
+  "72": {
+   "T1": 231.0609340926455,
+   "T2": 152.12412418284813,
+   "readout_error": 0.0447998046875,
+   "prob_meas0_prep1": 0.05126953125,
+   "prob_meas1_prep0": 0.038330078125,
+   "readout_length": 2180
+  },
+  "73": {
+   "T1": 252.06993641579837,
+   "T2": 179.17636912825355,
+   "readout_error": 0.016357421875,
+   "prob_meas0_prep1": 0.018310546875,
+   "prob_meas1_prep0": 0.014404296875,
+   "readout_length": 2180
+  },
+  "74": {
+   "T1": 233.44163712307454,
+   "T2": 191.40062835284778,
+   "readout_error": 0.009521484375,
+   "init_error": 0.005562178588554407,
+   "prob_meas0_prep1": 0.010009765625,
+   "prob_meas1_prep0": 0.009033203125,
+   "readout_length": 2180
+  },
+  "75": {
+   "T1": 262.9179354494416,
+   "T2": 144.34153761087688,
+   "readout_error": 0.0123291015625,
+   "prob_meas0_prep1": 0.016357421875,
+   "prob_meas1_prep0": 0.00830078125,
+   "readout_length": 2180
+  },
+  "78": {
+   "T1": 225.1541840843981,
+   "T2": 32.97839568416126,
+   "readout_error": 0.0345458984375,
+   "prob_meas0_prep1": 0.029296875,
+   "prob_meas1_prep0": 0.039794921875,
+   "readout_length": 2180
+  },
+  "79": {
+   "T1": 270.57226738629737,
+   "T2": 89.36150206399243,
+   "readout_error": 0.0074462890625,
+   "init_error": 0.001027494461883955,
+   "prob_meas0_prep1": 0.012451171875,
+   "prob_meas1_prep0": 0.00244140625,
+   "readout_length": 2180
+  },
+  "89": {
+   "T1": 197.01914823623608,
+   "T2": 134.29930523216814,
+   "readout_error": 0.005615234375,
+   "init_error": 0.0016005150421263433,
+   "prob_meas0_prep1": 0.0087890625,
+   "prob_meas1_prep0": 0.00244140625,
+   "readout_length": 2180
+  },
+  "90": {
+   "T1": 180.89382855551418,
+   "T2": 37.8952046988998,
+   "readout_error": 0.0059814453125,
+   "init_error": 0.0002,
+   "prob_meas0_prep1": 0.011962890625,
+   "prob_meas1_prep0": 0,
+   "readout_length": 2180
+  },
+  "91": {
+   "T1": 99.04603947064227,
+   "T2": 68.27937578443122,
+   "readout_error": 0.00830078125,
+   "init_error": 0.0006161163213706433,
+   "prob_meas0_prep1": 0.015869140625,
+   "prob_meas1_prep0": 0.000732421875,
+   "readout_length": 2180
+  },
+  "92": {
+   "T1": 244.17844982867214,
+   "T2": 287.1094378039925,
+   "readout_error": 0.0242919921875,
+   "prob_meas0_prep1": 0.02392578125,
+   "prob_meas1_prep0": 0.024658203125,
+   "readout_length": 2180
+  },
+  "93": {
+   "T1": 354.6832169102382,
+   "T2": 160.39503517260508,
+   "readout_error": 0.00341796875,
+   "init_error": 0.0012020611203976885,
+   "prob_meas0_prep1": 0.006591796875,
+   "prob_meas1_prep0": 0.000244140625,
+   "readout_length": 2180
+  },
+  "94": {
+   "T1": 170.51537376373463,
+   "T2": 218.4392820316578,
+   "readout_error": 0.0167236328125,
+   "init_error": 0.003027908113455902,
+   "prob_meas0_prep1": 0.023193359375,
+   "prob_meas1_prep0": 0.01025390625,
+   "readout_length": 2180
+  },
+  "95": {
+   "T1": 304.08335440500827,
+   "T2": 451.5888798965472,
+   "readout_error": 0.004150390625,
+   "init_error": 0.0008911040767081433,
+   "prob_meas0_prep1": 0.00634765625,
+   "prob_meas1_prep0": 0.001953125,
+   "readout_length": 2180
+  },
+  "98": {
+   "T1": 189.5356499525425,
+   "T2": 69.87893230474079,
+   "readout_error": 0.008056640625,
+   "init_error": 0.0020820536163088503,
+   "prob_meas0_prep1": 0.009521484375,
+   "prob_meas1_prep0": 0.006591796875,
+   "readout_length": 2180
+  },
+  "105": {
+   "T1": 220.1690108218463,
+   "T2": 233.94202404236296,
+   "readout_error": 0.0067138671875,
+   "init_error": 0.0016003451916260592,
+   "prob_meas0_prep1": 0.0107421875,
+   "prob_meas1_prep0": 0.002685546875,
+   "readout_length": 2180
+  },
+  "109": {
+   "T1": 158.44873043993448,
+   "T2": 144.0512100661037,
+   "readout_error": 0.0045166015625,
+   "init_error": 0.0005965046703194926,
+   "prob_meas0_prep1": 0.00830078125,
+   "prob_meas1_prep0": 0.000732421875,
+   "readout_length": 2180
+  },
+  "110": {
+   "T1": 209.25305171980358,
+   "T2": 124.64868290285258,
+   "readout_error": 0.0035400390625,
+   "init_error": 0.001201445245975992,
+   "prob_meas0_prep1": 0.0048828125,
+   "prob_meas1_prep0": 0.002197265625,
+   "readout_length": 2180
+  },
+  "111": {
+   "T1": 229.41829311162897,
+   "T2": 176.17667957189042,
+   "readout_error": 0.00634765625,
+   "init_error": 0.0024811252993418723,
+   "prob_meas0_prep1": 0.0078125,
+   "prob_meas1_prep0": 0.0048828125,
+   "readout_length": 2180
+  },
+  "117": {
+   "T1": 193.99580974189794,
+   "T2": 189.20457850725015,
+   "readout_error": 0.0057373046875,
+   "init_error": 0.00039657830443232453,
+   "prob_meas0_prep1": 0.009033203125,
+   "prob_meas1_prep0": 0.00244140625,
+   "readout_length": 2180
+  },
+  "118": {
+   "T1": 266.04997995475964,
+   "T2": 161.7561568052687,
+   "readout_error": 0.0042724609375,
+   "init_error": 0.0002,
+   "prob_meas0_prep1": 0.009765625,
+   "prob_meas1_prep0": 0,
+   "readout_length": 2180
+  },
+  "128": {
+   "T1": 277.8207681358476,
+   "T2": 63.585879950709895,
+   "readout_error": 0.004638671875,
+   "init_error": 0.001202456911003739,
+   "prob_meas0_prep1": 0.008544921875,
+   "prob_meas1_prep0": 0.000732421875,
+   "readout_length": 2180
+  },
+  "129": {
+   "T1": 146.35744203959493,
+   "T2": 106.89628845376429,
+   "readout_error": 0.00341796875,
+   "init_error": 0.0006006693866693226,
+   "prob_meas0_prep1": 0.006103515625,
+   "prob_meas1_prep0": 0.000732421875,
+   "readout_length": 2180
+  },
+  "133": {
+   "T1": 264.465989901193,
+   "T2": 147.2645914509097,
+   "readout_error": 0.0067138671875,
+   "init_error": 0.0009975914503837567,
+   "prob_meas0_prep1": 0.010986328125,
+   "prob_meas1_prep0": 0.00244140625,
+   "readout_length": 2180
+  },
+  "134": {
+   "T1": 228.8972240009413,
+   "T2": 177.96798228566436,
+   "readout_error": 0.007080078125,
+   "init_error": 0.0009999441271230473,
+   "prob_meas0_prep1": 0.0126953125,
+   "prob_meas1_prep0": 0.00146484375,
+   "readout_length": 2180
+  },
+  "136": {
+   "T1": 93.27878749080253,
+   "T2": 210.4804325366861,
+   "readout_error": 0.0057373046875,
+   "init_error": 0.0012082833763687418,
+   "prob_meas0_prep1": 0.009521484375,
+   "prob_meas1_prep0": 0.001953125,
+   "readout_length": 2180
+  },
+  "143": {
+   "T1": 277.2401775126424,
+   "T2": 32.303743853837034,
+   "readout_error": 0.01025390625,
+   "init_error": 0.0016776581151473349,
+   "prob_meas0_prep1": 0.01953125,
+   "prob_meas1_prep0": 0.0009765625,
+   "readout_length": 2180
+  },
+  "148": {
+   "T1": 188.37035435788684,
+   "T2": 203.20238935494555,
+   "readout_error": 0.0032958984375,
+   "init_error": 0.0003999893761915024,
+   "prob_meas0_prep1": 0.005859375,
+   "prob_meas1_prep0": 0.000732421875,
+   "readout_length": 2180
+  },
+  "149": {
+   "T1": 281.5516485775854,
+   "T2": 388.3738848136341,
+   "readout_error": 0.003173828125,
+   "init_error": 0.0010249091251893344,
+   "prob_meas0_prep1": 0.005615234375,
+   "prob_meas1_prep0": 0.000732421875,
+   "readout_length": 2180
+  },
+  "154": {
+   "T1": 299.0907931183651,
+   "T2": 164.3045939690226,
+   "readout_error": 0.00341796875,
+   "init_error": 0.0002020606201878616,
+   "prob_meas0_prep1": 0.005859375,
+   "prob_meas1_prep0": 0.0009765625,
+   "readout_length": 2180
+  },
+  "155": {
+   "T1": 127.33718423961268,
+   "T2": 131.11797478380026,
+   "readout_error": 0.0107421875,
+   "init_error": 0.003845828406474862,
+   "prob_meas0_prep1": 0.01025390625,
+   "prob_meas1_prep0": 0.01123046875,
+   "readout_length": 2180
+  }
+ },
+ "gates": [
+  {
+   "gate": "id",
+   "qubits": [
+    2
+   ],
+   "params": {
+    "gate_error": 0.00016534815943266263,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    3
+   ],
+   "params": {
+    "gate_error": 0.0003479935318917576,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    5
+   ],
+   "params": {
+    "gate_error": 0.0003034779782229965,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    6
+   ],
+   "params": {
+    "gate_error": 0.00012139265573755699,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    9
+   ],
+   "params": {
+    "gate_error": 0.00023438166261164318,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    10
+   ],
+   "params": {
+    "gate_error": 0.0001736990347311523,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    15
+   ],
+   "params": {
+    "gate_error": 0.00010182787625952867,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    19
+   ],
+   "params": {
+    "gate_error": 0.00037905033105543466,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    20
+   ],
+   "params": {
+    "gate_error": 0.00041133729705131536,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    21
+   ],
+   "params": {
+    "gate_error": 0.00015999800391137758,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    25
+   ],
+   "params": {
+    "gate_error": 0.00013925432888767792,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    29
+   ],
+   "params": {
+    "gate_error": 0.0002789403947479244,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    30
+   ],
+   "params": {
+    "gate_error": 0.00028706344421584743,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    37
+   ],
+   "params": {
+    "gate_error": 0.0003207024647511998,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    39
+   ],
+   "params": {
+    "gate_error": 0.00020809895206849214,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    40
+   ],
+   "params": {
+    "gate_error": 0.00034724854469402673,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    41
+   ],
+   "params": {
+    "gate_error": 0.00040141618468368255,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    43
+   ],
+   "params": {
+    "gate_error": 0.0004156655496495039,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    44
+   ],
+   "params": {
+    "gate_error": 0.00016649711344208834,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    46
+   ],
+   "params": {
+    "gate_error": 0.0003084169232186933,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    47
+   ],
+   "params": {
+    "gate_error": 0.0006084504882819905,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    48
+   ],
+   "params": {
+    "gate_error": 0.0002594188926945215,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    49
+   ],
+   "params": {
+    "gate_error": 0.0003808722825216334,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    50
+   ],
+   "params": {
+    "gate_error": 0.0002527050830074031,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    51
+   ],
+   "params": {
+    "gate_error": 0.00012772800091700662,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    53
+   ],
+   "params": {
+    "gate_error": 0.0001371462836539123,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    55
+   ],
+   "params": {
+    "gate_error": 0.0001537981318679632,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    57
+   ],
+   "params": {
+    "gate_error": 0.00023225869579803846,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    58
+   ],
+   "params": {
+    "gate_error": 0.0001737036929841169,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    59
+   ],
+   "params": {
+    "gate_error": 0.00011853522722522949,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    60
+   ],
+   "params": {
+    "gate_error": 0.0003481652138435563,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    61
+   ],
+   "params": {
+    "gate_error": 0.0002246614005126043,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    64
+   ],
+   "params": {
+    "gate_error": 0.00031636390825636016,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    65
+   ],
+   "params": {
+    "gate_error": 0.0005156352062567906,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    67
+   ],
+   "params": {
+    "gate_error": 0.00025173696009264527,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    68
+   ],
+   "params": {
+    "gate_error": 0.00012507731696898724,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    69
+   ],
+   "params": {
+    "gate_error": 0.00017748363751077245,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    70
+   ],
+   "params": {
+    "gate_error": 0.00022478840219745277,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    71
+   ],
+   "params": {
+    "gate_error": 0.0003935899618301701,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    72
+   ],
+   "params": {
+    "gate_error": 0.0001321764609203059,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    73
+   ],
+   "params": {
+    "gate_error": 0.0002174265079295213,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    74
+   ],
+   "params": {
+    "gate_error": 0.00015002966796398608,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    75
+   ],
+   "params": {
+    "gate_error": 0.00014232392406685293,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    78
+   ],
+   "params": {
+    "gate_error": 0.0002145889893564612,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    79
+   ],
+   "params": {
+    "gate_error": 0.0002334148115342123,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    89
+   ],
+   "params": {
+    "gate_error": 0.00026837612796502423,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    90
+   ],
+   "params": {
+    "gate_error": 0.00023740237902377954,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    91
+   ],
+   "params": {
+    "gate_error": 0.0002986583308082856,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    92
+   ],
+   "params": {
+    "gate_error": 0.0003623878190561064,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    93
+   ],
+   "params": {
+    "gate_error": 0.0002343588783913896,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    94
+   ],
+   "params": {
+    "gate_error": 0.00017398665212018085,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    95
+   ],
+   "params": {
+    "gate_error": 0.0002774594126364448,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    98
+   ],
+   "params": {
+    "gate_error": 0.0001753065374886126,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    105
+   ],
+   "params": {
+    "gate_error": 0.0001669729496396666,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    109
+   ],
+   "params": {
+    "gate_error": 0.00022059918477175818,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    110
+   ],
+   "params": {
+    "gate_error": 0.00037087400873072387,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    111
+   ],
+   "params": {
+    "gate_error": 0.00014925952543293707,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    117
+   ],
+   "params": {
+    "gate_error": 0.0002329491236809581,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    118
+   ],
+   "params": {
+    "gate_error": 0.0002337455784509279,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    128
+   ],
+   "params": {
+    "gate_error": 0.00016814202695926813,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    129
+   ],
+   "params": {
+    "gate_error": 0.0003700833880790976,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    133
+   ],
+   "params": {
+    "gate_error": 0.00029157165487436406,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    134
+   ],
+   "params": {
+    "gate_error": 0.0002452539649150953,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    136
+   ],
+   "params": {
+    "gate_error": 0.00035109336213655406,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    143
+   ],
+   "params": {
+    "gate_error": 0.0002625045371959497,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    148
+   ],
+   "params": {
+    "gate_error": 0.00017292634612875712,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    149
+   ],
+   "params": {
+    "gate_error": 0.0001961871617907984,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    154
+   ],
+   "params": {
+    "gate_error": 0.00022598998196150393,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "id",
+   "qubits": [
+    155
+   ],
+   "params": {
+    "gate_error": 0.00020546665568761744,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    2
+   ],
+   "params": {
+    "gate_error": 0.00016534815943266263,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    3
+   ],
+   "params": {
+    "gate_error": 0.0003479935318917576,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    5
+   ],
+   "params": {
+    "gate_error": 0.0003034779782229965,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    6
+   ],
+   "params": {
+    "gate_error": 0.00012139265573755699,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    9
+   ],
+   "params": {
+    "gate_error": 0.00023438166261164318,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    10
+   ],
+   "params": {
+    "gate_error": 0.0001736990347311523,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    15
+   ],
+   "params": {
+    "gate_error": 0.00010182787625952867,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    19
+   ],
+   "params": {
+    "gate_error": 0.00037905033105543466,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    20
+   ],
+   "params": {
+    "gate_error": 0.00041133729705131536,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    21
+   ],
+   "params": {
+    "gate_error": 0.00015999800391137758,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    25
+   ],
+   "params": {
+    "gate_error": 0.00013925432888767792,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    29
+   ],
+   "params": {
+    "gate_error": 0.0002789403947479244,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    30
+   ],
+   "params": {
+    "gate_error": 0.00028706344421584743,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    37
+   ],
+   "params": {
+    "gate_error": 0.0003207024647511998,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    39
+   ],
+   "params": {
+    "gate_error": 0.00020809895206849214,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    40
+   ],
+   "params": {
+    "gate_error": 0.00034724854469402673,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    41
+   ],
+   "params": {
+    "gate_error": 0.00040141618468368255,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    43
+   ],
+   "params": {
+    "gate_error": 0.0004156655496495039,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    44
+   ],
+   "params": {
+    "gate_error": 0.00016649711344208834,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    46
+   ],
+   "params": {
+    "gate_error": 0.0003084169232186933,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    47
+   ],
+   "params": {
+    "gate_error": 0.0006084504882819905,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    48
+   ],
+   "params": {
+    "gate_error": 0.0002594188926945215,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    49
+   ],
+   "params": {
+    "gate_error": 0.0003808722825216334,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    50
+   ],
+   "params": {
+    "gate_error": 0.0002527050830074031,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    51
+   ],
+   "params": {
+    "gate_error": 0.00012772800091700662,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    53
+   ],
+   "params": {
+    "gate_error": 0.0001371462836539123,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    55
+   ],
+   "params": {
+    "gate_error": 0.0001537981318679632,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    57
+   ],
+   "params": {
+    "gate_error": 0.00023225869579803846,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    58
+   ],
+   "params": {
+    "gate_error": 0.0001737036929841169,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    59
+   ],
+   "params": {
+    "gate_error": 0.00011853522722522949,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    60
+   ],
+   "params": {
+    "gate_error": 0.0003481652138435563,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    61
+   ],
+   "params": {
+    "gate_error": 0.0002246614005126043,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    64
+   ],
+   "params": {
+    "gate_error": 0.00031636390825636016,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    65
+   ],
+   "params": {
+    "gate_error": 0.0005156352062567906,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    67
+   ],
+   "params": {
+    "gate_error": 0.00025173696009264527,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    68
+   ],
+   "params": {
+    "gate_error": 0.00012507731696898724,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    69
+   ],
+   "params": {
+    "gate_error": 0.00017748363751077245,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    70
+   ],
+   "params": {
+    "gate_error": 0.00022478840219745277,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    71
+   ],
+   "params": {
+    "gate_error": 0.0003935899618301701,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    72
+   ],
+   "params": {
+    "gate_error": 0.0001321764609203059,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    73
+   ],
+   "params": {
+    "gate_error": 0.0002174265079295213,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    74
+   ],
+   "params": {
+    "gate_error": 0.00015002966796398608,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    75
+   ],
+   "params": {
+    "gate_error": 0.00014232392406685293,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    78
+   ],
+   "params": {
+    "gate_error": 0.0002145889893564612,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    79
+   ],
+   "params": {
+    "gate_error": 0.0002334148115342123,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    89
+   ],
+   "params": {
+    "gate_error": 0.00026837612796502423,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    90
+   ],
+   "params": {
+    "gate_error": 0.00023740237902377954,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    91
+   ],
+   "params": {
+    "gate_error": 0.0002986583308082856,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    92
+   ],
+   "params": {
+    "gate_error": 0.0003623878190561064,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    93
+   ],
+   "params": {
+    "gate_error": 0.0002343588783913896,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    94
+   ],
+   "params": {
+    "gate_error": 0.00017398665212018085,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    95
+   ],
+   "params": {
+    "gate_error": 0.0002774594126364448,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    98
+   ],
+   "params": {
+    "gate_error": 0.0001753065374886126,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    105
+   ],
+   "params": {
+    "gate_error": 0.0001669729496396666,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    109
+   ],
+   "params": {
+    "gate_error": 0.00022059918477175818,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    110
+   ],
+   "params": {
+    "gate_error": 0.00037087400873072387,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    111
+   ],
+   "params": {
+    "gate_error": 0.00014925952543293707,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    117
+   ],
+   "params": {
+    "gate_error": 0.0002329491236809581,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    118
+   ],
+   "params": {
+    "gate_error": 0.0002337455784509279,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    128
+   ],
+   "params": {
+    "gate_error": 0.00016814202695926813,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    129
+   ],
+   "params": {
+    "gate_error": 0.0003700833880790976,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    133
+   ],
+   "params": {
+    "gate_error": 0.00029157165487436406,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    134
+   ],
+   "params": {
+    "gate_error": 0.0002452539649150953,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    136
+   ],
+   "params": {
+    "gate_error": 0.00035109336213655406,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    143
+   ],
+   "params": {
+    "gate_error": 0.0002625045371959497,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    148
+   ],
+   "params": {
+    "gate_error": 0.00017292634612875712,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    149
+   ],
+   "params": {
+    "gate_error": 0.0001961871617907984,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    154
+   ],
+   "params": {
+    "gate_error": 0.00022598998196150393,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rx",
+   "qubits": [
+    155
+   ],
+   "params": {
+    "gate_error": 0.00020546665568761744,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    2
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    3
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    5
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    6
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    9
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    10
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    15
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    19
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    20
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    21
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    25
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    29
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    30
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    37
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    39
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    40
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    41
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    43
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    44
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    46
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    47
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    48
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    49
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    50
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    51
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    53
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    55
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    57
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    58
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    59
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    60
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    61
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    64
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    65
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    67
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    68
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    69
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    70
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    71
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    72
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    73
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    74
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    75
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    78
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    79
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    89
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    90
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    91
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    92
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    93
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    94
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    95
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    98
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    105
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    109
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    110
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    111
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    117
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    118
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    128
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    129
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    133
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    134
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    136
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    143
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    148
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    149
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    154
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "rz",
+   "qubits": [
+    155
+   ],
+   "params": {
+    "gate_error": 0,
+    "gate_length": 0
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    2
+   ],
+   "params": {
+    "gate_error": 0.00016534815943266263,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    3
+   ],
+   "params": {
+    "gate_error": 0.0003479935318917576,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    5
+   ],
+   "params": {
+    "gate_error": 0.0003034779782229965,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    6
+   ],
+   "params": {
+    "gate_error": 0.00012139265573755699,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    9
+   ],
+   "params": {
+    "gate_error": 0.00023438166261164318,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    10
+   ],
+   "params": {
+    "gate_error": 0.0001736990347311523,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    15
+   ],
+   "params": {
+    "gate_error": 0.00010182787625952867,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    19
+   ],
+   "params": {
+    "gate_error": 0.00037905033105543466,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    20
+   ],
+   "params": {
+    "gate_error": 0.00041133729705131536,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    21
+   ],
+   "params": {
+    "gate_error": 0.00015999800391137758,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    25
+   ],
+   "params": {
+    "gate_error": 0.00013925432888767792,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    29
+   ],
+   "params": {
+    "gate_error": 0.0002789403947479244,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    30
+   ],
+   "params": {
+    "gate_error": 0.00028706344421584743,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    37
+   ],
+   "params": {
+    "gate_error": 0.0003207024647511998,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    39
+   ],
+   "params": {
+    "gate_error": 0.00020809895206849214,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    40
+   ],
+   "params": {
+    "gate_error": 0.00034724854469402673,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    41
+   ],
+   "params": {
+    "gate_error": 0.00040141618468368255,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    43
+   ],
+   "params": {
+    "gate_error": 0.0004156655496495039,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    44
+   ],
+   "params": {
+    "gate_error": 0.00016649711344208834,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    46
+   ],
+   "params": {
+    "gate_error": 0.0003084169232186933,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    47
+   ],
+   "params": {
+    "gate_error": 0.0006084504882819905,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    48
+   ],
+   "params": {
+    "gate_error": 0.0002594188926945215,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    49
+   ],
+   "params": {
+    "gate_error": 0.0003808722825216334,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    50
+   ],
+   "params": {
+    "gate_error": 0.0002527050830074031,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    51
+   ],
+   "params": {
+    "gate_error": 0.00012772800091700662,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    53
+   ],
+   "params": {
+    "gate_error": 0.0001371462836539123,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    55
+   ],
+   "params": {
+    "gate_error": 0.0001537981318679632,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    57
+   ],
+   "params": {
+    "gate_error": 0.00023225869579803846,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    58
+   ],
+   "params": {
+    "gate_error": 0.0001737036929841169,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    59
+   ],
+   "params": {
+    "gate_error": 0.00011853522722522949,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    60
+   ],
+   "params": {
+    "gate_error": 0.0003481652138435563,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    61
+   ],
+   "params": {
+    "gate_error": 0.0002246614005126043,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    64
+   ],
+   "params": {
+    "gate_error": 0.00031636390825636016,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    65
+   ],
+   "params": {
+    "gate_error": 0.0005156352062567906,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    67
+   ],
+   "params": {
+    "gate_error": 0.00025173696009264527,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    68
+   ],
+   "params": {
+    "gate_error": 0.00012507731696898724,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    69
+   ],
+   "params": {
+    "gate_error": 0.00017748363751077245,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    70
+   ],
+   "params": {
+    "gate_error": 0.00022478840219745277,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    71
+   ],
+   "params": {
+    "gate_error": 0.0003935899618301701,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    72
+   ],
+   "params": {
+    "gate_error": 0.0001321764609203059,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    73
+   ],
+   "params": {
+    "gate_error": 0.0002174265079295213,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    74
+   ],
+   "params": {
+    "gate_error": 0.00015002966796398608,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    75
+   ],
+   "params": {
+    "gate_error": 0.00014232392406685293,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    78
+   ],
+   "params": {
+    "gate_error": 0.0002145889893564612,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    79
+   ],
+   "params": {
+    "gate_error": 0.0002334148115342123,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    89
+   ],
+   "params": {
+    "gate_error": 0.00026837612796502423,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    90
+   ],
+   "params": {
+    "gate_error": 0.00023740237902377954,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    91
+   ],
+   "params": {
+    "gate_error": 0.0002986583308082856,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    92
+   ],
+   "params": {
+    "gate_error": 0.0003623878190561064,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    93
+   ],
+   "params": {
+    "gate_error": 0.0002343588783913896,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    94
+   ],
+   "params": {
+    "gate_error": 0.00017398665212018085,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    95
+   ],
+   "params": {
+    "gate_error": 0.0002774594126364448,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    98
+   ],
+   "params": {
+    "gate_error": 0.0001753065374886126,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    105
+   ],
+   "params": {
+    "gate_error": 0.0001669729496396666,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    109
+   ],
+   "params": {
+    "gate_error": 0.00022059918477175818,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    110
+   ],
+   "params": {
+    "gate_error": 0.00037087400873072387,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    111
+   ],
+   "params": {
+    "gate_error": 0.00014925952543293707,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    117
+   ],
+   "params": {
+    "gate_error": 0.0002329491236809581,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    118
+   ],
+   "params": {
+    "gate_error": 0.0002337455784509279,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    128
+   ],
+   "params": {
+    "gate_error": 0.00016814202695926813,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    129
+   ],
+   "params": {
+    "gate_error": 0.0003700833880790976,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    133
+   ],
+   "params": {
+    "gate_error": 0.00029157165487436406,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    134
+   ],
+   "params": {
+    "gate_error": 0.0002452539649150953,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    136
+   ],
+   "params": {
+    "gate_error": 0.00035109336213655406,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    143
+   ],
+   "params": {
+    "gate_error": 0.0002625045371959497,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    148
+   ],
+   "params": {
+    "gate_error": 0.00017292634612875712,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    149
+   ],
+   "params": {
+    "gate_error": 0.0001961871617907984,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    154
+   ],
+   "params": {
+    "gate_error": 0.00022598998196150393,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "sx",
+   "qubits": [
+    155
+   ],
+   "params": {
+    "gate_error": 0.00020546665568761744,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    2
+   ],
+   "params": {
+    "gate_error": 0.00016534815943266263,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    3
+   ],
+   "params": {
+    "gate_error": 0.0003479935318917576,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    5
+   ],
+   "params": {
+    "gate_error": 0.0003034779782229965,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    6
+   ],
+   "params": {
+    "gate_error": 0.00012139265573755699,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    9
+   ],
+   "params": {
+    "gate_error": 0.00023438166261164318,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    10
+   ],
+   "params": {
+    "gate_error": 0.0001736990347311523,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    15
+   ],
+   "params": {
+    "gate_error": 0.00010182787625952867,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    19
+   ],
+   "params": {
+    "gate_error": 0.00037905033105543466,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    20
+   ],
+   "params": {
+    "gate_error": 0.00041133729705131536,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    21
+   ],
+   "params": {
+    "gate_error": 0.00015999800391137758,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    25
+   ],
+   "params": {
+    "gate_error": 0.00013925432888767792,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    29
+   ],
+   "params": {
+    "gate_error": 0.0002789403947479244,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    30
+   ],
+   "params": {
+    "gate_error": 0.00028706344421584743,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    37
+   ],
+   "params": {
+    "gate_error": 0.0003207024647511998,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    39
+   ],
+   "params": {
+    "gate_error": 0.00020809895206849214,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    40
+   ],
+   "params": {
+    "gate_error": 0.00034724854469402673,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    41
+   ],
+   "params": {
+    "gate_error": 0.00040141618468368255,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    43
+   ],
+   "params": {
+    "gate_error": 0.0004156655496495039,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    44
+   ],
+   "params": {
+    "gate_error": 0.00016649711344208834,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    46
+   ],
+   "params": {
+    "gate_error": 0.0003084169232186933,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    47
+   ],
+   "params": {
+    "gate_error": 0.0006084504882819905,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    48
+   ],
+   "params": {
+    "gate_error": 0.0002594188926945215,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    49
+   ],
+   "params": {
+    "gate_error": 0.0003808722825216334,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    50
+   ],
+   "params": {
+    "gate_error": 0.0002527050830074031,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    51
+   ],
+   "params": {
+    "gate_error": 0.00012772800091700662,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    53
+   ],
+   "params": {
+    "gate_error": 0.0001371462836539123,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    55
+   ],
+   "params": {
+    "gate_error": 0.0001537981318679632,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    57
+   ],
+   "params": {
+    "gate_error": 0.00023225869579803846,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    58
+   ],
+   "params": {
+    "gate_error": 0.0001737036929841169,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    59
+   ],
+   "params": {
+    "gate_error": 0.00011853522722522949,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    60
+   ],
+   "params": {
+    "gate_error": 0.0003481652138435563,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    61
+   ],
+   "params": {
+    "gate_error": 0.0002246614005126043,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    64
+   ],
+   "params": {
+    "gate_error": 0.00031636390825636016,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    65
+   ],
+   "params": {
+    "gate_error": 0.0005156352062567906,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    67
+   ],
+   "params": {
+    "gate_error": 0.00025173696009264527,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    68
+   ],
+   "params": {
+    "gate_error": 0.00012507731696898724,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    69
+   ],
+   "params": {
+    "gate_error": 0.00017748363751077245,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    70
+   ],
+   "params": {
+    "gate_error": 0.00022478840219745277,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    71
+   ],
+   "params": {
+    "gate_error": 0.0003935899618301701,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    72
+   ],
+   "params": {
+    "gate_error": 0.0001321764609203059,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    73
+   ],
+   "params": {
+    "gate_error": 0.0002174265079295213,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    74
+   ],
+   "params": {
+    "gate_error": 0.00015002966796398608,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    75
+   ],
+   "params": {
+    "gate_error": 0.00014232392406685293,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    78
+   ],
+   "params": {
+    "gate_error": 0.0002145889893564612,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    79
+   ],
+   "params": {
+    "gate_error": 0.0002334148115342123,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    89
+   ],
+   "params": {
+    "gate_error": 0.00026837612796502423,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    90
+   ],
+   "params": {
+    "gate_error": 0.00023740237902377954,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    91
+   ],
+   "params": {
+    "gate_error": 0.0002986583308082856,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    92
+   ],
+   "params": {
+    "gate_error": 0.0003623878190561064,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    93
+   ],
+   "params": {
+    "gate_error": 0.0002343588783913896,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    94
+   ],
+   "params": {
+    "gate_error": 0.00017398665212018085,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    95
+   ],
+   "params": {
+    "gate_error": 0.0002774594126364448,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    98
+   ],
+   "params": {
+    "gate_error": 0.0001753065374886126,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    105
+   ],
+   "params": {
+    "gate_error": 0.0001669729496396666,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    109
+   ],
+   "params": {
+    "gate_error": 0.00022059918477175818,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    110
+   ],
+   "params": {
+    "gate_error": 0.00037087400873072387,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    111
+   ],
+   "params": {
+    "gate_error": 0.00014925952543293707,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    117
+   ],
+   "params": {
+    "gate_error": 0.0002329491236809581,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    118
+   ],
+   "params": {
+    "gate_error": 0.0002337455784509279,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    128
+   ],
+   "params": {
+    "gate_error": 0.00016814202695926813,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    129
+   ],
+   "params": {
+    "gate_error": 0.0003700833880790976,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    133
+   ],
+   "params": {
+    "gate_error": 0.00029157165487436406,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    134
+   ],
+   "params": {
+    "gate_error": 0.0002452539649150953,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    136
+   ],
+   "params": {
+    "gate_error": 0.00035109336213655406,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    143
+   ],
+   "params": {
+    "gate_error": 0.0002625045371959497,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    148
+   ],
+   "params": {
+    "gate_error": 0.00017292634612875712,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    149
+   ],
+   "params": {
+    "gate_error": 0.0001961871617907984,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    154
+   ],
+   "params": {
+    "gate_error": 0.00022598998196150393,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    155
+   ],
+   "params": {
+    "gate_error": 0.00020546665568761744,
+    "gate_length": 32
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    2
+   ],
+   "params": {
+    "gate_error": 0.00016534815943266263,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    3
+   ],
+   "params": {
+    "gate_error": 0.0003479935318917576,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    5
+   ],
+   "params": {
+    "gate_error": 0.0003034779782229965,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    6
+   ],
+   "params": {
+    "gate_error": 0.00012139265573755699,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    9
+   ],
+   "params": {
+    "gate_error": 0.00023438166261164318,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    10
+   ],
+   "params": {
+    "gate_error": 0.0001736990347311523,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    15
+   ],
+   "params": {
+    "gate_error": 0.00010182787625952867,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    19
+   ],
+   "params": {
+    "gate_error": 0.00037905033105543466,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    20
+   ],
+   "params": {
+    "gate_error": 0.00041133729705131536,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    21
+   ],
+   "params": {
+    "gate_error": 0.00015999800391137758,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    25
+   ],
+   "params": {
+    "gate_error": 0.00013925432888767792,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    29
+   ],
+   "params": {
+    "gate_error": 0.0002789403947479244,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    30
+   ],
+   "params": {
+    "gate_error": 0.00028706344421584743,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    37
+   ],
+   "params": {
+    "gate_error": 0.0003207024647511998,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    39
+   ],
+   "params": {
+    "gate_error": 0.00020809895206849214,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    40
+   ],
+   "params": {
+    "gate_error": 0.00034724854469402673,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    41
+   ],
+   "params": {
+    "gate_error": 0.00040141618468368255,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    43
+   ],
+   "params": {
+    "gate_error": 0.0004156655496495039,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    44
+   ],
+   "params": {
+    "gate_error": 0.00016649711344208834,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    46
+   ],
+   "params": {
+    "gate_error": 0.0003084169232186933,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    47
+   ],
+   "params": {
+    "gate_error": 0.0006084504882819905,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    48
+   ],
+   "params": {
+    "gate_error": 0.0002594188926945215,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    49
+   ],
+   "params": {
+    "gate_error": 0.0003808722825216334,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    50
+   ],
+   "params": {
+    "gate_error": 0.0002527050830074031,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    51
+   ],
+   "params": {
+    "gate_error": 0.00012772800091700662,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    53
+   ],
+   "params": {
+    "gate_error": 0.0001371462836539123,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    55
+   ],
+   "params": {
+    "gate_error": 0.0001537981318679632,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    57
+   ],
+   "params": {
+    "gate_error": 0.00023225869579803846,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    58
+   ],
+   "params": {
+    "gate_error": 0.0001737036929841169,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    59
+   ],
+   "params": {
+    "gate_error": 0.00011853522722522949,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    60
+   ],
+   "params": {
+    "gate_error": 0.0003481652138435563,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    61
+   ],
+   "params": {
+    "gate_error": 0.0002246614005126043,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    64
+   ],
+   "params": {
+    "gate_error": 0.00031636390825636016,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    65
+   ],
+   "params": {
+    "gate_error": 0.0005156352062567906,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    67
+   ],
+   "params": {
+    "gate_error": 0.00025173696009264527,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    68
+   ],
+   "params": {
+    "gate_error": 0.00012507731696898724,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    69
+   ],
+   "params": {
+    "gate_error": 0.00017748363751077245,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    70
+   ],
+   "params": {
+    "gate_error": 0.00022478840219745277,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    71
+   ],
+   "params": {
+    "gate_error": 0.0003935899618301701,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    72
+   ],
+   "params": {
+    "gate_error": 0.0001321764609203059,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    73
+   ],
+   "params": {
+    "gate_error": 0.0002174265079295213,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    74
+   ],
+   "params": {
+    "gate_error": 0.00015002966796398608,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    75
+   ],
+   "params": {
+    "gate_error": 0.00014232392406685293,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    78
+   ],
+   "params": {
+    "gate_error": 0.0002145889893564612,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    79
+   ],
+   "params": {
+    "gate_error": 0.0002334148115342123,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    89
+   ],
+   "params": {
+    "gate_error": 0.00026837612796502423,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    90
+   ],
+   "params": {
+    "gate_error": 0.00023740237902377954,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    91
+   ],
+   "params": {
+    "gate_error": 0.0002986583308082856,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    92
+   ],
+   "params": {
+    "gate_error": 0.0003623878190561064,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    93
+   ],
+   "params": {
+    "gate_error": 0.0002343588783913896,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    94
+   ],
+   "params": {
+    "gate_error": 0.00017398665212018085,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    95
+   ],
+   "params": {
+    "gate_error": 0.0002774594126364448,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    98
+   ],
+   "params": {
+    "gate_error": 0.0001753065374886126,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    105
+   ],
+   "params": {
+    "gate_error": 0.0001669729496396666,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    109
+   ],
+   "params": {
+    "gate_error": 0.00022059918477175818,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    110
+   ],
+   "params": {
+    "gate_error": 0.00037087400873072387,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    111
+   ],
+   "params": {
+    "gate_error": 0.00014925952543293707,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    117
+   ],
+   "params": {
+    "gate_error": 0.0002329491236809581,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    118
+   ],
+   "params": {
+    "gate_error": 0.0002337455784509279,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    128
+   ],
+   "params": {
+    "gate_error": 0.00016814202695926813,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    129
+   ],
+   "params": {
+    "gate_error": 0.0003700833880790976,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    133
+   ],
+   "params": {
+    "gate_error": 0.00029157165487436406,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    134
+   ],
+   "params": {
+    "gate_error": 0.0002452539649150953,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    136
+   ],
+   "params": {
+    "gate_error": 0.00035109336213655406,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    143
+   ],
+   "params": {
+    "gate_error": 0.0002625045371959497,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    148
+   ],
+   "params": {
+    "gate_error": 0.00017292634612875712,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    149
+   ],
+   "params": {
+    "gate_error": 0.0001961871617907984,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    154
+   ],
+   "params": {
+    "gate_error": 0.00022598998196150393,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "xslow",
+   "qubits": [
+    155
+   ],
+   "params": {
+    "gate_error": 0.00020546665568761744,
+    "gate_length": 1000
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    72,
+    73
+   ],
+   "params": {
+    "gate_error": 0.0024964848919247773,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    73,
+    72
+   ],
+   "params": {
+    "gate_error": 0.0024964848919247773,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    67,
+    68
+   ],
+   "params": {
+    "gate_error": 0.0012182423775583262,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    68,
+    67
+   ],
+   "params": {
+    "gate_error": 0.0012182423775583262,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    40,
+    41
+   ],
+   "params": {
+    "gate_error": 0.0021846140785745094,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    41,
+    40
+   ],
+   "params": {
+    "gate_error": 0.0021846140785745094,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    91,
+    98
+   ],
+   "params": {
+    "gate_error": 0.0014428922716357984,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    98,
+    91
+   ],
+   "params": {
+    "gate_error": 0.0014428922716357984,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    55,
+    59
+   ],
+   "params": {
+    "gate_error": 0.001032961711803393,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    59,
+    55
+   ],
+   "params": {
+    "gate_error": 0.001032961711803393,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    73,
+    74
+   ],
+   "params": {
+    "gate_error": 0.0013858725864545063,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    74,
+    73
+   ],
+   "params": {
+    "gate_error": 0.0013858725864545063,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    133,
+    134
+   ],
+   "params": {
+    "gate_error": 0.0018203330701000164,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    134,
+    133
+   ],
+   "params": {
+    "gate_error": 0.0018203330701000164,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    59,
+    75
+   ],
+   "params": {
+    "gate_error": 0.0029497904657233287,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    75,
+    59
+   ],
+   "params": {
+    "gate_error": 0.0029497904657233287,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    9,
+    10
+   ],
+   "params": {
+    "gate_error": 0.005046472520351147,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    10,
+    9
+   ],
+   "params": {
+    "gate_error": 0.005046472520351147,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    74,
+    75
+   ],
+   "params": {
+    "gate_error": 0.0015687996288811235,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    75,
+    74
+   ],
+   "params": {
+    "gate_error": 0.0015687996288811235,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    39,
+    53
+   ],
+   "params": {
+    "gate_error": 0.0012679388896380261,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    53,
+    39
+   ],
+   "params": {
+    "gate_error": 0.0012679388896380261,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    47,
+    48
+   ],
+   "params": {
+    "gate_error": 0.0025734331041593894,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    48,
+    47
+   ],
+   "params": {
+    "gate_error": 0.0025734331041593894,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    47,
+    57
+   ],
+   "params": {
+    "gate_error": 0.0016168392701800816,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    57,
+    47
+   ],
+   "params": {
+    "gate_error": 0.0016168392701800816,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    48,
+    49
+   ],
+   "params": {
+    "gate_error": 0.0018612468617250633,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    49,
+    48
+   ],
+   "params": {
+    "gate_error": 0.0018612468617250633,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    71,
+    72
+   ],
+   "params": {
+    "gate_error": 0.0010008230808993268,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    72,
+    71
+   ],
+   "params": {
+    "gate_error": 0.0010008230808993268,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    49,
+    50
+   ],
+   "params": {
+    "gate_error": 0.0016662522344976782,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    50,
+    49
+   ],
+   "params": {
+    "gate_error": 0.0016662522344976782,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    109,
+    110
+   ],
+   "params": {
+    "gate_error": 0.0022185638399428442,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    110,
+    109
+   ],
+   "params": {
+    "gate_error": 0.0022185638399428442,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    110,
+    111
+   ],
+   "params": {
+    "gate_error": 0.0016506775716804978,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    111,
+    110
+   ],
+   "params": {
+    "gate_error": 0.0016506775716804978,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    50,
+    51
+   ],
+   "params": {
+    "gate_error": 0.0012788597916807976,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    51,
+    50
+   ],
+   "params": {
+    "gate_error": 0.0012788597916807976,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    46,
+    47
+   ],
+   "params": {
+    "gate_error": 0.0015670414394550747,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    47,
+    46
+   ],
+   "params": {
+    "gate_error": 0.0015670414394550747,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    105,
+    117
+   ],
+   "params": {
+    "gate_error": 0.0012002898730932299,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    117,
+    105
+   ],
+   "params": {
+    "gate_error": 0.0012002898730932299,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    20,
+    21
+   ],
+   "params": {
+    "gate_error": 0.001804161318577524,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    21,
+    20
+   ],
+   "params": {
+    "gate_error": 0.001804161318577524,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    69,
+    78
+   ],
+   "params": {
+    "gate_error": 0.0024368151779813885,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    78,
+    69
+   ],
+   "params": {
+    "gate_error": 0.0024368151779813885,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    89,
+    90
+   ],
+   "params": {
+    "gate_error": 0.001615502326344942,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    90,
+    89
+   ],
+   "params": {
+    "gate_error": 0.001615502326344942,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    90,
+    91
+   ],
+   "params": {
+    "gate_error": 0.0017323009372966214,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    91,
+    90
+   ],
+   "params": {
+    "gate_error": 0.0017323009372966214,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    136,
+    143
+   ],
+   "params": {
+    "gate_error": 0.005614693571238449,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    143,
+    136
+   ],
+   "params": {
+    "gate_error": 0.005614693571238449,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    58,
+    71
+   ],
+   "params": {
+    "gate_error": 0.0012245109668470588,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    71,
+    58
+   ],
+   "params": {
+    "gate_error": 0.0012245109668470588,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    64,
+    65
+   ],
+   "params": {
+    "gate_error": 0.002064415190146579,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    65,
+    64
+   ],
+   "params": {
+    "gate_error": 0.002064415190146579,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    5,
+    6
+   ],
+   "params": {
+    "gate_error": 0.0021017685402947295,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    6,
+    5
+   ],
+   "params": {
+    "gate_error": 0.0021017685402947295,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    51,
+    58
+   ],
+   "params": {
+    "gate_error": 0.0019980631747591737,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    58,
+    51
+   ],
+   "params": {
+    "gate_error": 0.0019980631747591737,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    60,
+    61
+   ],
+   "params": {
+    "gate_error": 0.001769355088036939,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    61,
+    60
+   ],
+   "params": {
+    "gate_error": 0.001769355088036939,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    93,
+    94
+   ],
+   "params": {
+    "gate_error": 0.001112220754948462,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    94,
+    93
+   ],
+   "params": {
+    "gate_error": 0.001112220754948462,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    148,
+    149
+   ],
+   "params": {
+    "gate_error": 0.002514378999710132,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    149,
+    148
+   ],
+   "params": {
+    "gate_error": 0.002514378999710132,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    29,
+    30
+   ],
+   "params": {
+    "gate_error": 0.001961205134167643,
+    "gate_length": 80
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    30,
+    29
+   ],
+   "params": {
+    "gate_error": 0.001961205134167643,
+    "gate_length": 80
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    98,
+    111
+   ],
+   "params": {
+    "gate_error": 0.0021142708713228486,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    111,
+    98
+   ],
+   "params": {
+    "gate_error": 0.0021142708713228486,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    2,
+    3
+   ],
+   "params": {
+    "gate_error": 0.0013247537775402662,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    3,
+    2
+   ],
+   "params": {
+    "gate_error": 0.0013247537775402662,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    57,
+    67
+   ],
+   "params": {
+    "gate_error": 0.0018143106875773418,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    67,
+    57
+   ],
+   "params": {
+    "gate_error": 0.0018143106875773418,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    94,
+    95
+   ],
+   "params": {
+    "gate_error": 0.0013552658266348383,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    95,
+    94
+   ],
+   "params": {
+    "gate_error": 0.0013552658266348383,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    154,
+    155
+   ],
+   "params": {
+    "gate_error": 0.0012844299189548047,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    155,
+    154
+   ],
+   "params": {
+    "gate_error": 0.0012844299189548047,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    78,
+    89
+   ],
+   "params": {
+    "gate_error": 0.002895461336087396,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    89,
+    78
+   ],
+   "params": {
+    "gate_error": 0.002895461336087396,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    91,
+    92
+   ],
+   "params": {
+    "gate_error": 0.0015577530092728276,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    92,
+    91
+   ],
+   "params": {
+    "gate_error": 0.0015577530092728276,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    68,
+    69
+   ],
+   "params": {
+    "gate_error": 0.0013312373152226664,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    69,
+    68
+   ],
+   "params": {
+    "gate_error": 0.0013312373152226664,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    128,
+    129
+   ],
+   "params": {
+    "gate_error": 0.0020238085350967883,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    129,
+    128
+   ],
+   "params": {
+    "gate_error": 0.0020238085350967883,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    79,
+    93
+   ],
+   "params": {
+    "gate_error": 0.0011756693392902806,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    93,
+    79
+   ],
+   "params": {
+    "gate_error": 0.0011756693392902806,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    25,
+    37
+   ],
+   "params": {
+    "gate_error": 0.0015124047224474024,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    37,
+    25
+   ],
+   "params": {
+    "gate_error": 0.0015124047224474024,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    69,
+    70
+   ],
+   "params": {
+    "gate_error": 0.002913523517512173,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    70,
+    69
+   ],
+   "params": {
+    "gate_error": 0.002913523517512173,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    92,
+    93
+   ],
+   "params": {
+    "gate_error": 0.001111665781019816,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    93,
+    92
+   ],
+   "params": {
+    "gate_error": 0.001111665781019816,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    109,
+    118
+   ],
+   "params": {
+    "gate_error": 0.002287194656078767,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    118,
+    109
+   ],
+   "params": {
+    "gate_error": 0.002287194656078767,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    15,
+    19
+   ],
+   "params": {
+    "gate_error": 0.0017310394463362633,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    19,
+    15
+   ],
+   "params": {
+    "gate_error": 0.0017310394463362633,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    43,
+    44
+   ],
+   "params": {
+    "gate_error": 0.0017373640451988082,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    44,
+    43
+   ],
+   "params": {
+    "gate_error": 0.0017373640451988082,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    73,
+    79
+   ],
+   "params": {
+    "gate_error": 0.0012208536725801244,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    79,
+    73
+   ],
+   "params": {
+    "gate_error": 0.0012208536725801244,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    70,
+    71
+   ],
+   "params": {
+    "gate_error": 0.0020870778227057296,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    71,
+    70
+   ],
+   "params": {
+    "gate_error": 0.0020870778227057296,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    118,
+    129
+   ],
+   "params": {
+    "gate_error": 0.0015557526560659174,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "cz",
+   "qubits": [
+    129,
+    118
+   ],
+   "params": {
+    "gate_error": 0.0015557526560659174,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    72,
+    73
+   ],
+   "params": {
+    "gate_error": 0.0014866724901919925,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    73,
+    72
+   ],
+   "params": {
+    "gate_error": 0.0014866724901919925,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    67,
+    68
+   ],
+   "params": {
+    "gate_error": 0.0015318974560271648,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    68,
+    67
+   ],
+   "params": {
+    "gate_error": 0.0015318974560271648,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    40,
+    41
+   ],
+   "params": {
+    "gate_error": 0.0015071480451750163,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    41,
+    40
+   ],
+   "params": {
+    "gate_error": 0.0015071480451750163,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    91,
+    98
+   ],
+   "params": {
+    "gate_error": 0.0019338354153971005,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    98,
+    91
+   ],
+   "params": {
+    "gate_error": 0.0019338354153971005,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    55,
+    59
+   ],
+   "params": {
+    "gate_error": 0.0012739079473481352,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    59,
+    55
+   ],
+   "params": {
+    "gate_error": 0.0012739079473481352,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    73,
+    74
+   ],
+   "params": {
+    "gate_error": 0.0011520078599809025,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    74,
+    73
+   ],
+   "params": {
+    "gate_error": 0.0011520078599809025,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    133,
+    134
+   ],
+   "params": {
+    "gate_error": 0.0019180302700133878,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    134,
+    133
+   ],
+   "params": {
+    "gate_error": 0.0019180302700133878,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    59,
+    75
+   ],
+   "params": {
+    "gate_error": 0.0011928416066584457,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    75,
+    59
+   ],
+   "params": {
+    "gate_error": 0.0011928416066584457,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    9,
+    10
+   ],
+   "params": {
+    "gate_error": 0.0023699678557607684,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    10,
+    9
+   ],
+   "params": {
+    "gate_error": 0.0023699678557607684,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    74,
+    75
+   ],
+   "params": {
+    "gate_error": 0.003382646624391139,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    75,
+    74
+   ],
+   "params": {
+    "gate_error": 0.003382646624391139,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    39,
+    53
+   ],
+   "params": {
+    "gate_error": 0.0013585548192760755,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    53,
+    39
+   ],
+   "params": {
+    "gate_error": 0.0013585548192760755,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    47,
+    48
+   ],
+   "params": {
+    "gate_error": 0.002133642167382155,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    48,
+    47
+   ],
+   "params": {
+    "gate_error": 0.002133642167382155,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    47,
+    57
+   ],
+   "params": {
+    "gate_error": 0.0016838944561691493,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    57,
+    47
+   ],
+   "params": {
+    "gate_error": 0.0016838944561691493,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    48,
+    49
+   ],
+   "params": {
+    "gate_error": 0.0019200542075141491,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    49,
+    48
+   ],
+   "params": {
+    "gate_error": 0.0019200542075141491,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    71,
+    72
+   ],
+   "params": {
+    "gate_error": 0.0019431577536845879,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    72,
+    71
+   ],
+   "params": {
+    "gate_error": 0.0019431577536845879,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    49,
+    50
+   ],
+   "params": {
+    "gate_error": 0.0016906306588963527,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    50,
+    49
+   ],
+   "params": {
+    "gate_error": 0.0016906306588963527,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    109,
+    110
+   ],
+   "params": {
+    "gate_error": 0.001755232540947671,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    110,
+    109
+   ],
+   "params": {
+    "gate_error": 0.001755232540947671,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    110,
+    111
+   ],
+   "params": {
+    "gate_error": 0.014480782182919372,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    111,
+    110
+   ],
+   "params": {
+    "gate_error": 0.014480782182919372,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    50,
+    51
+   ],
+   "params": {
+    "gate_error": 0.0016118326832020857,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    51,
+    50
+   ],
+   "params": {
+    "gate_error": 0.0016118326832020857,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    46,
+    47
+   ],
+   "params": {
+    "gate_error": 0.0016193211480984293,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    47,
+    46
+   ],
+   "params": {
+    "gate_error": 0.0016193211480984293,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    105,
+    117
+   ],
+   "params": {
+    "gate_error": 0.021367911244810467,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    117,
+    105
+   ],
+   "params": {
+    "gate_error": 0.021367911244810467,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    20,
+    21
+   ],
+   "params": {
+    "gate_error": 0.0017537472647703722,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    21,
+    20
+   ],
+   "params": {
+    "gate_error": 0.0017537472647703722,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    69,
+    78
+   ],
+   "params": {
+    "gate_error": 0.002171855639633846,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    78,
+    69
+   ],
+   "params": {
+    "gate_error": 0.002171855639633846,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    89,
+    90
+   ],
+   "params": {
+    "gate_error": 0.0015110280065087356,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    90,
+    89
+   ],
+   "params": {
+    "gate_error": 0.0015110280065087356,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    90,
+    91
+   ],
+   "params": {
+    "gate_error": 0.0017478528805942029,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    91,
+    90
+   ],
+   "params": {
+    "gate_error": 0.0017478528805942029,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    136,
+    143
+   ],
+   "params": {
+    "gate_error": 0.0022782090768752317,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    143,
+    136
+   ],
+   "params": {
+    "gate_error": 0.0022782090768752317,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    58,
+    71
+   ],
+   "params": {
+    "gate_error": 0.0020659322030596172,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    71,
+    58
+   ],
+   "params": {
+    "gate_error": 0.0020659322030596172,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    64,
+    65
+   ],
+   "params": {
+    "gate_error": 0.0019660687881180583,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    65,
+    64
+   ],
+   "params": {
+    "gate_error": 0.0019660687881180583,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    5,
+    6
+   ],
+   "params": {
+    "gate_error": 0.002065478802884546,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    6,
+    5
+   ],
+   "params": {
+    "gate_error": 0.002065478802884546,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    51,
+    58
+   ],
+   "params": {
+    "gate_error": 0.0017330362915615183,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    58,
+    51
+   ],
+   "params": {
+    "gate_error": 0.0017330362915615183,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    60,
+    61
+   ],
+   "params": {
+    "gate_error": 0.001884825460316819,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    61,
+    60
+   ],
+   "params": {
+    "gate_error": 0.001884825460316819,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    93,
+    94
+   ],
+   "params": {
+    "gate_error": 0.0011531595104560532,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    94,
+    93
+   ],
+   "params": {
+    "gate_error": 0.0011531595104560532,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    148,
+    149
+   ],
+   "params": {
+    "gate_error": 0.0035387847971078135,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    149,
+    148
+   ],
+   "params": {
+    "gate_error": 0.0035387847971078135,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    29,
+    30
+   ],
+   "params": {
+    "gate_error": 0.0014081221243717468,
+    "gate_length": 80
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    30,
+    29
+   ],
+   "params": {
+    "gate_error": 0.0014081221243717468,
+    "gate_length": 80
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    98,
+    111
+   ],
+   "params": {
+    "gate_error": 0.001671852883272762,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    111,
+    98
+   ],
+   "params": {
+    "gate_error": 0.001671852883272762,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    2,
+    3
+   ],
+   "params": {
+    "gate_error": 0.0013392708917928098,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    3,
+    2
+   ],
+   "params": {
+    "gate_error": 0.0013392708917928098,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    57,
+    67
+   ],
+   "params": {
+    "gate_error": 0.0018491181967063286,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    67,
+    57
+   ],
+   "params": {
+    "gate_error": 0.0018491181967063286,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    94,
+    95
+   ],
+   "params": {
+    "gate_error": 0.0013112450913081442,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    95,
+    94
+   ],
+   "params": {
+    "gate_error": 0.0013112450913081442,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    154,
+    155
+   ],
+   "params": {
+    "gate_error": 0.001487937473619333,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    155,
+    154
+   ],
+   "params": {
+    "gate_error": 0.001487937473619333,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    78,
+    89
+   ],
+   "params": {
+    "gate_error": 0.0021428978977144075,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    89,
+    78
+   ],
+   "params": {
+    "gate_error": 0.0021428978977144075,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    91,
+    92
+   ],
+   "params": {
+    "gate_error": 0.001517998366083767,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    92,
+    91
+   ],
+   "params": {
+    "gate_error": 0.001517998366083767,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    68,
+    69
+   ],
+   "params": {
+    "gate_error": 0.001491887773122591,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    69,
+    68
+   ],
+   "params": {
+    "gate_error": 0.001491887773122591,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    128,
+    129
+   ],
+   "params": {
+    "gate_error": 0.0012223446125626813,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    129,
+    128
+   ],
+   "params": {
+    "gate_error": 0.0012223446125626813,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    79,
+    93
+   ],
+   "params": {
+    "gate_error": 0.0012395949945735174,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    93,
+    79
+   ],
+   "params": {
+    "gate_error": 0.0012395949945735174,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    25,
+    37
+   ],
+   "params": {
+    "gate_error": 0.0014262318581652333,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    37,
+    25
+   ],
+   "params": {
+    "gate_error": 0.0014262318581652333,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    69,
+    70
+   ],
+   "params": {
+    "gate_error": 0.0019744927210961494,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    70,
+    69
+   ],
+   "params": {
+    "gate_error": 0.0019744927210961494,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    92,
+    93
+   ],
+   "params": {
+    "gate_error": 0.0011080503089716531,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    93,
+    92
+   ],
+   "params": {
+    "gate_error": 0.0011080503089716531,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    109,
+    118
+   ],
+   "params": {
+    "gate_error": 0.002226790047810151,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    118,
+    109
+   ],
+   "params": {
+    "gate_error": 0.002226790047810151,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    15,
+    19
+   ],
+   "params": {
+    "gate_error": 0.0018048239292832446,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    19,
+    15
+   ],
+   "params": {
+    "gate_error": 0.0018048239292832446,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    43,
+    44
+   ],
+   "params": {
+    "gate_error": 0.002061481227724482,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    44,
+    43
+   ],
+   "params": {
+    "gate_error": 0.002061481227724482,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    73,
+    79
+   ],
+   "params": {
+    "gate_error": 0.0013896590319236735,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    79,
+    73
+   ],
+   "params": {
+    "gate_error": 0.0013896590319236735,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    70,
+    71
+   ],
+   "params": {
+    "gate_error": 0.0021180000773790564,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    71,
+    70
+   ],
+   "params": {
+    "gate_error": 0.0021180000773790564,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    118,
+    129
+   ],
+   "params": {
+    "gate_error": 0.0013214496412103094,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "rzz",
+   "qubits": [
+    129,
+    118
+   ],
+   "params": {
+    "gate_error": 0.0013214496412103094,
+    "gate_length": 68
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    2
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    3
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    5
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    6
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    9
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    10
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    15
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    19
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    20
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    21
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    25
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    29
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    30
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    37
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    39
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    40
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    41
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    43
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    44
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    46
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    47
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    48
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    49
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    50
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    51
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    53
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    55
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    57
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    58
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    59
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    60
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    61
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    64
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    65
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    67
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    68
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    69
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    70
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    71
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    72
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    73
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    74
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    75
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    78
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    79
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    89
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    90
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    91
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    92
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    93
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    94
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    95
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    98
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    105
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    109
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    110
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    111
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    117
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    118
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    128
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    129
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    133
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    134
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    136
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    143
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    148
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    149
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    154
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset",
+   "qubits": [
+    155
+   ],
+   "params": {
+    "gate_length": 2212
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    2
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    3
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    5
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    6
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    9
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    10
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    15
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    19
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    20
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    21
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    25
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    29
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    30
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    37
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    39
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    40
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    41
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    43
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    44
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    46
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    47
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    48
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    49
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    50
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    51
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    53
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    55
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    57
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    58
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    59
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    60
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    61
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    64
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    65
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    67
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    68
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    69
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    70
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    71
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    72
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    73
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    74
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    75
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    78
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    79
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    89
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    90
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    91
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    92
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    93
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    94
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    95
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    98
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    105
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    109
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    110
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    111
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    117
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    118
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    128
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    129
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    133
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    134
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    136
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    143
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    148
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    149
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    154
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "reset_2",
+   "qubits": [
+    155
+   ],
+   "params": {
+    "gate_length": 1412
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    2
+   ],
+   "params": {
+    "gate_error": 0.00927734375,
+    "gate_length": 2180,
+    "threshold": 4560430.093994193
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    3
+   ],
+   "params": {
+    "gate_error": 0.005126953125,
+    "gate_length": 2180,
+    "threshold": -17902259.190404207
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    5
+   ],
+   "params": {
+    "gate_error": 0.0037841796875,
+    "gate_length": 2180,
+    "threshold": -25677669.33653052
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    6
+   ],
+   "params": {
+    "gate_error": 0.0084228515625,
+    "gate_length": 2180,
+    "threshold": 2808478.8818740696
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    9
+   ],
+   "params": {
+    "gate_error": 0.00341796875,
+    "gate_length": 2180,
+    "threshold": -59079530.40518314
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    10
+   ],
+   "params": {
+    "gate_error": 0.003173828125,
+    "gate_length": 2180,
+    "threshold": 13513198.932322085
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    15
+   ],
+   "params": {
+    "gate_error": 0.011474609375,
+    "gate_length": 2180,
+    "threshold": -7054324.224059269
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    19
+   ],
+   "params": {
+    "gate_error": 0.0101318359375,
+    "gate_length": 2180,
+    "threshold": 1519142.0080282316
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    20
+   ],
+   "params": {
+    "gate_error": 0.00390625,
+    "gate_length": 2180,
+    "threshold": -12224871.593308315
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    21
+   ],
+   "params": {
+    "gate_error": 0.0045166015625,
+    "gate_length": 2180,
+    "threshold": -3540124.6744648665
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    25
+   ],
+   "params": {
+    "gate_error": 0.0032958984375,
+    "gate_length": 2180,
+    "threshold": -5392081.388665259
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    29
+   ],
+   "params": {
+    "gate_error": 0.00634765625,
+    "gate_length": 2180,
+    "threshold": -15280156.943413258
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    30
+   ],
+   "params": {
+    "gate_error": 0.0123291015625,
+    "gate_length": 2180,
+    "threshold": 18516763.253402203
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    37
+   ],
+   "params": {
+    "gate_error": 0.004150390625,
+    "gate_length": 2180,
+    "threshold": -6282884.527809218
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    39
+   ],
+   "params": {
+    "gate_error": 0.0103759765625,
+    "gate_length": 2180,
+    "threshold": 1001768.0753111094
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    40
+   ],
+   "params": {
+    "gate_error": 0.0032958984375,
+    "gate_length": 2180,
+    "threshold": 32354798.900002405
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    41
+   ],
+   "params": {
+    "gate_error": 0.00537109375,
+    "gate_length": 2180,
+    "threshold": -7124231.7692706585
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    43
+   ],
+   "params": {
+    "gate_error": 0.0040283203125,
+    "gate_length": 2180,
+    "threshold": -12661116.64618738
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    44
+   ],
+   "params": {
+    "gate_error": 0.0037841796875,
+    "gate_length": 2180,
+    "threshold": 32018053.069486707
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    46
+   ],
+   "params": {
+    "gate_error": 0.005126953125,
+    "gate_length": 2180,
+    "threshold": 3939682.658199802
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    47
+   ],
+   "params": {
+    "gate_error": 0.0037841796875,
+    "gate_length": 2180,
+    "threshold": 100803994.67149633
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    48
+   ],
+   "params": {
+    "gate_error": 0.0048828125,
+    "gate_length": 2180,
+    "threshold": -13224558.07281822
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    49
+   ],
+   "params": {
+    "gate_error": 0.007568359375,
+    "gate_length": 2180,
+    "threshold": -12232436.526111707
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    50
+   ],
+   "params": {
+    "gate_error": 0.00341796875,
+    "gate_length": 2180,
+    "threshold": -8978164.65710631
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    51
+   ],
+   "params": {
+    "gate_error": 0.0152587890625,
+    "gate_length": 2180,
+    "threshold": 3033129.0004978925
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    53
+   ],
+   "params": {
+    "gate_error": 0.0078125,
+    "gate_length": 2180,
+    "threshold": -3688115.5894360393
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    55
+   ],
+   "params": {
+    "gate_error": 0.009033203125,
+    "gate_length": 2180,
+    "threshold": 32270127.51826386
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    57
+   ],
+   "params": {
+    "gate_error": 0.0047607421875,
+    "gate_length": 2180,
+    "threshold": -5932308.763757944
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    58
+   ],
+   "params": {
+    "gate_error": 0.0108642578125,
+    "gate_length": 2180,
+    "threshold": -5062409.635917306
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    59
+   ],
+   "params": {
+    "gate_error": 0.0050048828125,
+    "gate_length": 2180,
+    "threshold": 797790.014998205
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    60
+   ],
+   "params": {
+    "gate_error": 0.0037841796875,
+    "gate_length": 2180,
+    "threshold": -33632170.68678297
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    61
+   ],
+   "params": {
+    "gate_error": 0.009521484375,
+    "gate_length": 2180,
+    "threshold": -5474533.659989417
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    64
+   ],
+   "params": {
+    "gate_error": 0.0032958984375,
+    "gate_length": 2180,
+    "threshold": -1819051.3336828947
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    65
+   ],
+   "params": {
+    "gate_error": 0.008544921875,
+    "gate_length": 2180,
+    "threshold": -55661387.603942335
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    67
+   ],
+   "params": {
+    "gate_error": 0.009765625,
+    "gate_length": 2180,
+    "threshold": -6708667.026772618
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    68
+   ],
+   "params": {
+    "gate_error": 0.01123046875,
+    "gate_length": 2180,
+    "threshold": 2680205.4580966905
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    69
+   ],
+   "params": {
+    "gate_error": 0.0172119140625,
+    "gate_length": 2180,
+    "threshold": -16961136.889390796
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    70
+   ],
+   "params": {
+    "gate_error": 0.0142822265625,
+    "gate_length": 2180,
+    "threshold": -516018.55883163214
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    71
+   ],
+   "params": {
+    "gate_error": 0.0054931640625,
+    "gate_length": 2180,
+    "threshold": -19592165.310081676
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    72
+   ],
+   "params": {
+    "gate_error": 0.0447998046875,
+    "gate_length": 2180,
+    "threshold": 15695786.069648251
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    73
+   ],
+   "params": {
+    "gate_error": 0.016357421875,
+    "gate_length": 2180,
+    "threshold": 15373902.625216812
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    74
+   ],
+   "params": {
+    "gate_error": 0.009521484375,
+    "gate_length": 2180,
+    "threshold": -8384296.325378381
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    75
+   ],
+   "params": {
+    "gate_error": 0.0123291015625,
+    "gate_length": 2180,
+    "threshold": -5854942.023111716
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    78
+   ],
+   "params": {
+    "gate_error": 0.0345458984375,
+    "gate_length": 2180,
+    "threshold": -2913341.5893988013
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    79
+   ],
+   "params": {
+    "gate_error": 0.0074462890625,
+    "gate_length": 2180,
+    "threshold": -7950077.63232293
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    89
+   ],
+   "params": {
+    "gate_error": 0.005615234375,
+    "gate_length": 2180,
+    "threshold": -45634430.81721981
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    90
+   ],
+   "params": {
+    "gate_error": 0.0059814453125,
+    "gate_length": 2180,
+    "threshold": 8377542.047211021
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    91
+   ],
+   "params": {
+    "gate_error": 0.00830078125,
+    "gate_length": 2180,
+    "threshold": -9254815.786754757
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    92
+   ],
+   "params": {
+    "gate_error": 0.0242919921875,
+    "gate_length": 2180,
+    "threshold": -4968762.1060054
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    93
+   ],
+   "params": {
+    "gate_error": 0.00341796875,
+    "gate_length": 2180,
+    "threshold": -56909923.55150992
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    94
+   ],
+   "params": {
+    "gate_error": 0.0167236328125,
+    "gate_length": 2180,
+    "threshold": -17625837.24506685
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    95
+   ],
+   "params": {
+    "gate_error": 0.004150390625,
+    "gate_length": 2180,
+    "threshold": -48886460.85338819
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    98
+   ],
+   "params": {
+    "gate_error": 0.008056640625,
+    "gate_length": 2180,
+    "threshold": -3731102.191982776
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    105
+   ],
+   "params": {
+    "gate_error": 0.0067138671875,
+    "gate_length": 2180,
+    "threshold": -30565078.640774548
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    109
+   ],
+   "params": {
+    "gate_error": 0.0045166015625,
+    "gate_length": 2180,
+    "threshold": -17255509.463837236
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    110
+   ],
+   "params": {
+    "gate_error": 0.0035400390625,
+    "gate_length": 2180,
+    "threshold": -1303123.1440812796
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    111
+   ],
+   "params": {
+    "gate_error": 0.00634765625,
+    "gate_length": 2180,
+    "threshold": 25648899.708828837
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    117
+   ],
+   "params": {
+    "gate_error": 0.0057373046875,
+    "gate_length": 2180,
+    "threshold": -28414584.323207423
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    118
+   ],
+   "params": {
+    "gate_error": 0.0042724609375,
+    "gate_length": 2180,
+    "threshold": 2213576.7872254103
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    128
+   ],
+   "params": {
+    "gate_error": 0.004638671875,
+    "gate_length": 2180,
+    "threshold": -10916457.903159767
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    129
+   ],
+   "params": {
+    "gate_error": 0.00341796875,
+    "gate_length": 2180,
+    "threshold": -70924718.52565345
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    133
+   ],
+   "params": {
+    "gate_error": 0.0067138671875,
+    "gate_length": 2180,
+    "threshold": 20471009.109205008
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    134
+   ],
+   "params": {
+    "gate_error": 0.007080078125,
+    "gate_length": 2180,
+    "threshold": -23963155.129754364
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    136
+   ],
+   "params": {
+    "gate_error": 0.0057373046875,
+    "gate_length": 2180,
+    "threshold": 4355172.288262457
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    143
+   ],
+   "params": {
+    "gate_error": 0.01025390625,
+    "gate_length": 2180,
+    "threshold": -1796325.3586508334
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    148
+   ],
+   "params": {
+    "gate_error": 0.0032958984375,
+    "gate_length": 2180,
+    "threshold": -16782128.410598382
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    149
+   ],
+   "params": {
+    "gate_error": 0.003173828125,
+    "gate_length": 2180,
+    "threshold": -11236092.676861256
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    154
+   ],
+   "params": {
+    "gate_error": 0.00341796875,
+    "gate_length": 2180,
+    "threshold": -5721579.317381382
+   }
+  },
+  {
+   "gate": "measure",
+   "qubits": [
+    155
+   ],
+   "params": {
+    "gate_error": 0.0107421875,
+    "gate_length": 2180,
+    "threshold": -12403736.978890091
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    2
+   ],
+   "params": {
+    "gate_error": 0.01318359375,
+    "gate_length": 1380,
+    "threshold": 6989387.6709363405
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    3
+   ],
+   "params": {
+    "gate_error": 0.005126953125,
+    "gate_length": 1380,
+    "threshold": -52800888.584694505
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    5
+   ],
+   "params": {
+    "gate_error": 0.021728515625,
+    "gate_length": 1380,
+    "threshold": -5966739.786715314
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    6
+   ],
+   "params": {
+    "gate_error": 0.009765625,
+    "gate_length": 1380,
+    "threshold": -269006.11545946077
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    9
+   ],
+   "params": {
+    "gate_error": 0.0556640625,
+    "gate_length": 1380,
+    "threshold": 2311099.7960406393
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    10
+   ],
+   "params": {
+    "gate_error": 0.002197265625,
+    "gate_length": 1380,
+    "threshold": -3232323.5333533585
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    15
+   ],
+   "params": {
+    "gate_error": 0.00390625,
+    "gate_length": 1380,
+    "threshold": 589460.0307671726
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    19
+   ],
+   "params": {
+    "gate_error": 0.011962890625,
+    "gate_length": 1380,
+    "threshold": -1351371.9445027001
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    20
+   ],
+   "params": {
+    "gate_error": 0.004638671875,
+    "gate_length": 1380,
+    "threshold": -15643924.501905516
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    21
+   ],
+   "params": {
+    "gate_error": 0.00341796875,
+    "gate_length": 1380,
+    "threshold": 17804676.059213415
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    25
+   ],
+   "params": {
+    "gate_error": 0.008544921875,
+    "gate_length": 1380,
+    "threshold": 1654062.5189423412
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    29
+   ],
+   "params": {
+    "gate_error": 0.00634765625,
+    "gate_length": 1380,
+    "threshold": 16698635.205760956
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    30
+   ],
+   "params": {
+    "gate_error": 0.004150390625,
+    "gate_length": 1380,
+    "threshold": 2595549.099301502
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    37
+   ],
+   "params": {
+    "gate_error": 0.005859375,
+    "gate_length": 1380,
+    "threshold": -1591018.9289249256
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    39
+   ],
+   "params": {
+    "gate_error": 0.041748046875,
+    "gate_length": 1380,
+    "threshold": 1359610.9766800776
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    40
+   ],
+   "params": {
+    "gate_error": 0.093994140625,
+    "gate_length": 1380,
+    "threshold": 10630776.131753352
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    41
+   ],
+   "params": {
+    "gate_error": 0.0068359375,
+    "gate_length": 1380,
+    "threshold": -1345496.021262668
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    43
+   ],
+   "params": {
+    "gate_error": 0.005615234375,
+    "gate_length": 1380,
+    "threshold": -1022005.41751232
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    44
+   ],
+   "params": {
+    "gate_error": 0.005126953125,
+    "gate_length": 1380,
+    "threshold": -3718785.1746961027
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    46
+   ],
+   "params": {
+    "gate_error": 0.0068359375,
+    "gate_length": 1380,
+    "threshold": -322095.40718818456
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    47
+   ],
+   "params": {
+    "gate_error": 0.001708984375,
+    "gate_length": 1380,
+    "threshold": 30687776.599091887
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    48
+   ],
+   "params": {
+    "gate_error": 0.007080078125,
+    "gate_length": 1380,
+    "threshold": -5769688.544203006
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    49
+   ],
+   "params": {
+    "gate_error": 0.0068359375,
+    "gate_length": 1380,
+    "threshold": -8590713.20396977
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    50
+   ],
+   "params": {
+    "gate_error": 0.010009765625,
+    "gate_length": 1380,
+    "threshold": -1790774.087770369
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    51
+   ],
+   "params": {
+    "gate_error": 0.01025390625,
+    "gate_length": 1380,
+    "threshold": -943967.3668924868
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    53
+   ],
+   "params": {
+    "gate_error": 0.007568359375,
+    "gate_length": 1380,
+    "threshold": -16638458.136468872
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    55
+   ],
+   "params": {
+    "gate_error": 0.005615234375,
+    "gate_length": 1380,
+    "threshold": 23978251.202691093
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    57
+   ],
+   "params": {
+    "gate_error": 0.00732421875,
+    "gate_length": 1380,
+    "threshold": -9833632.263091713
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    58
+   ],
+   "params": {
+    "gate_error": 0.008056640625,
+    "gate_length": 1380,
+    "threshold": -998954.4674162157
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    59
+   ],
+   "params": {
+    "gate_error": 0.003173828125,
+    "gate_length": 1380,
+    "threshold": -688000.9713417403
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    60
+   ],
+   "params": {
+    "gate_error": 0.0029296875,
+    "gate_length": 1380,
+    "threshold": -1457830.4824654683
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    61
+   ],
+   "params": {
+    "gate_error": 0.00439453125,
+    "gate_length": 1380,
+    "threshold": 1560681.6113231182
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    64
+   ],
+   "params": {
+    "gate_error": 0.005859375,
+    "gate_length": 1380,
+    "threshold": 2794759.1441053003
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    65
+   ],
+   "params": {
+    "gate_error": 0.0068359375,
+    "gate_length": 1380,
+    "threshold": -33283264.30589789
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    67
+   ],
+   "params": {
+    "gate_error": 0.00390625,
+    "gate_length": 1380,
+    "threshold": -32778338.07338378
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    68
+   ],
+   "params": {
+    "gate_error": 0.006591796875,
+    "gate_length": 1380,
+    "threshold": -3732388.44373513
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    69
+   ],
+   "params": {
+    "gate_error": 0.005859375,
+    "gate_length": 1380,
+    "threshold": -9775437.465532534
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    70
+   ],
+   "params": {
+    "gate_error": 0.039306640625,
+    "gate_length": 1380,
+    "threshold": -6618190.484929929
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    71
+   ],
+   "params": {
+    "gate_error": 0.007568359375,
+    "gate_length": 1380,
+    "threshold": -107273.03643343598
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    72
+   ],
+   "params": {
+    "gate_error": 0.03466796875,
+    "gate_length": 1380,
+    "threshold": 21723825.544711713
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    73
+   ],
+   "params": {
+    "gate_error": 0.009765625,
+    "gate_length": 1380,
+    "threshold": 5189555.942886487
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    74
+   ],
+   "params": {
+    "gate_error": 0.00830078125,
+    "gate_length": 1380,
+    "threshold": 27228.95469108969
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    75
+   ],
+   "params": {
+    "gate_error": 0.051025390625,
+    "gate_length": 1380,
+    "threshold": 6683993.331824623
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    78
+   ],
+   "params": {
+    "gate_error": 0.0439453125,
+    "gate_length": 1380,
+    "threshold": 128507.39469389245
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    79
+   ],
+   "params": {
+    "gate_error": 0.00634765625,
+    "gate_length": 1380,
+    "threshold": -8354346.165444642
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    89
+   ],
+   "params": {
+    "gate_error": 0.007568359375,
+    "gate_length": 1380,
+    "threshold": -17907338.73193033
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    90
+   ],
+   "params": {
+    "gate_error": 0.003662109375,
+    "gate_length": 1380,
+    "threshold": 1351952.6251309216
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    91
+   ],
+   "params": {
+    "gate_error": 0.001708984375,
+    "gate_length": 1380,
+    "threshold": -1387020.345166579
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    92
+   ],
+   "params": {
+    "gate_error": 0.080810546875,
+    "gate_length": 1380,
+    "threshold": -4465023.292665869
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    93
+   ],
+   "params": {
+    "gate_error": 0.0283203125,
+    "gate_length": 1380,
+    "threshold": -12334638.62908709
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    94
+   ],
+   "params": {
+    "gate_error": 0.0126953125,
+    "gate_length": 1380,
+    "threshold": -6928784.98835735
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    95
+   ],
+   "params": {
+    "gate_error": 0.006591796875,
+    "gate_length": 1380,
+    "threshold": -14221334.51781921
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    98
+   ],
+   "params": {
+    "gate_error": 0.01318359375,
+    "gate_length": 1380,
+    "threshold": 119100.77364124358
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    105
+   ],
+   "params": {
+    "gate_error": 0.0078125,
+    "gate_length": 1380,
+    "threshold": -1207794.194382608
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    109
+   ],
+   "params": {
+    "gate_error": 0.002685546875,
+    "gate_length": 1380,
+    "threshold": -17800932.54542142
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    110
+   ],
+   "params": {
+    "gate_error": 0.0048828125,
+    "gate_length": 1380,
+    "threshold": -469129.17422702163
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    111
+   ],
+   "params": {
+    "gate_error": 0.0185546875,
+    "gate_length": 1380,
+    "threshold": 3566031.2007795796
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    117
+   ],
+   "params": {
+    "gate_error": 0.003173828125,
+    "gate_length": 1380,
+    "threshold": 1835408.3757669628
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    118
+   ],
+   "params": {
+    "gate_error": 0.001953125,
+    "gate_length": 1380,
+    "threshold": -13832618.7704871
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    128
+   ],
+   "params": {
+    "gate_error": 0.00732421875,
+    "gate_length": 1380,
+    "threshold": -8776705.366597794
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    129
+   ],
+   "params": {
+    "gate_error": 0.09619140625,
+    "gate_length": 1380,
+    "threshold": -25014381.621844247
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    133
+   ],
+   "params": {
+    "gate_error": 0.0205078125,
+    "gate_length": 1380,
+    "threshold": 1782856.2744690701
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    134
+   ],
+   "params": {
+    "gate_error": 0.021484375,
+    "gate_length": 1380,
+    "threshold": -9643638.364224225
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    136
+   ],
+   "params": {
+    "gate_error": 0.00439453125,
+    "gate_length": 1380,
+    "threshold": -2818305.908897899
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    143
+   ],
+   "params": {
+    "gate_error": 0.014404296875,
+    "gate_length": 1380,
+    "threshold": -7325066.772141941
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    148
+   ],
+   "params": {
+    "gate_error": 0.003173828125,
+    "gate_length": 1380,
+    "threshold": -9575834.578043245
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    149
+   ],
+   "params": {
+    "gate_error": 0.00341796875,
+    "gate_length": 1380,
+    "threshold": -3312016.5118426457
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    154
+   ],
+   "params": {
+    "gate_error": 0.01708984375,
+    "gate_length": 1380,
+    "threshold": 236592.9668682702
+   }
+  },
+  {
+   "gate": "measure_2",
+   "qubits": [
+    155
+   ],
+   "params": {
+    "gate_error": 0.01171875,
+    "gate_length": 1380,
+    "threshold": 260234.61146306247
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    2
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": 4560430.093994193
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    3
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": -17902259.190404207
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    5
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": -25677669.33653052
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    6
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": 2808478.8818740696
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    9
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": -59079530.40518314
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    10
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": 13513198.932322085
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    15
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": -7054324.224059269
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    19
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": 1519142.0080282316
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    20
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": -12224871.593308315
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    21
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": -3540124.6744648665
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    25
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": -5392081.388665259
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    29
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": -15280156.943413258
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    30
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": 18516763.253402203
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    37
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": -6282884.527809218
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    39
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": 1001768.0753111094
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    40
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": 32354798.900002405
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    41
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": -7124231.7692706585
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    43
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": -12661116.64618738
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    44
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": 32018053.069486707
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    46
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": 3939682.658199802
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    47
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": 100803994.67149633
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    48
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": -13224558.07281822
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    49
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": -12232436.526111707
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    50
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": -8978164.65710631
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    51
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": 3033129.0004978925
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    53
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": -3688115.5894360393
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    55
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": 32270127.51826386
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    57
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": -5932308.763757944
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    58
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": -5062409.635917306
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    59
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": 797790.014998205
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    60
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": -33632170.68678297
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    61
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": -5474533.659989417
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    64
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": -1819051.3336828947
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    65
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": -55661387.603942335
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    67
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": -6708667.026772618
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    68
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": 2680205.4580966905
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    69
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": -16961136.889390796
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    70
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": -516018.55883163214
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    71
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": -19592165.310081676
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    72
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": 15695786.069648251
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    73
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": 15373902.625216812
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    74
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": -8384296.325378381
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    75
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": -5854942.023111716
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    78
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": -2913341.5893988013
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    79
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": -7950077.63232293
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    89
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": -45634430.81721981
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    90
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": 8377542.047211021
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    91
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": -9254815.786754757
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    92
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": -4968762.1060054
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    93
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": -56909923.55150992
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    94
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": -17625837.24506685
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    95
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": -48886460.85338819
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    98
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": -3731102.191982776
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    105
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": -30565078.640774548
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    109
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": -17255509.463837236
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    110
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": -1303123.1440812796
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    111
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": 25648899.708828837
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    117
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": -28414584.323207423
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    118
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": 2213576.7872254103
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    128
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": -10916457.903159767
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    129
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": -70924718.52565345
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    133
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": 20471009.109205008
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    134
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": -23963155.129754364
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    136
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": 4355172.288262457
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    143
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": -1796325.3586508334
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    148
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": -16782128.410598382
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    149
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": -11236092.676861256
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    154
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": -5721579.317381382
+   }
+  },
+  {
+   "gate": "measure_reset",
+   "qubits": [
+    155
+   ],
+   "params": {
+    "gate_length": 2212,
+    "threshold": -12403736.978890091
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    2
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": 6989387.6709363405
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    3
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": -52800888.584694505
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    5
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": -5966739.786715314
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    6
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": -269006.11545946077
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    9
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": 2311099.7960406393
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    10
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": -3232323.5333533585
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    15
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": 589460.0307671726
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    19
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": -1351371.9445027001
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    20
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": -15643924.501905516
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    21
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": 17804676.059213415
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    25
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": 1654062.5189423412
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    29
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": 16698635.205760956
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    30
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": 2595549.099301502
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    37
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": -1591018.9289249256
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    39
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": 1359610.9766800776
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    40
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": 10630776.131753352
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    41
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": -1345496.021262668
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    43
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": -1022005.41751232
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    44
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": -3718785.1746961027
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    46
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": -322095.40718818456
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    47
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": 30687776.599091887
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    48
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": -5769688.544203006
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    49
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": -8590713.20396977
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    50
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": -1790774.087770369
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    51
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": -943967.3668924868
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    53
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": -16638458.136468872
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    55
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": 23978251.202691093
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    57
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": -9833632.263091713
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    58
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": -998954.4674162157
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    59
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": -688000.9713417403
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    60
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": -1457830.4824654683
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    61
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": 1560681.6113231182
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    64
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": 2794759.1441053003
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    65
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": -33283264.30589789
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    67
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": -32778338.07338378
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    68
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": -3732388.44373513
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    69
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": -9775437.465532534
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    70
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": -6618190.484929929
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    71
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": -107273.03643343598
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    72
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": 21723825.544711713
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    73
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": 5189555.942886487
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    74
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": 27228.95469108969
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    75
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": 6683993.331824623
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    78
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": 128507.39469389245
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    79
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": -8354346.165444642
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    89
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": -17907338.73193033
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    90
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": 1351952.6251309216
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    91
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": -1387020.345166579
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    92
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": -4465023.292665869
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    93
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": -12334638.62908709
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    94
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": -6928784.98835735
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    95
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": -14221334.51781921
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    98
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": 119100.77364124358
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    105
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": -1207794.194382608
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    109
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": -17800932.54542142
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    110
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": -469129.17422702163
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    111
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": 3566031.2007795796
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    117
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": 1835408.3757669628
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    118
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": -13832618.7704871
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    128
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": -8776705.366597794
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    129
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": -25014381.621844247
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    133
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": 1782856.2744690701
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    134
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": -9643638.364224225
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    136
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": -2818305.908897899
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    143
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": -7325066.772141941
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    148
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": -9575834.578043245
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    149
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": -3312016.5118426457
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    154
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": 236592.9668682702
+   }
+  },
+  {
+   "gate": "measure_reset_2",
+   "qubits": [
+    155
+   ],
+   "params": {
+    "gate_length": 1412,
+    "threshold": 260234.61146306247
+   }
+  }
+ ]
+}

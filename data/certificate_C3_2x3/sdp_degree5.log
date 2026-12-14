@@ -1,0 +1,75 @@
+NV 25 build 2.0s
+rows 8285, blocks 80, max block 255, total 8775, sum K^2 1928157
+Problem
+  Name                   : sos             
+  Objective sense        : minimize        
+  Type                   : CONIC (conic optimization problem)
+  Constraints            : 8285            
+  Affine conic cons.     : 0               
+  Disjunctive cons.      : 0               
+  Cones                  : 0               
+  Scalar variables       : 2               
+  Matrix variables       : 80 (scalarized: 968466)
+  Integer variables      : 0               
+
+Optimizer started.
+Presolve started.
+Linear dependency checker started.
+Linear dependency checker terminated.
+Eliminator started.
+Freed constraints in eliminator : 0
+Eliminator terminated.
+Eliminator - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - primal attempts        : 1                 successes              : 1               
+Lin. dep.  - dual attempts          : 0                 successes              : 0               
+Lin. dep.  - primal deps.           : 0                 dual deps.             : 0               
+Presolve terminated. Time: 0.01    
+Optimizer  - threads                : 20              
+Optimizer  - solved problem         : the primal      
+Optimizer  - Constraints            : 8285            
+Optimizer  - Cones                  : 1               
+Optimizer  - Scalar variables       : 2                 conic                  : 2               
+Optimizer  - Semi-definite variables: 80                scalarized             : 968466          
+Factor     - setup time             : 18.25           
+Factor     - dense det. time        : 3.91              GP order time          : 0.03            
+Factor     - nonzeros before factor : 3.43e+07          after factor           : 3.43e+07        
+Factor     - dense dim.             : 0                 flops                  : 2.35e+11        
+ITE PFEAS    DFEAS    GFEAS    PRSTATUS   POBJ              DOBJ              MU       TIME  
+0   4.8e+01  1.0e+00  1.0e+00  0.00e+00   0.000000000e+00   0.000000000e+00   1.0e+00  19.18 
+1   1.8e+01  3.8e-01  5.8e-01  -9.90e-01  5.647574230e+00   7.108692962e+00   3.8e-01  32.73 
+2   2.3e+00  4.8e-02  1.7e-03  -1.97e-01  1.114363635e+01   1.102272921e+01   4.8e-02  45.41 
+3   6.1e-01  1.3e-02  1.4e-03  4.65e+00   1.634974241e+00   1.638229480e+00   1.3e-02  57.85 
+4   1.9e-01  4.0e-03  1.3e-04  2.21e+00   3.680913821e-01   3.678513414e-01   4.0e-03  70.72 
+5   4.9e-02  1.0e-03  8.6e-06  1.83e+00   1.696235017e-01   1.694817407e-01   1.0e-03  83.32 
+6   1.4e-02  2.9e-04  8.9e-07  1.52e+00   1.343733977e-01   1.343374028e-01   2.9e-04  96.40 
+7   8.1e-03  1.7e-04  4.6e-07  1.13e+00   1.302223742e-01   1.302000644e-01   1.7e-04  108.45
+8   5.4e-03  1.1e-04  3.2e-07  5.96e-01   1.274411359e-01   1.274229887e-01   1.1e-04  120.64
+9   3.0e-03  6.3e-05  1.5e-07  5.02e-01   1.231159371e-01   1.231041275e-01   6.3e-05  133.16
+10  1.9e-03  3.9e-05  8.1e-08  4.34e-01   1.201076934e-01   1.200994432e-01   3.9e-05  144.92
+11  7.8e-04  1.6e-05  2.3e-08  6.80e-01   1.166037288e-01   1.165998577e-01   1.6e-05  156.72
+12  3.6e-04  7.5e-06  8.3e-09  6.44e-01   1.138880456e-01   1.138861009e-01   7.5e-06  168.52
+13  7.8e-05  1.6e-06  9.4e-10  8.03e-01   1.118714328e-01   1.118709928e-01   1.6e-06  181.35
+14  1.4e-05  2.9e-07  7.6e-11  8.87e-01   1.112693200e-01   1.112692431e-01   2.9e-07  193.93
+15  3.0e-06  6.2e-08  7.8e-12  9.45e-01   1.111492399e-01   1.111492235e-01   6.2e-08  206.62
+16  6.6e-07  1.4e-08  8.6e-13  9.39e-01   1.111202736e-01   1.111202699e-01   1.4e-08  219.06
+17  1.5e-07  3.2e-09  9.9e-14  9.24e-01   1.111133308e-01   1.111133299e-01   3.2e-09  231.81
+18  9.5e-08  7.3e-10  1.1e-14  9.54e-01   1.111116906e-01   1.111116904e-01   7.1e-10  244.29
+19  4.7e-08  1.5e-10  9.9e-16  9.86e-01   1.111112438e-01   1.111112438e-01   1.4e-10  256.81
+20  3.4e-08  5.5e-11  1.0e-16  9.99e-01   1.111111437e-01   1.111111437e-01   3.2e-11  322.92
+21  2.2e-08  1.1e-10  2.6e-17  1.01e+00   1.111111243e-01   1.111111243e-01   1.3e-11  337.75
+22  1.5e-08  1.3e-10  1.5e-17  1.00e+00   1.111111205e-01   1.111111205e-01   8.7e-12  352.34
+23  1.5e-08  1.3e-10  1.5e-17  1.00e+00   1.111111205e-01   1.111111205e-01   8.7e-12  368.49
+24  1.5e-08  1.3e-10  1.5e-17  1.00e+00   1.111111205e-01   1.111111205e-01   8.7e-12  386.36
+25  1.2e-08  1.8e-10  8.3e-18  1.00e+00   1.111111176e-01   1.111111176e-01   5.9e-12  400.54
+26  1.2e-08  1.8e-10  8.3e-18  1.00e+00   1.111111176e-01   1.111111176e-01   5.9e-12  418.78
+Optimizer terminated. Time: 437.41  
+
+
+Interior-point solution summary
+  Problem status  : PRIMAL_AND_DUAL_FEASIBLE
+  Solution status : OPTIMAL
+  Primal.  obj: 1.1111111756e-01    nrm: 5e+01    Viol.  con: 2e-07    var: 0e+00    barvar: 0e+00  
+  Dual.    obj: 1.1111111756e-01    nrm: 5e-02    Viol.  con: 0e+00    var: 3e-12    barvar: 1e-10  
+RESULT 5 logt gamma 0.11111111756470525 9*gamma 1.0000000580823472 (ProblemStatus.PrimalAndDualFeasible, SolutionStatus.Optimal) 437.7s
+EXIT 0

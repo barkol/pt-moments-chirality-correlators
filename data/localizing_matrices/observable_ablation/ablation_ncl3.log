@@ -1,0 +1,18 @@
+== HS: n=20000, entangled 97.4%, p3-OPPT 35.81% of the entangled
+  L3[Y]|L3[Z] (=SS, exact Tr rho^3)    detects  44.89%   beyond p3-OPPT  11.64%
+  SS PT-sym (M-bar_A|M-bar_B)          detects   1.56%   beyond p3-OPPT   0.00%
+  L3[Q] (R x R)                        detects   0.00%   beyond p3-OPPT   0.00%
+  NCL3 (Y|Z|Q)                         detects  44.89%   beyond p3-OPPT  11.64%
+  only L3[Q] (beyond SS and p3-OPPT)       0.00%
+== Bures: n=20000, entangled 99.9%, p3-OPPT 67.93% of the entangled
+  L3[Y]|L3[Z] (=SS, exact Tr rho^3)    detects  77.07%   beyond p3-OPPT  10.28%
+  SS PT-sym (M-bar_A|M-bar_B)          detects  20.75%   beyond p3-OPPT   0.06%
+  L3[Q] (R x R)                        detects   0.00%   beyond p3-OPPT   0.00%
+  NCL3 (Y|Z|Q)                         detects  77.07%   beyond p3-OPPT  10.28%
+  only L3[Q] (beyond SS and p3-OPPT)       0.00%
+== pure+white: n=20000, entangled 67.5%, p3-OPPT 71.28% of the entangled
+  L3[Y]|L3[Z] (=SS, exact Tr rho^3)    detects  94.15%   beyond p3-OPPT  22.88%
+  SS PT-sym (M-bar_A|M-bar_B)          detects  53.03%   beyond p3-OPPT   0.00%
+  L3[Q] (R x R)                        detects   0.00%   beyond p3-OPPT   0.00%
+  NCL3 (Y|Z|Q)                         detects  94.15%   beyond p3-OPPT  22.88%
+  only L3[Q] (beyond SS and p3-OPPT)       0.00%

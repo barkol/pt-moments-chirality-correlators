@@ -1,0 +1,25 @@
+<env>/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:3045: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+<env>/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:3046: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+  22 K0            chi2/dof 10.68  |r|<=1 0.17  |r|<=2 0.47  cov68 9/14  cov95 9/14  |dN| 0.006  beta None  PASS False
+  22 K1            chi2/dof 3.70  |r|<=1 0.30  |r|<=2 0.71  cov68 8/14  cov95 9/14  |dN| 0.006  beta None  PASS False
+  22 K2            chi2/dof 1.22  |r|<=1 0.53  |r|<=2 0.96  cov68 8/14  cov95 10/14  |dN| 0.013  beta None  PASS False
+  22 K3            chi2/dof 1.13  |r|<=1 0.56  |r|<=2 0.94  cov68 9/14  cov95 11/14  |dN| 0.007  beta None  PASS False
+  22 K4[n2q]       chi2/dof 5.70  |r|<=1 0.33  |r|<=2 0.53  cov68 6/14  cov95 7/14  |dN| 0.019  beta 0.01671481631121575  PASS False
+  22 K4[esp_log]   chi2/dof 6.16  |r|<=1 0.31  |r|<=2 0.53  cov68 7/14  cov95 9/14  |dN| 0.014  beta 7.878956520484586  PASS False
+  22 K4[idle_T2]   chi2/dof 8.30  |r|<=1 0.24  |r|<=2 0.47  cov68 9/14  cov95 9/14  |dN| 0.008  beta 9.318678288866515  PASS False
+  22 K5[n2q]       chi2/dof 1.19  |r|<=1 0.54  |r|<=2 0.97  cov68 7/14  cov95 11/14  |dN| 0.023  beta 0.01671481631121575  PASS False
+  22 K5[esp_log]   chi2/dof 1.31  |r|<=1 0.56  |r|<=2 0.91  cov68 8/14  cov95 11/14  |dN| 0.015  beta 7.878956520484586  PASS False
+  22 K5[idle_T2]   chi2/dof 1.37  |r|<=1 0.60  |r|<=2 0.93  cov68 9/14  cov95 10/14  |dN| 0.011  beta 9.318678288866515  PASS False
+  23 K0            chi2/dof 19.79  |r|<=1 0.33  |r|<=2 0.54  cov68 6/10  cov95 9/10  |dN| 0.010  beta None  PASS False
+  23 K1            chi2/dof 12.02  |r|<=1 0.43  |r|<=2 0.61  cov68 7/10  cov95 9/10  |dN| 0.011  beta None  PASS False
+  23 K2            chi2/dof 1.72  |r|<=1 0.61  |r|<=2 0.94  cov68 6/10  cov95 8/10  |dN| 0.056  beta None  PASS False
+  23 K3            chi2/dof 0.98  |r|<=1 0.76  |r|<=2 0.96  cov68 9/10  cov95 10/10  |dN| 0.023  beta None  PASS True
+  23 K4[n2q]       chi2/dof 15.57  |r|<=1 0.14  |r|<=2 0.37  cov68 4/10  cov95 5/10  |dN| 0.036  beta 0.024742715322072187  PASS False
+  23 K4[esp_log]   chi2/dof 16.19  |r|<=1 0.16  |r|<=2 0.37  cov68 4/10  cov95 5/10  |dN| 0.037  beta 10.730361867828197  PASS False
+  23 K4[idle_T2]   chi2/dof 20.04  |r|<=1 0.14  |r|<=2 0.41  cov68 4/10  cov95 6/10  |dN| 0.047  beta 5.595215999258306  PASS False
+  23 K5[n2q]       chi2/dof 1.45  |r|<=1 0.56  |r|<=2 0.97  cov68 5/10  cov95 8/10  |dN| 0.056  beta 0.024742715322072187  PASS False
+  23 K5[esp_log]   chi2/dof 1.45  |r|<=1 0.59  |r|<=2 0.96  cov68 5/10  cov95 7/10  |dN| 0.061  beta 10.730361867828197  PASS False
+  23 K5[idle_T2]   chi2/dof 1.61  |r|<=1 0.61  |r|<=2 0.93  cov68 6/10  cov95 8/10  |dN| 0.058  beta 5.595215999258306  PASS False
+written <REPRO_OUTPUT>/processed/noDD_estimators/control_loo.json

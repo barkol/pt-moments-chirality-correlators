@@ -1,0 +1,16 @@
+{
+ "ensemble": "HS",
+ "states": 1000000,
+ "entangled": 757055,
+ "percent_of_entangled": {
+  "T1_norm": 72.12501073237743,
+  "det_T_minus_rs": 40.61276921756015,
+  "C3": 48.67334605808033
+ },
+ "separable_flagged": {
+  "T1_norm": 0,
+  "det_T_minus_rs": 0,
+  "C3": 0
+ },
+ "C3_detected_not_detected_by_T1_norm": 0
+}

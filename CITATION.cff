@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use these data or code, please cite the article and this repository."
+title: "Data and code for: Partial-transpose moments as spin-chirality correlators"
+type: software
+license: [MIT, CC-BY-4.0]
+repository-code: "https://github.com/barkol/pt-moments-chirality-correlators"
+authors:
+  - family-names: Tulewicz
+    given-names: Patrycja
+    orcid: "https://orcid.org/0000-0002-7180-4490"
+    affiliation: "Institute of Spintronics and Quantum Information, Faculty of Physics and Astronomy, Adam Mickiewicz University, Poznań, Poland; Poznan Supercomputing and Networking Center, Institute of Bioorganic Chemistry, Polish Academy of Sciences, Poznań, Poland"
+  - family-names: Bartkiewicz
+    given-names: Karol
+    orcid: "https://orcid.org/0000-0002-5355-7756"
+    email: karol.bartkiewicz@amu.edu.pl
+    affiliation: "Institute of Spintronics and Quantum Information, Faculty of Physics and Astronomy, Adam Mickiewicz University, Poznań, Poland"
+  - family-names: Nori
+    given-names: Franco
+    orcid: "https://orcid.org/0000-0003-3682-7432"
+    affiliation: "Theoretical Quantum Physics Laboratory, RIKEN Cluster for Pioneering Research, Wako-shi, Saitama, Japan; Department of Physics, University of Michigan, Ann Arbor, Michigan, USA"
+keywords:
+  - entanglement detection
+  - partial-transpose moments
+  - spin chirality
+  - controlled-SWAP test
+  - negativity
+  - superconducting qubits
+  - dynamical decoupling
+  - computer-assisted proof
+preferred-citation:
+  type: article
+  title: "Partial-transpose moments as spin-chirality correlators"
+  authors:
+    - family-names: Tulewicz
+      given-names: Patrycja
+    - family-names: Bartkiewicz
+      given-names: Karol
+    - family-names: Nori
+      given-names: Franco
+  notes: "Journal reference to be added on publication."

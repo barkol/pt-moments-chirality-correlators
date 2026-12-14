@@ -1,0 +1,19 @@
+{
+ "job": "davrueql7guc73cfdvu0",
+ "circuits": 253,
+ "T1_us": 229.41829311162897,
+ "T2_us": 144.0512100661037,
+ "readout": 0.0059814453125,
+ "cz": 0.0017310394463362633,
+ "device": {
+  "T1_us": 229.41829311162897,
+  "T2_us": 144.0512100661037,
+  "readout": 0.0059814453125,
+  "cz": 0.0017310394463362633
+ },
+ "n_qubits_used": 69,
+ "n_cz_pairs_used": 53,
+ "n_cz_pairs_with_entry": 53,
+ "used_qubits_without_entry": [],
+ "snapshot_taken_utc": "2026-10-02T14:51:33.076488+00:00"
+}

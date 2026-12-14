@@ -1,0 +1,12 @@
+k=2: orbits 4, connected 3
+k=3: orbits 11, connected 7
+k=4: orbits 43, connected 26
+2x2: named invariants OK
+2x3: named invariants OK
+2x2 k<=2: 3 real features, Jacobian rank 3; orbit-space dim 9; sv around gap [0.82828438 0.55932556]
+2x2 k<=3: 10 real features, Jacobian rank 5; orbit-space dim 9; sv around gap [1.41730024e-01 6.00664870e-02 1.44366338e-11 6.03979035e-12]
+2x2 k<=4: 36 real features, Jacobian rank 9; orbit-space dim 9; sv around gap [4.02940226e-03 9.76092945e-04 1.06006309e-10 7.47053533e-11]
+2x3 k<=2: 3 real features, Jacobian rank 3; orbit-space dim 24; sv around gap [0.91019697 0.60054091]
+2x3 k<=3: 10 real features, Jacobian rank 7; orbit-space dim 24; sv around gap [1.03949697e-01 5.78894433e-02 1.36683539e-11 6.10186684e-12]
+2x3 k<=4: 36 real features, Jacobian rank 16; orbit-space dim 24; sv around gap [7.83870748e-03 5.24531281e-03 5.88939120e-11 4.05868811e-11]
+OK

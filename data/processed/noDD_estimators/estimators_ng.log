@@ -1,0 +1,41 @@
+circuits: 226/226 measured; missing: 0
+  LOO moments agree with loo_rodzina (max |dx| = 0.0e+00)
+  variants on the data (with profile intervals): 440 s
+  NG bootstrap: 1000 replicas, 40 chunks to compute (the rest from <REPRO_OUTPUT>/processed/noDD_estimators/ng_boot_ckpt)
+    5/40 chunks, 1143 s
+    10/40 chunks, 1242 s
+    15/40 chunks, 1264 s
+    20/40 chunks, 1325 s
+    25/40 chunks, 1347 s
+    30/40 chunks, 2106 s
+    35/40 chunks, 2152 s
+    40/40 chunks, 2225 s
+written <REPRO_OUTPUT>/processed/noDD_estimators/results_kingston_ng.json
+  22|A_spec.N|mean_abs_dN: 0.022
+  22|A_spec.lo95|valid_lower: 6/6
+  22|A_spec_stat.N|mean_abs_dN: 0.022
+  22|A_spec_stat.lo95|valid_lower: 4/6
+  22|A_spec_stat|cover68: 3/6
+  22|A_spec|cover68: 4/6
+  22|C_holder.N|mean_abs_dN: 0.105
+  22|C_lo_23.lo|valid_lower: 6/6
+  22|C_lo_234.lo|valid_lower: 6/6
+  22|C_p3.N|mean_abs_dN: 0.081
+  22|NG4.N|mean_abs_dN: 0.052
+  23|A_spec.N|mean_abs_dN: 0.044
+  23|A_spec.lo95|valid_lower: 6/6
+  23|A_spec_stat.N|mean_abs_dN: 0.035
+  23|A_spec_stat.lo95|valid_lower: 5/6
+  23|A_spec_stat|cover68: 5/6
+  23|A_spec|cover68: 6/6
+  23|B_NG4.N|mean_abs_dN: 0.069
+  23|B_NG5.N|mean_abs_dN: 0.143
+  23|B_spec4.N|mean_abs_dN: 0.029
+  23|B_spec4.lo95|valid_lower: 6/6
+  23|B_spec4|cover68: 5/6
+  23|C_holder.N|mean_abs_dN: 0.119
+  23|C_lo_23.lo|valid_lower: 6/6
+  23|C_lo_234.lo|valid_lower: 6/6
+  23|C_lo_2345.lo|valid_lower: 6/6
+  23|C_p3.N|mean_abs_dN: 0.063
+  23|NG6.N|mean_abs_dN: 0.586

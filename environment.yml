@@ -1,0 +1,28 @@
+# Conda environment for all code in this repository.
+# Tested: Python 3.12.13, numpy 2.2.2, scipy 1.17.1, matplotlib 3.10.9, python-flint 0.9.0, qiskit 2.4.1.
+# MOSEK is needed only to re-solve the semidefinite programs of the certificates (optional heavy path);
+# it requires a licence (free academic licences: https://www.mosek.com/products/academic-licenses/).
+# Verifying the stored certificates needs only numpy and python-flint.
+# Figures use LaTeX text rendering (matplotlib text.usetex): a TeX installation with latex and dvipng is needed.
+# Panels (a) and (b) of figure 1 are drawn with GLE 4.3 (https://glx.sourceforge.io); shapely is used only by
+# figures/fig1_panel_a_data.py.
+name: pt-moments-chirality-correlators
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - numpy==2.2.2
+      - scipy==1.17.1
+      - matplotlib==3.10.9
+      - pillow==12.1.1
+      - shapely==2.1.2
+      - python-flint==0.9.0
+      - qiskit==2.4.1
+      - qiskit-aer==0.17.2
+      - qiskit-ibm-runtime==0.46.1
+      - tqdm==4.67.3
+      - sympy==1.14.0
+      - cvxpy==1.8.2        # optional: semidefinite programs of the certificates
+      - Mosek==11.1.11      # optional, licence required

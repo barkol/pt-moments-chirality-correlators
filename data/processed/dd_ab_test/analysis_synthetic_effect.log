@@ -1,0 +1,42 @@
+  bootstrap: 1000 replicas, 40 chunks to compute
+    5/40
+    10/40
+    15/40
+    20/40
+    25/40
+    30/40
+    35/40
+    40/40
+
+== synthetic_effect: transfer gaps (ratio raw/ideal, weights t^2 n) ==
+  D2   ctrl: G_A +0.0014+-0.0105  G_B -0.0037+-0.0103  D=|G_B|-|G_A| +0.0023+-0.0094
+  D2   family gain R_B/R_A = 1.004+-0.006  (R_A 0.908, R_B 0.912)
+  I3   ctrl: G_A -0.0129+-0.0200  G_B +0.0057+-0.0204  D=|G_B|-|G_A| -0.0072+-0.0190
+  I3   family gain R_B/R_A = 0.977+-0.017  (R_A 0.635, R_B 0.621)
+  mu3  prod: G_A +0.1441+-0.0101  G_B +0.0722+-0.0098  D=|G_B|-|G_A| -0.0719+-0.0140
+  mu3  ctrl: G_A +0.0325+-0.0346  G_B -0.0014+-0.0337  D=|G_B|-|G_A| -0.0312+-0.0337
+  mu3  ctrlold: G_A +0.2210+-0.0453  G_B +0.0880+-0.0441  D=|G_B|-|G_A| -0.1330+-0.0588
+  mu3  family gain R_B/R_A = 1.120+-0.022  (R_A 0.543, R_B 0.608)
+  I4   ctrl: G_A -0.0154+-0.0227  G_B -0.0231+-0.0227  D=|G_B|-|G_A| +0.0076+-0.0253
+  I4   family gain R_B/R_A = 0.980+-0.032  (R_A 0.385, R_B 0.377)
+  mu4  prod: G_A +0.0309+-0.0113  G_B +0.0015+-0.0110  D=|G_B|-|G_A| -0.0294+-0.0128
+  mu4  ctrl: G_A +0.0453+-0.0352  G_B -0.0166+-0.0335  D=|G_B|-|G_A| -0.0287+-0.0385
+  mu4  ctrlold: G_A -0.1628+-0.0480  G_B -0.0733+-0.0488  D=|G_B|-|G_A| -0.0895+-0.0627
+  mu4  family gain R_B/R_A = 1.104+-0.032  (R_A 0.391, R_B 0.431)
+  mu5  ctrl: G_A -0.0139+-0.2140  G_B +0.0466+-0.2182  D=|G_B|-|G_A| +0.0327+-0.1899
+  mu5  family gain R_B/R_A = 0.938+-0.093  (R_A 0.206, R_B 0.193)
+  pseudo-pure MLE (LOO), mean |dN| over the 2x3 family: A 0.0119+-0.0069, B 0.0108+-0.0081
+   A: psi_th015 0.131, psi_th000 0.000, psi_th045 0.342, psi_th090 0.480, kalspl01_th075 0.473, psi_th030 0.284, psi_th060 0.429
+   B: psi_th015 0.117, psi_th000 0.000, psi_th045 0.345, psi_th090 0.476, kalspl01_th075 0.481, psi_th030 0.263, psi_th060 0.441
+  mu3 product spread (weighted SD of the ratios of the 4 product states): A 0.0232+-0.0056, B 0.0118+-0.0054
+     kal_0_1: A 0.697 B 0.685, kal_1_2: A 0.718 B 0.697, kal_p_0: A 0.654 B 0.667, kal_0_p01: A 0.681 B 0.673, psi_th000: A 0.538 B 0.614
+  mu4 product spread (weighted SD of the ratios of the 4 product states): A 0.0474+-0.0070, B 0.0572+-0.0069
+     kal_0_1: A 0.403 B 0.375, kal_1_2: A 0.498 B 0.526, kal_p_0: A 0.416 B 0.402, kal_0_p01: A 0.369 B 0.427, psi_th000: A 0.424 B 0.431
+P1  D_prod_mu3 = |G_B| - |G_A| = -0.0719 +- 0.0140  (z = -5.14)
+    |G_B_prod_mu3| = 0.0722 +- 0.0098  (|G_A| = 0.1441)
+P2  2x3 control without routing (kalspl01_th075), arm B: N - 0.483 = -0.0018 +- 0.0065, chi2/dof = 0.30  (A: -0.0102, chi2/dof 0.33) -> passes
+V2: DD reduces the gap significantly but does not remove it, or the control fails (idle dephasing is one of the causes)
+-> analysis_synthetic_effect.json
+  test: planted shift of R_fam mu3 +0.0562, recovered +0.0650 +- 0.0095
+  test: planted shift of R_fam mu4 +0.0007, recovered +0.0405 +- 0.0102
+

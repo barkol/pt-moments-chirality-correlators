@@ -1,0 +1,12 @@
+remainder bound: box |x_a|<=1: sum|r_a| = 3.332e-04 (delta 3.332e-04);  ball sum x^2<=1: 2.247e-05
+degree 5, blocks 32, terms 3092370, monomials in r: 26488, max|r_a| = 1.190e-05
+gamma = 5555557581/200000000000 (0.0277777879050),  sum|r_a| = 3.332e-04
+PROVED: C_3(Sigma) <= 1/36 + delta on Sym^2(C^3),  delta = 2.2477e-05;  s_3(3) <= 1/72 + 1.1238e-05
+identity check (3 random states on Sym^2 in the gauge): 5.3e-16
+extremal state: 36 C_3 = 1.000000000000, sum of blocks = 4.84e-09
+PASS  delta = 2.2477e-05  (18.7s)
+(A) verifier PASS=True, delta = 2.247666e-05 < 2.25e-5, s_3(3) <= 1/72 + 1.1238e-05
+(B) 480 cases (2x2, 2x3, 2x4, 3x3, 3x4, 4x4): |C_n - 2E[ImIm]| <= 1.7e-16, max(|C_n| - 2sqrt(S^A S^B)) = 1.67e-16, max 36|C_3| = 0.414, 27|C_4| = 0.378, 72 S_3 = 0.864, 54 S_4 = 0.792
+(C) C_n(Sigma) = 2 S_n on random symmetric states: error 1.4e-16; extremal d = 2, 3, 4: d=2: 36C3=1.000000000000, 27C4=1.000000000000, 72S3=1.000000000000, 54S4=1.000000000000; d=3: 36C3=1.000000000000, 27C4=1.000000000000, 72S3=1.000000000000, 54S4=1.000000000000; d=4: 36C3=1.000000000000, 27C4=1.000000000000, 72S3=1.000000000000, 54S4=1.000000000000
+(D) local adversary, max S_n / s_n(2): d3_n3 = 0.9999998444, d3_n4 = 0.9999997418, d4_n3 = 0.9999982280, d4_n4 = 0.9999987794
+OK: all checks of the reduction passed (102.6 s)

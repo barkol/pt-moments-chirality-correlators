@@ -1,0 +1,4 @@
+== gamma_739_10000: exit code 1 (rejected)
+   FAIL  C_4 <= 1/27 + delta,  delta = 2.1063e-02   (10.5s)
+== negative_multiplier: exit code 1 (rejected)
+   AssertionError: multiplier not allowed: [((0,), -1)]

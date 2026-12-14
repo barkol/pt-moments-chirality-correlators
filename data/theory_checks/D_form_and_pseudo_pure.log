@@ -1,0 +1,22 @@
+(1) D form
+  d=2: 200 states, max|C3 - TrD^3/4| = 2.8e-16, max|C4 - Tr[N D^3]/2| = 5.0e-16
+  d=3: 200 states, max|C3 - TrD^3/4| = 3.3e-16, max|C4 - Tr[N D^3]/2| = 3.9e-16
+  d=4: 200 states, max|C3 - TrD^3/4| = 2.2e-16, max|C4 - Tr[N D^3]/2| = 2.8e-16
+  d=5: 200 states, max|C3 - TrD^3/4| = 2.2e-16, max|C4 - Tr[N D^3]/2| = 3.3e-16
+(2) pseudo-pure states, random psi, grid in q
+  d=2: max|C3 - (-3/4 q^3 (2cs)^2)| = 1.0e-15, mismatches [PPT <=> |C3|<=bound] = 0, max |C3|/bound (PPT) = 0.999886078482;  negative control (bound*0.99): mismatches = 8
+  d=3: max|C3 - (-3/4 q^3 (2cs)^2)| = 8.9e-16, mismatches [PPT <=> |C3|<=bound] = 0, max |C3|/bound (PPT) = 0.999651061317;  negative control (bound*0.99): mismatches = 4
+  d=4: max|C3 - (-3/4 q^3 (2cs)^2)| = 7.8e-16, mismatches [PPT <=> |C3|<=bound] = 0, max |C3|/bound (PPT) = 0.999755105479;  negative control (bound*0.99): mismatches = 13
+  d=5: max|C3 - (-3/4 q^3 (2cs)^2)| = 7.8e-16, mismatches [PPT <=> |C3|<=bound] = 0, max |C3|/bound (PPT) = 0.998252775342;  negative control (bound*0.99): mismatches = 7
+  d=2: 3q(1-q)^2/(4*4) = 3q(1-q)^2/16: True ; d=3: = q(1-q)^2/12: True
+(3a) adversary over psi with the PPT constraint (SLSQP, 20 starts per (d,q))
+  d=2: max |C3|/bound over PPT pseudo-pure states = 1.0000000000
+  d=3: max |C3|/bound over PPT pseudo-pure states = 1.0000000000
+  d=4: max |C3|/bound over PPT pseudo-pure states = 1.0000000000
+  d=5: max |C3|/bound over PPT pseudo-pure states = 1.0000000000
+(3b) adversary over ALL PPT 2xd states with the same I_2, I_3 (SLSQP, equalities), 8 starts per (d,q)
+  d=2: converged 21/24, max |C3|/bound = 1.0000005366
+  d=3: converged 19/24, max |C3|/bound = 1.0000007937
+  d=4: converged 15/24, max |C3|/bound = 1.0000008260
+  d=5: converged 14/24, max |C3|/bound = 1.0000009758
+PASS  (1349 s)

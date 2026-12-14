@@ -1,0 +1,7 @@
+remainder bound: box |x_a|<=1: sum|r_a| = 3.332e-04 (delta 3.332e-04);  ball sum x^2<=1: 2.247e-05
+degree 5, blocks 32, terms 3092370, monomials in r: 26488, max|r_a| = 1.190e-05
+gamma = 5555557581/200000000000 (0.0277777879050),  sum|r_a| = 3.332e-04
+PROVED: C_3(Sigma) <= 1/36 + delta on Sym^2(C^3),  delta = 2.2477e-05;  s_3(3) <= 1/72 + 1.1238e-05
+identity check (3 random states on Sym^2 in the gauge): 5.3e-16
+extremal state: 36 C_3 = 1.000000000000, sum of blocks = 4.84e-09
+PASS  delta = 2.2477e-05  (18.3s)

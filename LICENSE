@@ -1,0 +1,7 @@
+This repository is dual-licensed:
+
+  * Source code (all *.py, *.sh and *.tex figure sources under code/ and figures/, and reproduce.sh):
+    MIT License, see LICENSE-CODE-MIT.txt. This includes the vendored helper package under
+    code/vendor/toptoffoli/ (the authors' own code, same licence).
+  * Data, figures and documents (data/, figures/data/, figure files, docs/):
+    CC BY 4.0, see LICENSE-DATA-CC-BY-4.0.txt.

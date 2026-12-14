@@ -1,0 +1,56 @@
+[PASS] 1a C3 = -(3i/2) Tr(Mx[My,Mz])  (2x3, arbitrary states)  max err 3.3e-16
+[PASS] 1b C3 = (3/4) sum f_abc T_xa T_yb T_zc  max err 5.6e-16
+[PASS] 1c 2x2: C3 = (3/4) det T  max err 3.3e-16
+[PASS] 1d f antisymmetric, sum_bc f_abc f_dbc = 3 delta  0.0e+00 1.3e-15
+   (test_identities: 0.9s)
+[PASS] 2  F(T) = det(E) s1 s2 s3 f(g1,g2,g3)  max err 1.5e-16
+   (test_svd: 0.6s)
+[PASS] 3a max |f(g1,g2,g3)| over orthonormal triples = 1 (attained on the qubit su(2))  opt 0.999999999903, f_123=1.0, spin-1 f_257=0.5
+[PASS] 3b Bottcher-Wenzel on random matrices (<=1)  max ratio 0.8870
+[PASS] 3c |beta_psi| = 2/sqrt3, ||T||_1 <= 2/sqrt3 (separable)  max ||T||_1 = 1.154701 <= 1.154701
+[INFO] 3d naive chain (3/4)(B/3)^3 F* = 2/(27 sqrt3) vs 1/36  0.042767 > 0.027778  -> the naive chain does NOT give 1/36
+   (test_fstar: 1.6s)
+[PASS] 4a |P_V beta| = |psi_0|^2+|psi_1|^2 <= 1 for the qubit V  2.2e-16
+[PASS] 4b qubit V: C3 = (3/4) det(T G), |C3| <= 1/36  err 4.4e-16, max|C3|*36=0.4855
+   (test_qubit_V: 1.3s)
+[PASS] 5 map V [tilt  0 deg]: |f|=1.0000  27|f|max|det TG| = 1.0000   max 36|C3| (rows of T in V) = 1.0000
+[PASS] 5 map V [tilt 10 deg]: |f|=0.9848  27|f|max|det TG| = 1.1457   max 36|C3| (rows of T in V) = 1.0000
+[PASS] 5 map V [tilt 20 deg]: |f|=0.9397  27|f|max|det TG| = 1.2224   max 36|C3| (rows of T in V) = 1.0000
+[PASS] 5 map V [tilt 30 deg]: |f|=0.8660  27|f|max|det TG| = 1.2197   max 36|C3| (rows of T in V) = 1.0000
+[PASS] 5 map V [tilt 45 deg]: |f|=0.7071  27|f|max|det TG| = 1.0671   max 36|C3| (rows of T in V) = 1.0000
+[PASS] 5 map V [tilt 60 deg]: |f|=0.5000  27|f|max|det TG| = 0.7698   max 36|C3| (rows of T in V) = 0.0000
+[PASS] 5 map V [spin-1 (l2,l5,l7)]: |f|=0.5000  27|f|max|det TG| = 0.5000   max 36|C3| (rows of T in V) = 0.5000
+[PASS] 5 map V [random V #0]: |f|=0.4754  27|f|max|det TG| = 0.7067   max 36|C3| (rows of T in V) = 0.0000
+[PASS] 5 map V [random V #1]: |f|=0.2959  27|f|max|det TG| = 0.4225   max 36|C3| (rows of T in V) = 0.0000
+   (test_V_map: 0.0s)
+[PASS] 6a C3 = 2 E[Im Tr(AAA) Im Tr(BBB)]  4.4e-16
+[PASS] 6b C4 = 2 E[Im Tr(AAAA) Im Tr(BBBB)]  2.2e-16
+[PASS] 6c qubit: S3 = (3/8) det R  (=> S3 <= 1/72)  1.2e-17
+[PASS] 6d qubit: S4 = (3 det R + s^T cof R s)/8, s^T cof R s <= det R  (=> S4 <= 1/54)  3.1e-17, 4.6e-18
+[PASS] 6e |Im B_klm| <= sqrt(x_lm(1-x_lm))/2 <= 1/4 (d=2..5)  0.0e+00
+   (test_ensemble: 0.9s)
+[PASS] 7 lemma (numerically) d=3: max S3 = 1/72  max/target = 0.999999993
+[PASS] 7 lemma (numerically) d=3: max S4 = 1/54  max/target = 0.999999998
+[PASS] 7 lemma (numerically) d=4: max S3 = 1/72  max/target = 0.999999999
+[PASS] 7 lemma (numerically) d=4: max S4 = 1/54  max/target = 0.999999999
+   (test_lemma: 0.0s)
+[PASS] 8 max |C3| over separable 2x3 states (2..8 products)  max/target = 0.999999994
+[PASS] 8 max |C4| over separable 2x3 states (2..8 products)  max/target = 1.000000000
+[PASS] 8c equality state (qubit MUBs in a subspace of the qutrit)  C3*36=1.000000000000, C4*27=1.000000000000
+[PASS] 8d rho^Gamma of a separable state is a state and C3(rho^Gamma) = -C3(rho)  3.5e-16
+[PASS] 8e max C3 over ALL 2x3 states (conjecture: 1/36)  max*36 = 0.999999479
+   (test_direct: 0.1s)
+[PASS] 9 2x2: C4 = (3/4) det T + (1/4) r^T cof(T) s  8.3e-17
+   (test_C4_2x2: 0.2s)
+[PASS] 10a C3 = (a) sum of C3 of the compressions {ij} + (b) three-level terms  4.0e-17
+[INFO] 10b spin-1 example (coherent x,y,z): 36*(C3,a,b)  standard basis [ 0.5  0.5 -0. ], random basis [0.5    0.3355 0.1645]
+[INFO] 10c max |(a)| over separable states (fixed basis) > 1/36  => part (a) alone is not bounded by 1/36  36*max|a| = 1.2197; at this point 36*(C3,a,b) = (0.9572,1.2197,-0.2626)
+   (test_compressions: 0.1s)
+[PASS] 11a C3 = (1/4) Tr[(1 x rho_B - 2 rho)^3]  (2xd, d=2..4, arbitrary states)  3.3e-16
+[PASS] 11b C3 = 3 Tr[(1 x rho_B) rho^2] - 2 Tr rho^3 - Tr rho_B^3  8.9e-16
+[PASS] 11c rho^Gamma = (s_y x 1)(1 x rho_B - rho)(s_y x 1)  => PPT <=> -1xrho_B <= D <= 1xrho_B  1.1e-16
+[PASS] 11d PPT, rho_B = 1/2: max h(t) = 0.8889 => C3 <= 0.8889/(4*2^3) = 1/36  max h = 0.88888889, random 0.882755
+[PASS] 11d PPT, rho_B = 1/3: max h(t) = 1.5000 => C3 <= 1.5000/(4*3^3) = 1/72  max h = 1.50000000, random 1.322793
+   (test_D_form: 4.4s)
+
+Summary: 43 tests, FAIL: 0

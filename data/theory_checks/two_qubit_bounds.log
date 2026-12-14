@@ -1,0 +1,26 @@
+1. C_n = 2 E[Im Tr(A..) Im Tr(B..)]  (2x2, 2x3, 3x3, 3x4; n = 2..6; mixed and pure states)
+  identity (ensemble form): max error 2.22e-16
+  E[Im alpha Re beta] = 0: max error 3.86e-17
+2. |C_n| <= 2 sqrt(S_n^A S_n^B)
+  max(|C_n| - 2 sqrt(SA SB)) = 1.11e-16 (must be <= 0)
+3. qubit lemma
+  Im Tr(AAA) = det/4: max error 8.33e-17
+  Im Tr(AAAA) = (1/8) sum det: max error 1.11e-16
+  S_3 = (3/8) det R: max error 6.94e-18
+  S_4 = (1/8)(3 det R + s^T adj R s): max error 6.07e-18
+  det(R - ss^T) = det R - s^T adj R s: max error 1.04e-17
+  max(S_3 - 1/72) = -4.55e-03, max(S_4 - det R/2) = 1.08e-18, max(det R - (Tr R/3)^3) = -5.00e-05 (all <= 0)
+4. two-qubit theorem
+  rho_+: 36 C_3 = +0.999999999999998, 27 C_4 = +0.999999999999998
+  rho_+ extremal: max error 1.55e-15
+  rho_+: R = 1/3, |s|^2 = 1/3: max error 0.00e+00
+  rho_-: 36 C_3 = -0.999999999999998, 27 C_4 = -0.999999999999998
+  rho_- extremal: max error 1.55e-15
+  rho_-: R = 1/3, |s|^2 = 1/3: max error 0.00e+00
+  2x10^4 random separable states: max 36|C_3| = 0.8602, max 27|C_4| = 0.8602 (<= 1)
+5. mixtures of two product states: max |C_k|, k = 3..8
+  k=3: 3.3e-16, k=4: 2.2e-16, k=5: 4.4e-16, k=6: 4.4e-16, k=7: 3.3e-16, k=8: 4.4e-16
+6. steps of the expansion of S_4
+  eps identities and |E[D_i D_j]| = 2 v^T cof v: max error 2.08e-17
+  signs of pairs: {'lmn/kmn': [1], 'lmn/kln': [-1], 'lmn/klm': [1], 'kmn/kln': [1], 'kmn/klm': [-1], 'kln/klm': [1]}
+RESULT: OK

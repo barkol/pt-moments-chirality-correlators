@@ -1,0 +1,15 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 Patrycja Tulewicz, Karol Bartkiewicz, Franco Nori
+
+All data and documents in this repository (everything under data/, figures/data/, the figure files
+under figures/ and docs/, and the documents under docs/) are licensed under the Creative Commons
+Attribution 4.0 International License.
+
+You are free to share (copy and redistribute the material in any medium or format) and adapt
+(remix, transform, and build upon the material) for any purpose, even commercially, under the
+following terms: Attribution - you must give appropriate credit (cite the article and this
+repository), provide a link to the license, and indicate if changes were made.
+
+Full legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+Human-readable summary: https://creativecommons.org/licenses/by/4.0/

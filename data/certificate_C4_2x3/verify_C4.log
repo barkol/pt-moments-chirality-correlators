@@ -1,0 +1,7 @@
+degree 5, blocks 80, terms 2387349, monomials in r: 8285, max|r_a| = 2.862e-09
+gamma = 9259259429/125000000000 (0.0740740754320),  sum|r_a| = 1.892e-07
+PROVED: Tr[N D^3] <= 0.0740742646313,  i.e. C_4 <= 1/27 + delta,  delta = 9.528e-08
+(exactly: delta = 3261059374716143810253253430137305281/34226566206162193840410986545152000000000000)
+identity check at 3 random points (2x3 states in the gauge): max difference 1.4e-16
+extremal state: 27 C_4 = 1.000000000000,  Tr[N D^3] / 2 = 0.037037037037,  sum of blocks = 1.50e-09
+PASS  C_4 <= 1/27 + delta,  delta = 9.5279e-08   (5.7s)

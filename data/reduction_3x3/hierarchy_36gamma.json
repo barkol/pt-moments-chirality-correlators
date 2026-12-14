@@ -1,0 +1,5 @@
+{
+ "description": "36*gamma of the SDP for C_3 on Sym^2(C^3) at degrees 3 and 4 of the hierarchy (not sufficient; degree 5 gives 1 + 3.6e-7)",
+ "degree_3": 1.232616327195616,
+ "degree_4": 1.1257519574597479
+}

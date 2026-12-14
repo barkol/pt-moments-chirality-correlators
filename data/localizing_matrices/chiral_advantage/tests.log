@@ -1,0 +1,15 @@
+2x3 (1) S(L3[Y]) vs Scala-Sarbicki M-bar: max diff 4.4e-16
+2x3 (3) F-S = (C3/2) E_rho,rho for L3[Y]: max diff 4.4e-16
+2x3 (1) S(L3[Z]) vs Scala-Sarbicki M-bar: max diff 4.5e-16
+2x3 (3) F-S = (C3/2) E_rho,rho for L3[Z]: max diff 4.5e-16
+2x3 (2) S(rho) = S(rho^Gamma): max diff 0.0e+00
+2x3 (4) L4[Y,rho] odd part: nonzero entries (|.|>1e-12) per matrix, median 9.0
+2x3 (5) separable mixtures: min normalized lambda_min over F,S,T = 9.81e-08
+2x2 (1) S(L3[Y]) vs Scala-Sarbicki M-bar: max diff 6.2e-16
+2x2 (3) F-S = (C3/2) E_rho,rho for L3[Y]: max diff 6.4e-16
+2x2 (1) S(L3[Z]) vs Scala-Sarbicki M-bar: max diff 6.1e-16
+2x2 (3) F-S = (C3/2) E_rho,rho for L3[Z]: max diff 6.1e-16
+2x2 (2) S(rho) = S(rho^Gamma): max diff 0.0e+00
+2x2 (4) L4[Y,rho] odd part: nonzero entries (|.|>1e-12) per matrix, median 9.0
+2x2 (5) separable mixtures: min normalized lambda_min over F,S,T = 9.34e-08
+ALL OK

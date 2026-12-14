@@ -1,0 +1,11 @@
+circuits: 226/226 measured; missing: 0
+eps (LOO): {'22_mu3': 0.021, '22_mu4': 0.051, '23_mu3': 0.118, '23_mu4': 0.103, '23_mu5': 0.228, '23_mu6': 1.799} -> choice: {'22': ('mu3', 'mu4'), '23': ('mu3', 'mu4', 'mu5')}
+[loo_mle] mean |dN|: {'22_N_NG': 0.052, '22_N_fam': 0.002, '22_N_fam__mu3_mu4': 0.002, '23_N_NG': 0.586, '23_N_fam': 0.014, '23_N_fam__mu3_mu4': 0.014, '23_N_fam__mu3_mu4_mu5': 0.014, '23_N_fam__mu3_mu4_mu5_mu6': 0.012}
+[loo_srednia] mean |dN|: {'22_N_NG': 0.045, '22_N_fam': 0.004, '22_N_fam__mu3_mu4': 0.004, '23_N_NG': 1.005, '23_N_fam': 0.021, '23_N_fam__mu3_mu4': 0.026, '23_N_fam__mu3_mu4_mu5': 0.021, '23_N_fam__mu3_mu4_mu5_mu6': 0.022}
+[loo_binom] mean |dN|: {'22_N_NG': 0.051, '22_N_fam': 0.002, '22_N_fam__mu3_mu4': 0.002, '23_N_NG': 0.586, '23_N_fam': 0.014, '23_N_fam__mu3_mu4': 0.014, '23_N_fam__mu3_mu4_mu5': 0.014, '23_N_fam__mu3_mu4_mu5_mu6': 0.012}
+[produkty_mle] mean |dN|: {'22_N_NG': 0.059, '22_N_fam': 0.027, '22_N_fam__mu3_mu4': 0.027, '23_N_NG': 0.509, '23_N_fam': 0.082, '23_N_fam__mu3_mu4': 0.074, '23_N_fam__mu3_mu4_mu5': 0.082, '23_N_fam__mu3_mu4_mu5_mu6': 0.091}
+binom vs gauss: max |d|/sigma = 0.11 , >1 sigma: 0 / 111
+Werner [zmierzone]: C3 x 0.000+-0.030, C4 x 0.367+-0.047, alarm C3 [[0.0, 0.333]] P=1.00
+Werner [loo_rodzina]: C3 x 0.000+-0.037, C4 x 0.336+-0.059, alarm C3 [[0.0, 0.333]] P=1.00
+Werner [tomografia]: C3 x 0.337+-0.001, C4 x 0.371+-0.001, alarm C3 [] P=0.00
+written <REPRO_OUTPUT>/processed/noDD_estimators/results_kingston_loo.json

@@ -1,0 +1,7 @@
+2x2: Y ~ rho^Gamma OK; max |entry - permutation expansion| = 1.9e-15; distinct words 121
+   FA separable mixtures: {}; FA on 12018 PPT HS states: {}
+   min normalised eigenvalue on PPT states: {'L3[Y]': '4.84e-06', 'L3[Z]': '6.20e-06', 'L3[Q]': '6.15e-06', 'L4[Y,rho]': '4.87e-06', 'L4[Z,rho]': '7.77e-06', 'L4[Q,rho]': '3.78e-06', 'L4[Y,Y]': '3.84e-06', 'L4[Z,Z]': '5.27e-06', 'L4[Q,Q]': '4.77e-06', 'L4[Y,Z]': '3.68e-06', 'L4[Y,Q]': '7.81e-06', 'L4[Z,Q]': '7.34e-06'}
+2x3: Y ~ rho^Gamma OK; max |entry - permutation expansion| = 2.7e-15; distinct words 121
+   FA separable mixtures: {}; FA on 1407 PPT HS states: {}
+   min normalised eigenvalue on PPT states: {'L3[Y]': '3.35e-05', 'L3[Z]': '3.53e-05', 'L3[Q]': '3.48e-05', 'L4[Y,rho]': '5.46e-05', 'L4[Z,rho]': '4.75e-05', 'L4[Q,rho]': '2.31e-05', 'L4[Y,Y]': '1.94e-05', 'L4[Z,Z]': '3.06e-05', 'L4[Q,Q]': '2.99e-05', 'L4[Y,Z]': '2.43e-05', 'L4[Y,Q]': '4.83e-05', 'L4[Z,Q]': '4.13e-05'}
+OK
